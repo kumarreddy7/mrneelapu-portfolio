@@ -1,0 +1,108 @@
+.experience-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline-wrapper {
+  margin-top: 48px;
+  padding-left: 20px;
+}
+
+.glass-timeline .ant-timeline-item-tail {
+  border-inline-start: 2px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.timeline-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Centering adjustment against ant design tail */
+  transform: translate(-15px, -8px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.experience-card {
+  padding: 32px;
+  margin-left: 24px;
+  margin-bottom: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.experience-card:hover {
+  background: rgba(30, 41, 59, 0.7);
+  transform: translateX(8px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.exp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.exp-role {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.exp-company {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  opacity: 0.9;
+}
+
+.exp-period {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.exp-impact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.exp-impact-list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.exp-impact-list li:last-child {
+  margin-bottom: 0;
+}
+
+.bullet-point {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .exp-card-header {
+    flex-direction: column;
+  }
+}
