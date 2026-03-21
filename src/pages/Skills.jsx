@@ -10,28 +10,28 @@ const { Title, Paragraph } = Typography;
 
 const skillCategories = [
   {
-    title: 'Game Development',
+    title: 'Game Systems',
     icon: <MonitorPlay size={28} />,
     color: 'var(--accent-blue)',
-    skills: ['Unity 3D', 'C#', 'WebGL', 'GLSL / HLSL', 'Entity Component System (ECS)', 'Network Topology']
+    skills: ['Unity', 'C#', 'Photon']
   },
   {
-    title: 'XR & Spatial Computing',
+    title: 'XR',
     icon: <Glasses size={28} />,
     color: '#ec4899',
-    skills: ['WebXR', 'Three.js', 'React Three Fiber', 'Hand Tracking', 'Spatial UI/UX']
+    skills: ['AR/VR', 'Three.js', 'A-Frame']
   },
   {
-    title: 'Frontend / UI Systems',
+    title: 'Frontend',
     icon: <Layers size={28} />,
     color: 'var(--accent-purple)',
-    skills: ['React / Vite', 'TypeScript', 'Framer Motion', 'Tailwind', 'Ant Design', 'State Management']
+    skills: ['React', 'Ant Design']
   },
   {
-    title: 'Scalable Backend Platforms',
+    title: 'Backend (Learning)',
     icon: <Database size={28} />,
     color: '#10b981',
-    skills: ['Node.js', 'Rust', 'WebSockets', 'Redis', 'Docker', 'Microservices', 'PostgreSQL']
+    skills: ['Node.js', 'WebSockets']
   }
 ];
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout, Menu } from 'antd';
-import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses, Mail } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses, Mail, ServerCog } from 'lucide-react';
 import './MainLayout.css';
 
 const { Sider, Content } = Layout;
@@ -10,6 +10,7 @@ const MainLayout = ({ children }) => {
 
   const menuItems = [
     { key: 'dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+    { key: 'what-i-build', icon: <ServerCog size={20} />, label: 'Capabilities' },
     { key: 'projects', icon: <FolderKanban size={20} />, label: 'Projects' },
     { key: 'experience', icon: <Briefcase size={20} />, label: 'Experience' },
     { key: 'skills', icon: <Code2 size={20} />, label: 'Skills' },

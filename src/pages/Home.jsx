@@ -5,6 +5,7 @@ import Experience from './Experience';
 import Skills from './Skills';
 import XRShowcase from './XRShowcase';
 import Connect from './Connect';
+import WhatIBuild from './WhatIBuild';
 import './Home.css';
 
 const Home = () => {
@@ -12,6 +13,9 @@ const Home = () => {
     <div className="home-scroll-container">
       <section id="dashboard" className="scroll-section">
         <Dashboard />
+      </section>
+      <section id="what-i-build" className="scroll-section">
+        <WhatIBuild />
       </section>
       <section id="projects" className="scroll-section">
         <Projects />

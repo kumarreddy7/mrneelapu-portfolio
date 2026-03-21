@@ -2,7 +2,7 @@ import React from 'react';
 import { Row, Col, Typography, Tag, Button } from 'antd';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Terminal, Gamepad2, Blocks, ArrowRight, Zap, Code2, Briefcase } from 'lucide-react';
+import { Terminal, Gamepad2, Blocks, ArrowRight, Zap, Code2, Briefcase, MonitorPlay, Archive } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Dashboard.css';
@@ -37,30 +37,67 @@ const Dashboard = () => {
       <div className="dashboard-container">
         
         {/* Header / Hero Section */}
+        {/* Header / Hero Section */}
         <GlowBorderCard className="hero-section v-hero-override">
           <div className="hero-content">
-            <div className="status-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '20px', color: '#60a5fa', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
+            <div className="status-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '20px', color: '#60a5fa', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '1.5rem', boxShadow: '0 0 15px rgba(59, 130, 246, 0.2)' }}>
               <span className="pulse-dot" style={{ width: '8px', height: '8px', background: '#3b82f6', borderRadius: '50%', boxShadow: '0 0 10px #3b82f6' }}></span> System Online
             </div>
-            <Title level={1} className="hero-title v-title" style={{ fontSize: '3.5rem', marginBottom: '0.5rem', marginTop: 0 }}>
-              Hi, I'm <span className="text-gradient">Kumar Reddy Neelapu</span>
+            
+            <Title level={1} className="hero-title v-title" style={{ fontSize: '4rem', marginBottom: '0.5rem', marginTop: 0 }}>
+              <span className="text-secondary" style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>Neelapu</span>
+              Interactive Systems Engineer
             </Title>
-            <Title level={3} className="hero-subtitle text-secondary" style={{ marginTop: 0, fontWeight: 400, letterSpacing: '2px', color: '#94a3b8' }}>
-              VIDEO GAME DEVELOPER
-            </Title>
-            <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.1rem', lineHeight: 1.7, marginTop: '2rem' }}>
-              I specialize in Games, XR, and Scalable Platforms. I build premium interactive interfaces and high-performance applications designed to feel like operating systems.
+            
+            <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: '1.5rem', color: '#cbd5e1', maxWidth: '800px' }}>
+              Building Multiplayer Systems, XR Experiences & Scalable Game Platforms
             </Paragraph>
-            <div className="hero-actions" style={{ display: 'flex', gap: '1rem', marginTop: '3rem' }}>
+            
+            <div className="hero-actions" style={{ display: 'flex', gap: '1.5rem', marginTop: '3rem', flexWrap: 'wrap' }}>
               <button className="animated-v-btn" style={{ width: '220px' }} onClick={() => {
-                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('what-i-build')?.scrollIntoView({ behavior: 'smooth' });
               }}>
-                View Projects <ArrowRight size={16} />
+                Explore Systems <MonitorPlay size={18} />
+              </button>
+              
+              <button 
+                className="animated-v-btn ghost-override" 
+                style={{ 
+                  width: '220px', 
+                  background: 'rgba(255,255,255,0.05)', 
+                  border: '1px solid rgba(255,255,255,0.1)', 
+                  animation: 'none', 
+                  boxShadow: 'none' 
+                }} 
+                onClick={() => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
+              >
+                View Projects <Archive size={18} />
               </button>
             </div>
           </div>
-          <div className="hero-graphic" style={{ position: 'absolute', right: '10%', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}>
-            <Terminal size={120} color="rgba(59, 130, 246, 0.4)" strokeWidth={1} style={{ filter: 'drop-shadow(0 0 30px rgba(59, 130, 246, 0.3))' }} />
+          
+          {/* Quick Stats Panel */}
+          <div className="quick-stats-panel" style={{ marginTop: '4rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '2.5rem' }}>
+            <div className="stat-block">
+              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Experience</div>
+              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 600 }}>4+ Years</div>
+            </div>
+            <div className="stat-block">
+              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Domains</div>
+              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 600 }}>Games | XR | Web</div>
+            </div>
+            <div className="stat-block">
+              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Systems</div>
+              <div style={{ color: '#3b82f6', fontSize: '1.1rem', fontWeight: 600 }}>Multiplayer, LiveOps, AR/VR</div>
+            </div>
+            <div className="stat-block">
+              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Core Tech</div>
+              <div style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 600 }}>Unity, Three.js, React</div>
+            </div>
+          </div>
+
+          <div className="hero-graphic" style={{ position: 'absolute', right: '5%', top: '30%', transform: 'translateY(-50%)', opacity: 0.4, zIndex: -1 }}>
+            <Terminal size={180} color="rgba(59, 130, 246, 0.2)" strokeWidth={1} style={{ filter: 'drop-shadow(0 0 30px rgba(59, 130, 246, 0.1))' }} />
           </div>
         </GlowBorderCard>
 
