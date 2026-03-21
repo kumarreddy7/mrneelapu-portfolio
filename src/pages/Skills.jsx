@@ -3,6 +3,7 @@ import { Row, Col, Typography } from 'antd';
 import { motion } from 'framer-motion';
 import { MonitorPlay, Database, Layers, Glasses } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import GlowBorderCard from '../components/GlowBorderCard';
 import './Skills.css';
 
 const { Title, Paragraph } = Typography;
@@ -70,33 +71,36 @@ const Skills = () => {
           animate="show"
         >
           {skillCategories.map((category, idx) => (
-            <motion.div key={idx} variants={itemVariants} className="skill-category-card glass-panel">
-              <div className="skill-cat-header">
-                <div className="skill-icon" style={{ color: category.color, background: `${category.color}15` }}>
-                  {category.icon}
+            <motion.div key={idx} variants={itemVariants} style={{ height: '100%' }}>
+              <GlowBorderCard className="skill-category-card-wrapper" style={{ height: '100%' }}>
+                <div className="skill-cat-header">
+                  <div className="skill-icon" style={{ color: category.color, background: `${category.color}15` }}>
+                    {category.icon}
+                  </div>
+                  <h2 className="skill-title" style={{ color: category.color }}>{category.title}</h2>
                 </div>
-                <h2 className="skill-title" style={{ color: category.color }}>{category.title}</h2>
-              </div>
-              
-              <motion.div 
-                className="skills-tags-wrapper"
-                variants={{
-                  hidden: { opacity: 0 },
-                  show: {
-                    opacity: 1,
-                    transition: { staggerChildren: 0.05, delayChildren: 0.2 }
-                  }
-                }}
-                initial="hidden"
-                animate="show"
-              >
-                {category.skills.map((skill, sIdx) => (
-                  <motion.div key={sIdx} variants={tagVariants} className="skill-tag">
-                    <span className="skill-dot" style={{ backgroundColor: category.color, boxShadow: `0 0 8px ${category.color}80` }}></span>
-                    <span className="skill-name">{skill}</span>
-                  </motion.div>
-                ))}
-              </motion.div>
+                
+                <motion.div 
+                  className="skills-tags-wrapper"
+                  variants={{
+                    hidden: { opacity: 0 },
+                    show: {
+                      opacity: 1,
+                      transition: { staggerChildren: 0.05, delayChildren: 0.2 }
+                    }
+                  }}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                >
+                  {category.skills.map((skill, sIdx) => (
+                    <motion.div key={sIdx} variants={tagVariants} className="skill-tag">
+                      <span className="skill-dot" style={{ backgroundColor: category.color, boxShadow: `0 0 8px ${category.color}80` }}></span>
+                      <span className="skill-name">{skill}</span>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </GlowBorderCard>
             </motion.div>
           ))}
         </motion.div>

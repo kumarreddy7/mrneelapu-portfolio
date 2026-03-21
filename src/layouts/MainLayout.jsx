@@ -1,23 +1,48 @@
 import React from 'react';
 import { Layout, Menu } from 'antd';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses, Mail } from 'lucide-react';
 import './MainLayout.css';
 
 const { Sider, Content } = Layout;
 
 const MainLayout = ({ children }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [activeKey, setActiveKey] = React.useState('dashboard');
 
   const menuItems = [
-    { key: '/', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
-    { key: '/projects', icon: <FolderKanban size={20} />, label: 'Projects' },
-    { key: '/experience', icon: <Briefcase size={20} />, label: 'Experience' },
-    { key: '/skills', icon: <Code2 size={20} />, label: 'Skills' },
-    { key: '/xr', icon: <Glasses size={20} />, label: 'XR Showcase' },
-    { key: '/connect', icon: <Mail size={20} />, label: 'Connect' },
+    { key: 'dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+    { key: 'projects', icon: <FolderKanban size={20} />, label: 'Projects' },
+    { key: 'experience', icon: <Briefcase size={20} />, label: 'Experience' },
+    { key: 'skills', icon: <Code2 size={20} />, label: 'Skills' },
+    { key: 'xr', icon: <Glasses size={20} />, label: 'XR Showcase' },
+    { key: 'connect', icon: <Mail size={20} />, label: 'Connect' },
   ];
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveKey(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -40% 0px' }
+    );
+
+    menuItems.forEach((item) => {
+      const el = document.getElementById(item.key);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleMenuClick = ({ key }) => {
+    const element = document.getElementById(key);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <Layout style={{ minHeight: '100vh', background: 'transparent' }}>
@@ -33,9 +58,9 @@ const MainLayout = ({ children }) => {
         </div>
         <Menu
           mode="inline"
-          selectedKeys={[location.pathname]}
+          selectedKeys={[activeKey]}
           items={menuItems}
-          onClick={({ key }) => navigate(key)}
+          onClick={handleMenuClick}
           className="sidebar-menu"
         />
       </Sider>

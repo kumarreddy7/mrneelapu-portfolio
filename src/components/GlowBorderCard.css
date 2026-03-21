@@ -1,0 +1,28 @@
+/* Global Vengeance UI Glow Border Card - Static Glass Variant */
+
+.global-glow-border-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 1px; /* Border thickness */
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1); /* Subtle static border */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.global-glow-border-card:hover {
+  transform: translateY(-2px);
+  background: rgba(59, 130, 246, 0.3); /* Subtle blue glow border on hover */
+  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.2);
+}
+
+.global-glow-border-card-inner {
+  position: relative;
+  background: rgba(10, 10, 12, 0.75); /* v-bg-card */
+  border-radius: 19px;
+  padding: 2.5rem;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  backdrop-filter: blur(20px);
+}

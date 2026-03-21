@@ -3,6 +3,7 @@ import { Row, Col, Typography, Tag, Modal, Button } from 'antd';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Code2, Layers, Gamepad2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import GlowBorderCard from '../components/GlowBorderCard';
 import './Projects.css';
 
 const { Title, Paragraph } = Typography;
@@ -76,27 +77,29 @@ const Projects = () => {
             <motion.div 
               key={project.id} 
               variants={itemVariants}
-              className="project-card glass-panel"
               onClick={() => setSelectedProject(project)}
               whileHover={{ y: -8, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
+              style={{ cursor: 'pointer', height: '100%' }}
             >
-              <div className="project-card-header">
-                <div className="project-icon" style={{ color: project.color, background: `${project.color}20` }}>
-                  {project.icon}
+              <GlowBorderCard className="project-card-wrapper" style={{ height: '100%' }}>
+                <div className="project-card-header">
+                  <div className="project-icon" style={{ color: project.color, background: `${project.color}20` }}>
+                    {project.icon}
+                  </div>
+                  <span className="project-category" style={{ color: project.color }}>{project.category}</span>
                 </div>
-                <span className="project-category" style={{ color: project.color }}>{project.category}</span>
-              </div>
-              
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-desc text-secondary">{project.description}</p>
-              
-              <div className="project-tech">
-                {project.tech.slice(0, 3).map(t => (
-                  <Tag key={t} className="glass-tag tech-tag">{t}</Tag>
-                ))}
-                {project.tech.length > 3 && <Tag className="glass-tag tech-tag">+{project.tech.length - 3}</Tag>}
-              </div>
+                
+                <h3 className="project-title" style={{ color: '#fff', fontSize: '1.4rem', marginTop: '1rem', fontWeight: 600 }}>{project.title}</h3>
+                <p className="project-desc text-secondary" style={{ marginTop: '0.8rem', lineHeight: 1.6 }}>{project.description}</p>
+                
+                <div className="project-tech" style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {project.tech.slice(0, 3).map(t => (
+                    <Tag key={t} className="glass-tag tech-tag" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', borderRadius: '6px', padding: '4px 10px' }}>{t}</Tag>
+                  ))}
+                  {project.tech.length > 3 && <Tag className="glass-tag tech-tag" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', borderRadius: '6px', padding: '4px 10px' }}>+{project.tech.length - 3}</Tag>}
+                </div>
+              </GlowBorderCard>
             </motion.div>
           ))}
         </motion.div>

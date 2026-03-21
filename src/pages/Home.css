@@ -1,0 +1,24 @@
+.home-scroll-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.scroll-section {
+  width: 100%;
+  min-height: 100vh;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.scroll-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Connect section might have its own 100vh definition earlier that we need to override or respect */
+.connect-scroll-override {
+  padding-top: 0;
+}

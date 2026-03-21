@@ -11,6 +11,21 @@
   z-index: 10;
 }
 
+/* Fix for transparent hamburger menu on mobile */
+.ant-layout-sider-zero-width-trigger {
+  background: #3b82f6 !important; /* var(--accent-blue) */
+  color: #ffffff !important;
+  opacity: 1 !important;
+  top: 16px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 0 8px 8px 0 !important;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 .sidebar-header {
   padding: 40px 24px;
   text-align: center;

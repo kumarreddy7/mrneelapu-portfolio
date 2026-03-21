@@ -2,13 +2,9 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ConfigProvider, theme } from 'antd';
 import MainLayout from './layouts/MainLayout';
-import Dashboard from './pages/Dashboard';
-import Projects from './pages/Projects';
-import Experience from './pages/Experience';
-import Skills from './pages/Skills';
-import XRShowcase from './pages/XRShowcase';
-import Connect from './pages/Connect';
+import Home from './pages/Home';
 import './App.css';
+
 function App() {
   return (
     <ConfigProvider
@@ -28,12 +24,7 @@ function App() {
       <Router>
         <MainLayout>
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/experience" element={<Experience />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/xr" element={<XRShowcase />} />
-            <Route path="/connect" element={<Connect />} />
+            <Route path="/" element={<Home />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </MainLayout>

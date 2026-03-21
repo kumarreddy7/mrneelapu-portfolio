@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Terminal, Gamepad2, Blocks, ArrowRight, Zap, Code2, Briefcase } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import GlowBorderCard from '../components/GlowBorderCard';
 import './Dashboard.css';
 
 const { Title, Paragraph } = Typography;
@@ -36,35 +37,32 @@ const Dashboard = () => {
       <div className="dashboard-container">
         
         {/* Header / Hero Section */}
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="hero-section glass-panel">
+        <GlowBorderCard className="hero-section v-hero-override">
           <div className="hero-content">
-            <div className="status-badge">
-              <span className="pulse-dot"></span> System Online
+            <div className="status-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '20px', color: '#60a5fa', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
+              <span className="pulse-dot" style={{ width: '8px', height: '8px', background: '#3b82f6', borderRadius: '50%', boxShadow: '0 0 10px #3b82f6' }}></span> System Online
             </div>
-            <Title level={1} className="hero-title">
+            <Title level={1} className="hero-title v-title" style={{ fontSize: '3.5rem', marginBottom: '0.5rem', marginTop: 0 }}>
               Hi, I'm <span className="text-gradient">Kumar Reddy Neelapu</span>
             </Title>
-            <Title level={3} className="hero-subtitle">
-              Video Game Developer
+            <Title level={3} className="hero-subtitle text-secondary" style={{ marginTop: 0, fontWeight: 400, letterSpacing: '2px', color: '#94a3b8' }}>
+              VIDEO GAME DEVELOPER
             </Title>
-            <Paragraph className="hero-desc text-secondary">
+            <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.1rem', lineHeight: 1.7, marginTop: '2rem' }}>
               I specialize in Games, XR, and Scalable Platforms. I build premium interactive interfaces and high-performance applications designed to feel like operating systems.
             </Paragraph>
-            <div className="hero-actions">
-              <Button type="primary" size="large" className="neon-button primary" onClick={() => navigate('/projects')}>
-                View Projects <ArrowRight size={16} style={{ marginLeft: 8 }} />
-              </Button>
-              <Button size="large" className="neon-button secondary" onClick={() => navigate('/experience')}>
-                Experience
-              </Button>
+            <div className="hero-actions" style={{ display: 'flex', gap: '1rem', marginTop: '3rem' }}>
+              <button className="animated-v-btn" style={{ width: '220px' }} onClick={() => {
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}>
+                View Projects <ArrowRight size={16} />
+              </button>
             </div>
           </div>
-          <div className="hero-graphic">
-            <div className="graphic-ring ring-1"></div>
-            <div className="graphic-ring ring-2"></div>
-            <Terminal size={64} className="graphic-icon" color="var(--accent-blue)" />
+          <div className="hero-graphic" style={{ position: 'absolute', right: '10%', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}>
+            <Terminal size={120} color="rgba(59, 130, 246, 0.4)" strokeWidth={1} style={{ filter: 'drop-shadow(0 0 30px rgba(59, 130, 246, 0.3))' }} />
           </div>
-        </motion.div>
+        </GlowBorderCard>
 
         {/* Quick Nav Cards */}
         <div className="section-title">

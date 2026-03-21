@@ -3,6 +3,7 @@ import { Typography, Timeline } from 'antd';
 import { motion } from 'framer-motion';
 import { Briefcase, Crosshair, Server, Gamepad2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import GlowBorderCard from '../components/GlowBorderCard';
 import './Experience.css';
 
 const { Title, Paragraph } = Typography;
@@ -76,28 +77,30 @@ const Experience = () => {
               children: (
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + index * 0.15, duration: 0.5 }}
-                  className="glass-panel experience-card"
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5 }}
                 >
-                  <div className="exp-card-header">
-                    <div>
-                      <h2 className="exp-role text-gradient">{item.role}</h2>
-                      <h3 className="exp-company">{item.company}</h3>
+                  <GlowBorderCard className="experience-card glow-override-exp">
+                    <div className="exp-card-header">
+                      <div>
+                        <h2 className="exp-role text-gradient">{item.role}</h2>
+                        <h3 className="exp-company">{item.company}</h3>
+                      </div>
+                      <div className="exp-period" style={{ color: item.color, background: `${item.color}15` }}>
+                        {item.period}
+                      </div>
                     </div>
-                    <div className="exp-period" style={{ color: item.color, background: `${item.color}15` }}>
-                      {item.period}
-                    </div>
-                  </div>
-                  
-                  <ul className="exp-impact-list text-secondary">
-                    {item.impact.map((point, idx) => (
-                      <li key={idx}>
-                        <span className="bullet-point" style={{ backgroundColor: item.color }}></span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                    
+                    <ul className="exp-impact-list text-secondary">
+                      {item.impact.map((point, idx) => (
+                        <li key={idx}>
+                          <span className="bullet-point" style={{ backgroundColor: item.color }}></span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </GlowBorderCard>
                 </motion.div>
               )
             }))}
