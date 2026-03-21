@@ -42,10 +42,10 @@ const Dashboard = () => {
               <span className="pulse-dot"></span> System Online
             </div>
             <Title level={1} className="hero-title">
-              Hi, I'm <span className="text-gradient">Neelapu</span>
+              Hi, I'm <span className="text-gradient">Kumar Reddy Neelapu</span>
             </Title>
             <Title level={3} className="hero-subtitle">
-              Interactive Systems Engineer
+              Video Game Developer
             </Title>
             <Paragraph className="hero-desc text-secondary">
               I specialize in Games, XR, and Scalable Platforms. I build premium interactive interfaces and high-performance applications designed to feel like operating systems.

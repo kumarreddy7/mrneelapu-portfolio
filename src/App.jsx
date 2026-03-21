@@ -7,8 +7,8 @@ import Projects from './pages/Projects';
 import Experience from './pages/Experience';
 import Skills from './pages/Skills';
 import XRShowcase from './pages/XRShowcase';
+import Connect from './pages/Connect';
 import './App.css';
-
 function App() {
   return (
     <ConfigProvider
@@ -33,6 +33,7 @@ function App() {
             <Route path="/experience" element={<Experience />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/xr" element={<XRShowcase />} />
+            <Route path="/connect" element={<Connect />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </MainLayout>

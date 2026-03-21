@@ -1,7 +1,7 @@
 import React from 'react';
 import { Layout, Menu } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses } from 'lucide-react';
+import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses, Mail } from 'lucide-react';
 import './MainLayout.css';
 
 const { Sider, Content } = Layout;
@@ -16,6 +16,7 @@ const MainLayout = ({ children }) => {
     { key: '/experience', icon: <Briefcase size={20} />, label: 'Experience' },
     { key: '/skills', icon: <Code2 size={20} />, label: 'Skills' },
     { key: '/xr', icon: <Glasses size={20} />, label: 'XR Showcase' },
+    { key: '/connect', icon: <Mail size={20} />, label: 'Connect' },
   ];
 
   return (
@@ -27,8 +28,8 @@ const MainLayout = ({ children }) => {
         collapsedWidth="0"
       >
         <div className="sidebar-header">
-          <h2 className="text-gradient">O.S. Neelapu</h2>
-          <span className="subtitle">Systems Engineer</span>
+          <h2 className="text-gradient">Mr Neelapu</h2>
+          <span className="subtitle">Game Developer</span>
         </div>
         <Menu
           mode="inline"
