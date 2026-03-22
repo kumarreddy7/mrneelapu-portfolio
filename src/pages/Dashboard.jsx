@@ -45,12 +45,12 @@ const Dashboard = () => {
             </div>
             
             <Title level={1} className="hero-title v-title" style={{ fontSize: '4rem', marginBottom: '0.5rem', marginTop: 0 }}>
-              <span className="text-secondary" style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>Neelapu</span>
-              Interactive Systems Engineer
+              <span className="text-secondary" style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>Kumar Reddy Neelapu</span>
+              Game Developer
             </Title>
             
             <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: '1.5rem', color: '#cbd5e1', maxWidth: '800px' }}>
-              Building Multiplayer Systems, XR Experiences & Scalable Game Platforms
+              Unity 2D, 3D, AR/VR • Senior Developer with 4+ years experience creating games, training simulations, and immersive XR solutions across PC, Mobile, and Meta Quest.
             </Paragraph>
             
             <div className="hero-actions" style={{ display: 'flex', gap: '1.5rem', marginTop: '3rem', flexWrap: 'wrap' }}>

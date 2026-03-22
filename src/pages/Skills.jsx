@@ -1,7 +1,7 @@
 import React from 'react';
 import { Row, Col, Typography } from 'antd';
 import { motion } from 'framer-motion';
-import { MonitorPlay, Database, Layers, Glasses } from 'lucide-react';
+import { MonitorPlay, Database, Layers, Glasses, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Skills.css';
@@ -10,28 +10,28 @@ const { Title, Paragraph } = Typography;
 
 const skillCategories = [
   {
-    title: 'Game Systems',
+    title: 'Game Engines & Specialized',
     icon: <MonitorPlay size={28} />,
     color: 'var(--accent-blue)',
-    skills: ['Unity', 'C#', 'Photon']
+    skills: ['Unity', 'Unreal', 'Three.js / A-Frame', 'PlayCanvas', 'GameMaker', '2D / 3D / AR / VR']
   },
   {
-    title: 'XR',
-    icon: <Glasses size={28} />,
-    color: '#ec4899',
-    skills: ['AR/VR', 'Three.js', 'A-Frame']
+    title: 'Programming Languages',
+    icon: <Code2 size={28} />,
+    color: '#8b5cf6',
+    skills: ['C#', 'C++', 'Java', 'Python', 'Go', 'JavaScript']
   },
   {
-    title: 'Frontend',
+    title: 'Networking & Multiplayer',
     icon: <Layers size={28} />,
-    color: 'var(--accent-purple)',
-    skills: ['React', 'Ant Design']
+    color: '#ec4899',
+    skills: ['Photon (PUN)', 'PlayFab', 'WebSockets', 'LiveOps']
   },
   {
-    title: 'Backend (Learning)',
+    title: 'Web & Databases',
     icon: <Database size={28} />,
     color: '#10b981',
-    skills: ['Node.js', 'WebSockets']
+    skills: ['Angular', 'React', 'Flutter', 'HTML5 & CSS3', 'MySQL', 'Node.js']
   }
 ];
 

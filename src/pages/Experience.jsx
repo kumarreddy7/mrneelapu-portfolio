@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Timeline } from 'antd';
 import { motion } from 'framer-motion';
-import { Briefcase, Crosshair, Server, Gamepad2 } from 'lucide-react';
+import { Briefcase, Crosshair, Server, Gamepad2, Glasses, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Experience.css';
@@ -10,39 +10,63 @@ const { Title, Paragraph } = Typography;
 
 const experienceData = [
   {
-    role: 'Lead Interactive Systems Engineer',
-    company: 'Nexus Realities',
-    period: '2023 - Present',
-    icon: <Gamepad2 size={20} />,
-    color: 'var(--accent-purple)',
+    role: 'Senior Unity Developer',
+    company: 'Spatial Grid',
+    period: '2025 - Present',
+    icon: <Glasses size={20} />,
+    color: '#8b5cf6', // purple
     impact: [
-      'Architected a distributed multiplayer game server handling up to 10k concurrent connections using Rust and WebSockets.',
-      'Developed an in-house WebGL renderer for a browser-based MMO, improving framerates by 40% over off-the-shelf alternatives.',
-      'Mentored a team of 4 frontend engineers on state management and performance optimization.'
+      'Designed and developed immersive VR training simulations and Web AR solutions using Unity, Unreal Engine, Three.js, A-Frame, and 8thWall.',
+      'Optimized application performance and usability through efficient rendering techniques and integrated apps with external APIs and cloud services.',
+      'Mentored junior developers, reviewed code, and researched emerging AR/VR technologies.'
     ]
   },
   {
-    role: 'Platform Engineer',
-    company: 'Synapse Tech',
-    period: '2020 - 2023',
+    role: 'Full Stack Dev / Technical Trainer',
+    company: 'Freelance',
+    period: 'Jan 2024 - Jan 2025',
     icon: <Server size={20} />,
-    color: 'var(--accent-blue)',
+    color: '#10b981', // green
     impact: [
-      'Built a scalable microservices architecture adopting Node.js and Docker, reducing deployment times to under 5 minutes.',
-      'Designed highly interactive, low-latency dashboard interfaces using React and Canvas APIs.',
-      'Implemented robust CI/CD pipelines ensuring zero-downtime deployments for continuous system upgrades.'
+      'Designed and delivered intensive training modules on full-stack development (Java, Angular, Flutter, Go, SQL).',
+      'Mentored students on real-time projects and industry best practices like Agile, clean code, and design patterns.',
+      'Demonstrated cross-platform software development workflows to solve complex algorithmic challenges.'
     ]
   },
   {
-    role: 'Creative Developer',
-    company: 'Vanguard Interfaces',
-    period: '2018 - 2020',
-    icon: <Crosshair size={20} />,
-    color: '#10b981',
+    role: 'Test Engineer / Associate Game Designer',
+    company: 'Indium Software (CSR2)',
+    period: 'Jan 2022 - Jan 2024',
+    icon: <Gamepad2 size={20} />,
+    color: '#3b82f6', // blue
     impact: [
-      'Prototyped WebVR and WebXR experiences for product visualization in the browser.',
-      'Created custom UI component libraries translating complex product specs into intuitive responsive designs.',
-      'Enhanced client retention by delivering highly polished, animated marketing websites.'
+      'Developed and launched live events for CSR2, contributing to over $20M in revenue and boosting daily active users.',
+      'Implemented car physics systems in Unity to ensure realistic handling and integrated 3D assets across release branches.',
+      'Managed Live-Ops content, scheduling, and IAP integrations to drive heavy player retention.'
+    ]
+  },
+  {
+    role: 'Game Programmer',
+    company: 'GoLive Games',
+    period: 'Sept 2021 - Dec 2021',
+    icon: <Code2 size={20} />,
+    color: '#f59e0b', // amber
+    impact: [
+      'Authored clean, reusable C# logic and actively participated in core level and game design pipelines.',
+      'Engineered dynamic particle systems and rapidly fixed gameplay bugs during development cycles.',
+      'Integrated Google AdMob and configured complex In-App Purchase ecosystems.'
+    ]
+  },
+  {
+    role: 'Unity Game Designer',
+    company: 'Colour Moon Technologies',
+    period: 'Jan 2021 - Aug 2021',
+    icon: <Crosshair size={20} />,
+    color: '#ec4899', // pink
+    impact: [
+      'Owned end-to-end development of real-time multiplayer infrastructure using Photon PUN and PlayFab.',
+      'Deployed casual mobile games (Ludo, Rummy, Puzzles) and optimized code for smooth Android performance.',
+      'Integrated third-party SDKs for analytics and monetization, improving session reliability for thousands of users.'
     ]
   }
 ];
