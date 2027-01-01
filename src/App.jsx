@@ -1,40 +1,69 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { ConfigProvider, theme } from 'antd';
-import { MotionConfig } from 'framer-motion';
-import MainLayout from './layouts/MainLayout';
-import Home from './pages/Home';
-import { useTheme } from './utils/theme';
+import { useEffect, useState } from 'react';
+import ThemeToggle from './components/ThemeToggle';
+import Contact from './sections/Contact';
+import Experience from './sections/Experience';
+import Hero from './sections/Hero';
+import Skills from './sections/Skills';
+import Work from './sections/Work';
+import './App.css';
+
+const SECTIONS = [
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+
+/** Id of the section crossing the upper part of the screen. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        setCurrent((previous) => {
+          if (entry.isIntersecting) return entry.target.id;
+          return previous === entry.target.id ? null : previous;
+        });
+      }),
+      { rootMargin: '-30% 0px -69% 0px' },
+    );
+    SECTIONS.forEach(({ id }) => observer.observe(document.getElementById(id)));
+    return () => observer.disconnect();
+  }, []);
+  return current;
+}
 
 function App() {
-  const isLight = useTheme() === 'light';
+  const current = useCurrentSection();
+
+  // The browser looks for the #section before React has drawn it, so go there once it exists.
+  useEffect(() => {
+    const target = SECTIONS.find(({ id }) => `#${id}` === window.location.hash);
+    if (target) document.getElementById(target.id).scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   return (
-    <ConfigProvider
-      theme={{
-        algorithm: isLight ? theme.defaultAlgorithm : theme.darkAlgorithm,
-        token: {
-          colorPrimary: '#3b82f6',
-          colorBgBase: isLight ? '#ffffff' : '#0f172a',
-          colorBgContainer: isLight ? '#ffffff' : 'rgba(30, 41, 59, 0.4)',
-          colorBgElevated: isLight ? '#ffffff' : '#1e293b',
-          colorBorder: isLight ? 'rgba(15, 23, 42, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-          fontFamily: "'Inter', sans-serif",
-          borderRadius: 8,
-        },
-      }}
-    >
-      <MotionConfig reducedMotion="user">
-        <Router>
-          <MainLayout>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </MainLayout>
-        </Router>
-      </MotionConfig>
-    </ConfigProvider>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="wrap">
+          <a className="site-name" href="#top">Kumar Reddy Neelapu</a>
+          <nav aria-label="Sections">
+            {SECTIONS.map(({ id, label }) => (
+              <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined}>{label}</a>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
+      </header>
+      <main id="main">
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+    </>
   );
 }
 

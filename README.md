@@ -4,7 +4,7 @@ Personal site of Kumar Reddy Neelapu, game and XR developer.
 
 Live: <https://mrneelapu-portfolio.vercel.app>
 
-Built with React, Vite, Ant Design and Framer Motion.
+Built with React and Vite, with a small Python search API for the Field Assist demo.
 
 ## Run locally
 

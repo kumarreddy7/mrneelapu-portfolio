@@ -1,0 +1,260 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  color-scheme: dark;
+  --bg: #17181a;
+  --panel: #212326;
+  --input: #17181a;
+  --line: #3a3e43;
+  --line-strong: #6d747c;
+  --text: #eceef0;
+  --muted: #a8aeb5;
+  --accent: #86b1ff;
+  --on-accent: #0e1a30;
+  --accent-hover: #a5c5ff;
+  --mark: #2c4471;
+  --error: #ff9a93;
+  --ok: #7fd08e;
+  --axis-x: #f0605c;
+  --axis-y: #6cc24a;
+  --axis-z: #5b93ff;
+  --scene-grid: #34383d;
+  --scene-edge: #101113;
+  --scene-0-dark: 62, 66, 72;
+  --scene-0-light: 190, 196, 203;
+  --scene-1-dark: 42, 45, 50;
+  --scene-1-light: 128, 134, 142;
+  --scene-2-dark: 20, 22, 26;
+  --scene-2-light: 48, 54, 62;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eff0f1;
+  --panel: #ffffff;
+  --input: #ffffff;
+  --line: #d0d3d7;
+  --line-strong: #7b828a;
+  --text: #17191c;
+  --muted: #545b63;
+  --accent: #1c55c4;
+  --on-accent: #ffffff;
+  --accent-hover: #143f95;
+  --mark: #cfe0ff;
+  --error: #b3261e;
+  --ok: #1f6b31;
+  --axis-x: #d63a36;
+  --axis-y: #3d8f22;
+  --axis-z: #2463dc;
+  --scene-grid: #cdd1d5;
+  --scene-edge: #4a5057;
+  --scene-0-dark: 142, 148, 155;
+  --scene-0-light: 250, 251, 252;
+  --scene-1-dark: 92, 98, 105;
+  --scene-1-light: 176, 182, 189;
+  --scene-2-dark: 32, 36, 41;
+  --scene-2-light: 70, 77, 86;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Archivo Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-stretch: 112%;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.3125rem;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--input);
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1168px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+.lead {
+  max-width: 34em;
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 479.98px) {
+  .wrap {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

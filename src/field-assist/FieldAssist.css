@@ -1,172 +1,83 @@
 .fa-page {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 32px 24px 80px;
-  line-height: 1.65;
+  max-width: 808px;
+  padding-bottom: 80px;
 }
 
-.fa-page a {
-  color: var(--link);
-}
-
-.fa-nav {
+.fa-page header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 48px;
+  min-height: 64px;
+  margin-bottom: clamp(24px, 5vw, 48px);
 }
 
-.fa-nav-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.fa-nav a,
+.fa-page header a,
 .fa-source {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  text-decoration: none;
-}
-
-.fa-nav a:hover,
-.fa-source:hover {
-  text-decoration: underline;
-}
-
-.fa-page h1 {
-  display: inline-block;
-  font-size: clamp(36px, 9vw, 52px);
-  line-height: 1.2;
-}
-
-.fa-lead {
-  margin: 8px 0 28px;
-  color: var(--text-body);
-  font-size: 1.1rem;
-}
-
-.fa-form {
-  display: flex;
-  gap: 12px;
-}
-
-.fa-form input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 16px;
-  border: 1px solid rgba(var(--tint), 0.2);
-  border-radius: 10px;
-  background: rgba(var(--tint), 0.05);
-  color: var(--text-primary);
-  font: inherit;
-}
-
-.fa-form input::placeholder {
-  color: var(--text-secondary);
-}
-
-.fa-page :is(input, button, a, summary):focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
-
-.fa-form button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 24px;
-  min-height: 50px;
-  border: 0;
-  border-radius: 10px;
-  background: #2563eb;
-  color: #fff;
-  font: inherit;
   font-weight: 600;
-  cursor: pointer;
 }
 
-.fa-form button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.fa-examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.fa-page .lead {
   margin: 16px 0 32px;
 }
 
-.fa-examples button {
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 1px solid rgba(var(--tint), 0.15);
-  border-radius: 20px;
-  background: transparent;
-  color: var(--text-body);
-  font: inherit;
-  font-size: 0.9rem;
-  text-align: left;
-  cursor: pointer;
+.fa-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
 }
 
-.fa-examples button:hover {
-  border-color: var(--link);
-}
-
-.fa-card {
-  padding: 24px;
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  border-radius: 16px;
-  background: var(--bg-card);
-}
-
-.fa-missing {
-  border-color: rgba(245, 158, 11, 0.5);
-}
-
-.fa-card h2 {
+.fa-form div {
   display: flex;
-  align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  font-size: 1.15rem;
 }
 
-.fa-text {
-  color: var(--text-body);
-  overflow-wrap: anywhere;
+.fa-form .button {
+  flex-shrink: 0;
+  min-width: 112px;
 }
 
-.fa-text + .fa-source {
+.fa-answer {
+  margin-top: 32px;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.fa-answer h2 {
+  font-size: 1.3125rem;
+  font-stretch: 100%;
+}
+
+.fa-answer p {
+  margin-top: 12px;
+}
+
+.fa-answer .muted {
   margin-top: 4px;
 }
 
-.fa-page mark {
-  border-radius: 3px;
-  background: rgba(59, 130, 246, 0.3);
-  color: var(--text-primary);
+.fa-answer .fa-source {
+  margin-top: 8px;
 }
 
 .fa-error {
+  margin-top: 24px;
   color: var(--error);
 }
 
-.fa-others h3 {
-  margin: 24px 0 8px;
-  color: var(--text-secondary);
-  font-size: 1rem;
+.fa-others h3,
+.fa-examples h3 {
+  margin: 32px 0 8px;
+  font-size: 1.0625rem;
 }
 
-.fa-others details {
-  padding: 0;
-  border-top: 1px solid rgba(var(--tint), 0.1);
+.fa-others details,
+.fa-examples li {
+  border-top: 1px solid var(--line);
 }
 
 .fa-others summary {
@@ -174,53 +85,55 @@
   cursor: pointer;
 }
 
-.fa-others .fa-text {
-  margin-top: 10px;
+.fa-others .fa-source {
+  margin-bottom: 8px;
 }
 
-.fa-about {
-  margin-top: 64px;
-  color: var(--text-body);
+.fa-examples button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fa-examples button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .fa-about h2 {
-  margin: 32px 0 8px;
-  color: var(--text-primary);
-  font-size: 1.3rem;
+  margin: 64px 0 12px;
+  font-size: 1.625rem;
 }
 
-.fa-scores {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
+.fa-about p + p {
+  margin-top: 16px;
+}
+
+.fa-about dl {
   margin-top: 20px;
 }
 
-.fa-scores div {
+.fa-about dl div {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
 }
 
-.fa-scores dt {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.fa-scores dd {
-  color: var(--text-primary);
-  font-size: 1.8rem;
+.fa-about dd {
+  flex-shrink: 0;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.fa-note {
-  margin-top: 24px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 560px) {
-  .fa-form {
+@media (max-width: 479.98px) {
+  .fa-form div {
     flex-direction: column;
   }
 }
