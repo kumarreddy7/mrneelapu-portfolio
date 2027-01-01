@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import ThemeToggle from './components/ThemeToggle';
+import WorldView from './components/WorldView';
 import Contact from './sections/Contact';
 import Experience from './sections/Experience';
 import Hero from './sections/Hero';
 import Skills from './sections/Skills';
 import Work from './sections/Work';
+import { supportsWorld } from './utils/supportsWorld';
 import './App.css';
+
+const showWorld = supportsWorld();
+document.documentElement.dataset.world = showWorld ? 'on' : 'off';
 
 const SECTIONS = [
   { id: 'work', label: 'Work' },
@@ -14,7 +19,7 @@ const SECTIONS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-/** Id of the section crossing the upper part of the screen. */
+/** Id of the section crossing the middle of the screen. */
 function useCurrentSection() {
   const [current, setCurrent] = useState(null);
   useEffect(() => {
@@ -25,7 +30,8 @@ function useCurrentSection() {
           return previous === entry.target.id ? null : previous;
         });
       }),
-      { rootMargin: '-30% 0px -69% 0px' },
+      // A line just under the 3D view on phones, and across the middle when they sit side by side
+      { rootMargin: '-50% 0px -49% 0px' },
     );
     SECTIONS.forEach(({ id }) => observer.observe(document.getElementById(id)));
     return () => observer.disconnect();
@@ -46,16 +52,15 @@ function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
-        <div className="wrap">
-          <a className="site-name" href="#top">Kumar Reddy Neelapu</a>
-          <nav aria-label="Sections">
-            {SECTIONS.map(({ id, label }) => (
-              <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined}>{label}</a>
-            ))}
-          </nav>
-          <ThemeToggle />
-        </div>
+        <a className="site-name" href="#top">Kumar Reddy Neelapu</a>
+        <nav aria-label="Sections">
+          {SECTIONS.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <ThemeToggle />
       </header>
+      {showWorld && <WorldView />}
       <main id="main">
         <Hero />
         <Work />

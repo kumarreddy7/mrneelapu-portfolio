@@ -49,7 +49,9 @@
 
 .fa-answer h2 {
   font-size: 1.3125rem;
+  color: var(--text);
   font-stretch: 100%;
+  font-weight: 700;
 }
 
 .fa-answer p {
@@ -95,14 +97,15 @@
   padding: 10px 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--text);
   text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .fa-examples button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
 }
 
 .fa-about h2 {

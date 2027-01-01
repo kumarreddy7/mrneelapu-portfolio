@@ -4,7 +4,7 @@ Where things live, how they connect, and what to watch for when editing.
 
 ## Overview
 
-Two static pages and one Python function. React 19 and Vite 8, plain JavaScript and plain CSS. No UI library and no router. Live at <https://mrneelapu-portfolio.vercel.app>.
+Two static pages and one Python function. React 19 and Vite 8, plain JavaScript and plain CSS. Three.js draws the 3D view. No UI library and no router. Live at <https://mrneelapu-portfolio.vercel.app>.
 
 | Page | HTML | Code |
 |---|---|---|
@@ -26,8 +26,8 @@ Two static pages and one Python function. React 19 and Vite 8, plain JavaScript 
 | To change | Edit |
 |---|---|
 | Jobs, skills, planned projects | `src/data/content.js` |
-| Headline, summary, key facts | `src/sections/Hero.jsx` |
-| Live project panel | `src/sections/Work.jsx` |
+| Headline and summary | `src/sections/Hero.jsx` |
+| Live project text | `src/sections/Work.jsx` |
 | Contact links | `src/sections/Contact.jsx` |
 | Contact form fields and messages | `src/components/ContactForm.jsx` |
 | Menu and section order | `src/App.jsx` (`SECTIONS` and the list inside `<main>`) |
@@ -35,14 +35,31 @@ Two static pages and one Python function. React 19 and Vite 8, plain JavaScript 
 
 Years of experience appear in `Hero.jsx` only. Test scores on both pages come from `projects/field-assist/eval/results.json`.
 
+## The 3D world
+
+The page is a small floating world. Each stop in the text has an island, and the camera flies between them on scroll.
+
+| File | Job |
+|---|---|
+| `src/components/WorldView.jsx` | Loads the world after the text and connects it to the page |
+| `src/scene/world.js` | Renderer, lights, camera path, picking islands |
+| `src/scene/stations.js` | The model on each island and its moving parts |
+| `src/scene/builder.js` | Makes simple coloured shapes and merges them into few draw calls |
+| `src/scene/scrollView.js` | Works out which stop is being read |
+
+- Each `data-stop` in the page must match an id in `STATIONS`, in the same order. Jobs take theirs from `id` in `src/data/content.js`.
+- To add an island: write a model function, add it to `STATIONS`, and give the text block the same `data-stop`.
+- Wide screens put text left and world right. Upright phones and tablets put the world above the text. The switch is written twice, in `App.css` and `scrollView.js`.
+- The world lowers its own quality if frames are slow, then stops its moving parts.
+- With reduced motion on, nothing moves by itself and the camera cuts. Without WebGL 2, the page is a plain column of text.
+- Screen readers skip the world. Everything it does is also in the menu.
+
 ## Design
 
-- Neutral greys, one blue accent, and the red, green and blue axis colours Unity uses. Axis red and green appear only in the 3D view.
-- Font: Archivo, bundled with the site. Headings use its wider width.
-- All colours are variables in `src/base.css`. Dark is the default set and light overrides it. Use the variables, not fixed colours.
-- `src/base.css` holds shared pieces: buttons, inputs, headings, page width. `src/App.css` and `src/field-assist/FieldAssist.css` hold page layout.
+- Mint and dark text by day, deep teal and yellow headings by night. Colours are variables in `src/base.css`. The world's own colours are `PALETTE` in `builder.js`.
+- Font: Archivo, bundled with the site. Large headings use its widest width.
+- `src/base.css` holds shared pieces: buttons, inputs, headings. `src/App.css` and `src/field-assist/FieldAssist.css` hold page layout.
 - `src/utils/theme.js` switches the theme and remembers the choice. Each HTML file sets it before first paint.
-- `src/utils/headsetScene.js` draws the headset on a 2D canvas, without WebGL. It draws only while something moves.
 - Supported widths: 280px and up. Oldest browsers targeted: Chrome 88, Edge 88, Firefox 78, Safari 14.
 
 ## Field Assist

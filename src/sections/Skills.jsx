@@ -1,7 +1,7 @@
 import { skills } from '../data/content';
 
 const Skills = () => (
-  <section className="section wrap" id="skills">
+  <section className="stop" id="skills" data-stop="skills">
     <h2>Skills</h2>
     <dl className="skills">
       {skills.map(({ area, detail, tools }) => (

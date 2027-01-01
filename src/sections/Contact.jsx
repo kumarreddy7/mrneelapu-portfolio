@@ -7,19 +7,17 @@ const LINKS = [
 ];
 
 const Contact = () => (
-  <section className="section wrap contact" id="contact">
-    <div>
-      <h2>Contact</h2>
-      <p className="lead">Have a role, a project or a question? Send a message and I will reply by email.</p>
-      <ul className="links">
-        {LINKS.map(({ name, url }) => (
-          <li key={name}>
-            <a href={url} target="_blank" rel="noopener noreferrer">{name} <ExternalLink size={16} aria-hidden="true" /></a>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <section className="stop contact" id="contact" data-stop="contact">
+    <h2>Contact</h2>
+    <p className="lead">Have a role, a project or a question? Send a message and I will reply by email.</p>
     <ContactForm />
+    <ul className="links">
+      {LINKS.map(({ name, url }) => (
+        <li key={name}>
+          <a href={url} target="_blank" rel="noopener noreferrer">{name} <ExternalLink size={16} aria-hidden="true" /></a>
+        </li>
+      ))}
+    </ul>
   </section>
 );
 

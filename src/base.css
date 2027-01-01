@@ -2,58 +2,38 @@
 
 :root {
   color-scheme: dark;
-  --bg: #17181a;
-  --panel: #212326;
-  --input: #17181a;
-  --line: #3a3e43;
-  --line-strong: #6d747c;
-  --text: #eceef0;
-  --muted: #a8aeb5;
-  --accent: #86b1ff;
-  --on-accent: #0e1a30;
-  --accent-hover: #a5c5ff;
-  --mark: #2c4471;
-  --error: #ff9a93;
-  --ok: #7fd08e;
-  --axis-x: #f0605c;
-  --axis-y: #6cc24a;
-  --axis-z: #5b93ff;
-  --scene-grid: #34383d;
-  --scene-edge: #101113;
-  --scene-0-dark: 62, 66, 72;
-  --scene-0-light: 190, 196, 203;
-  --scene-1-dark: 42, 45, 50;
-  --scene-1-light: 128, 134, 142;
-  --scene-2-dark: 20, 22, 26;
-  --scene-2-light: 48, 54, 62;
+  --bg: #08282d;
+  --panel: #0f3a40;
+  --input: #05201f;
+  --line: #2a565b;
+  --line-strong: #7fa3a4;
+  --text: #f0f7f2;
+  --muted: #a9c6c3;
+  --accent: #ffc93c;
+  --on-accent: #2b1d00;
+  --accent-hover: #ffdb7a;
+  --heading: #ffc93c;
+  --mark: #7a4a12;
+  --error: #ffab98;
+  --ok: #9be3a9;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #eff0f1;
-  --panel: #ffffff;
-  --input: #ffffff;
-  --line: #d0d3d7;
-  --line-strong: #7b828a;
-  --text: #17191c;
-  --muted: #545b63;
-  --accent: #1c55c4;
-  --on-accent: #ffffff;
-  --accent-hover: #143f95;
-  --mark: #cfe0ff;
-  --error: #b3261e;
-  --ok: #1f6b31;
-  --axis-x: #d63a36;
-  --axis-y: #3d8f22;
-  --axis-z: #2463dc;
-  --scene-grid: #cdd1d5;
-  --scene-edge: #4a5057;
-  --scene-0-dark: 142, 148, 155;
-  --scene-0-light: 250, 251, 252;
-  --scene-1-dark: 92, 98, 105;
-  --scene-1-light: 176, 182, 189;
-  --scene-2-dark: 32, 36, 41;
-  --scene-2-light: 70, 77, 86;
+  --bg: #a5dfd9;
+  --panel: #d8f2ee;
+  --input: #f5fcfa;
+  --line: #78b9b3;
+  --line-strong: #2f6b6b;
+  --text: #0a2b30;
+  --muted: #1f5054;
+  --accent: #ff7757;
+  --on-accent: #2a0a02;
+  --accent-hover: #ff9a80;
+  --heading: #0a2b30;
+  --mark: #ffe08a;
+  --error: #8f1408;
+  --ok: #0c4d27;
 }
 
 *,
@@ -91,7 +71,12 @@ h3 {
 
 h1,
 h2 {
-  font-stretch: 112%;
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+h2 {
+  color: var(--heading);
 }
 
 h1 {
@@ -105,7 +90,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
 }
 
 ul,
@@ -114,12 +99,12 @@ ol {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
 }
 
 mark {
@@ -155,7 +140,7 @@ input::placeholder {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -190,12 +175,12 @@ input::placeholder {
   justify-content: center;
   gap: 8px;
   min-height: 48px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 24px;
   background: transparent;
   color: var(--text);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;

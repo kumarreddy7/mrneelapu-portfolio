@@ -40,8 +40,10 @@ export const plannedProjects = [
   },
 ];
 
+// Each id names the island for that job in src/scene/stations.js
 export const experience = [
   {
+    id: 'spatial-grid',
     role: 'Senior Unity Developer',
     company: 'Spatial Grid',
     period: '2025 to now',
@@ -52,6 +54,7 @@ export const experience = [
     ],
   },
   {
+    id: 'freelance',
     role: 'Full Stack Developer and Technical Trainer',
     company: 'Freelance',
     period: 'Jan 2024 to Jan 2025',
@@ -62,6 +65,7 @@ export const experience = [
     ],
   },
   {
+    id: 'indium',
     role: 'Test Engineer and Associate Game Designer',
     company: 'Indium Software (CSR2)',
     period: 'Jan 2022 to Jan 2024',
@@ -72,6 +76,7 @@ export const experience = [
     ],
   },
   {
+    id: 'golive',
     role: 'Game Programmer',
     company: 'GoLive Games',
     period: 'Sept 2021 to Dec 2021',
@@ -82,6 +87,7 @@ export const experience = [
     ],
   },
   {
+    id: 'colour-moon',
     role: 'Unity Game Designer',
     company: 'Colour Moon Technologies',
     period: 'Jan 2021 to Aug 2021',
