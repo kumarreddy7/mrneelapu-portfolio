@@ -4,7 +4,7 @@ Map of the repository: where things live, how they connect, and what to watch fo
 
 ## Overview
 
-Single-page portfolio site. React 19 + Vite 8, plain JavaScript (no TypeScript), plain CSS (no Tailwind or CSS modules). No backend, no tests. Live at <https://mrneelapu-portfolio.vercel.app>.
+Single-page portfolio site. React 19 + Vite 8, plain JavaScript (no TypeScript), plain CSS (no Tailwind or CSS modules). One Python function serves the Field Assist demo. Live at <https://mrneelapu-portfolio.vercel.app>.
 
 | Library | Used for |
 |---|---|
@@ -59,6 +59,12 @@ Content is hardcoded in each component file.
 | Page title, favicon | `index.html`, `public/favicon.png` |
 
 To add a section: create the page in `src/pages/`, add a `<section id="...">` to `Home.jsx`, and add a `menuItems` entry with the same key.
+
+## Field Assist
+
+- Web page: `field-assist/index.html` and `src/field-assist/`, built as a second Vite entry
+- API: `api/field-assist.py`, a Vercel Python function. `vercel.json` bundles the project files with it
+- Search code, data, questions and tests: `projects/field-assist/`
 
 ## Shared components
 

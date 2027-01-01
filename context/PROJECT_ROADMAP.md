@@ -26,6 +26,8 @@ FDE is forward deployed engineering: taking a customer's problem from first meet
 
 Answers repair questions from equipment manuals, with page citations.
 
+Status: version 1 is live. Keyword search, citations, the "not found" path, the question set and the web client are done. Vector search, the language model, login, per-customer data and the customer discovery document are not.
+
 Steps:
 
 1. Pick two or three public manuals whose licence allows this use. Write 50 test questions with known answers, including some the manuals cannot answer.

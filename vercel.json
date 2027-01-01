@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/field-assist.py": {
+      "includeFiles": "projects/field-assist/{field_assist,data}/**"
+    }
+  }
+}

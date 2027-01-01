@@ -12,21 +12,25 @@ const projectsData = [
   {
     id: 1,
     title: 'Field Assist',
-    status: 'Next up',
-    category: 'AI / Full Stack',
-    description: 'An assistant that answers repair questions from equipment manuals and shows the page each answer came from.',
+    status: 'Live demo',
+    live: true,
+    demo: '/field-assist/',
+    source: 'https://github.com/kumarreddy7/mrneelapu-portfolio/tree/main/projects/field-assist',
+    category: 'Search / Full Stack',
+    description: 'Answers engine maintenance questions with the exact passage and page from the FAA powerplant handbook.',
     problem: 'Technicians lose time searching long manuals. A chatbot that guesses is worse than no chatbot.',
-    solution: 'Search the manuals first, answer only from what was found, cite the page, and say "not found" when the manual has no answer.',
-    systemDesign: 'React client, API service, PostgreSQL with vector search, and a language model behind a swappable interface. A fixed question set scores every change.',
-    doneWhen: 'Public demo, published accuracy, latency and cost numbers, and a setup guide another team can follow.',
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'React', 'Docker'],
+    solution: 'Search the manual, quote only what was found, cite the page, and say "not found" when too little of the question is covered.',
+    systemDesign: 'A Python API ranks 1,377 page-tagged passages with BM25 keyword search, using only the standard library. A fixed question set scores every change.',
+    results: 'On 24 test questions, the right page was among the three shown 22 times and the first result was fully correct 16 times. It refused 8 of 10 questions the handbook cannot answer.',
+    next: 'Vector search measured against this baseline, then an optional language model that answers from the passages found.',
+    tech: ['Python', 'BM25', 'React', 'Vercel Functions'],
     icon: <BookOpenCheck size={24} />,
     color: '#f59e0b'
   },
   {
     id: 2,
     title: 'Aura Protocol',
-    status: 'Planned',
+    status: 'Next up',
     category: 'Multiplayer Backend',
     description: 'A multiplayer game server that decides the game state itself, with a small browser arena game to prove it.',
     problem: 'Clients can cheat, networks lag, and a single server limits how many people can play.',
@@ -103,7 +107,7 @@ const Projects = () => {
         <div className="page-header">
           <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Projects</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
-            What I am building next, in order. Each one moves to live with a demo and source code when it is done.
+            One live, four to come. Each goes live with a demo and source code when it is done.
           </Paragraph>
         </div>
 
@@ -139,7 +143,7 @@ const Projects = () => {
                 </div>
                 
                 <h3 className="project-title" style={{ color: '#fff', fontSize: '1.4rem', marginTop: '1rem', fontWeight: 600 }}>{project.title}</h3>
-                <span className="project-status">{project.status}</span>
+                <span className={`project-status ${project.live ? 'live' : ''}`}>{project.status}</span>
                 <p className="project-desc text-secondary" style={{ marginTop: '0.8rem', lineHeight: 1.6 }}>{project.description}</p>
                 
                 <div className="project-tech" style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -194,9 +198,16 @@ const Projects = () => {
                     <span style={{ color: selectedProject.color, fontSize: '1.1rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 600 }}>
                       {selectedProject.category}
                     </span>
-                    <div><span className="project-status">{selectedProject.status}</span></div>
+                    <div><span className={`project-status ${selectedProject.live ? 'live' : ''}`}>{selectedProject.status}</span></div>
                   </div>
                 </div>
+
+                {selectedProject.live && (
+                  <div className="project-links">
+                    <a href={selectedProject.demo}>Open demo</a>
+                    <a href={selectedProject.source} target="_blank" rel="noopener noreferrer">Source code</a>
+                  </div>
+                )}
 
                 <div className="project-details-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '3rem', marginBottom: '3rem' }}>
                   <div>
@@ -207,7 +218,7 @@ const Projects = () => {
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                      <span style={{ color: '#10b981' }}>■</span> Plan
+                      <span style={{ color: '#10b981' }}>■</span> {selectedProject.live ? 'Solution' : 'Plan'}
                     </h3>
                     <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.solution}</p>
                   </div>
@@ -218,10 +229,14 @@ const Projects = () => {
                   <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.systemDesign}</p>
                 </div>
 
-                <div style={{ marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>Done When</h3>
-                  <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.doneWhen}</p>
-                </div>
+                {[['Results', selectedProject.results], ['Next', selectedProject.next], ['Done When', selectedProject.doneWhen]]
+                  .filter(([, text]) => text)
+                  .map(([label, text]) => (
+                    <div key={label} style={{ marginBottom: '3rem' }}>
+                      <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>{label}</h3>
+                      <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{text}</p>
+                    </div>
+                  ))}
 
                 <div style={{ marginBottom: '4rem' }}>
                   <h3 style={{ fontSize: '1.2rem', color: '#94a3b8', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Tech Stack</h3>

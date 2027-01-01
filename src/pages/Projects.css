@@ -76,3 +76,30 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+.project-status.live {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 2rem 0 3rem;
+}
+
+.project-links a {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links a:first-child {
+  border-color: #2563eb;
+  background: #2563eb;
+}
