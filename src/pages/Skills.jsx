@@ -1,7 +1,7 @@
 import React from 'react';
-import { Row, Col, Typography } from 'antd';
+import { Typography } from 'antd';
 import { motion } from 'framer-motion';
-import { MonitorPlay, Database, Layers, Glasses, Code2 } from 'lucide-react';
+import { MonitorPlay, Database, Layers, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Skills.css';
@@ -10,9 +10,9 @@ const { Title, Paragraph } = Typography;
 
 const skillCategories = [
   {
-    title: 'Game Engines & Specialized',
+    title: 'Game Engines & XR',
     icon: <MonitorPlay size={28} />,
-    color: 'var(--accent-blue)',
+    color: '#3b82f6',
     skills: ['Unity', 'Unreal', 'Three.js / A-Frame', 'PlayCanvas', 'GameMaker', '2D / 3D / AR / VR']
   },
   {
@@ -58,9 +58,9 @@ const Skills = () => {
     <PageTransition>
       <div className="skills-container">
         <div className="page-header">
-          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Skills & Proficiencies</Title>
+          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Skills</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
-            Categorized overview of my technical stack and specialized disciplines.
+            Engines, languages and tools I work with.
           </Paragraph>
         </div>
 

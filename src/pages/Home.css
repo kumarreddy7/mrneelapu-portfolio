@@ -18,7 +18,14 @@
   margin-bottom: 0;
 }
 
-/* Connect section might have its own 100vh definition earlier that we need to override or respect */
 .connect-scroll-override {
   padding-top: 0;
+}
+
+/* Leave room for the floating menu button */
+@media (max-width: 992px) {
+  .scroll-section,
+  .connect-scroll-override {
+    padding-top: 4.5rem;
+  }
 }

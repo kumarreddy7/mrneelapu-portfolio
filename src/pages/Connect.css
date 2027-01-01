@@ -1,8 +1,5 @@
-/* Vengeance UI - Core Utilities */
+/* Buttons, inputs and social links adapted from Vengeance UI */
 :root {
-  --v-bg-card: rgba(10, 10, 12, 0.7);
-  --v-border-glow: conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg);
-  --v-glass-border: rgba(255, 255, 255, 0.08);
   --v-text-primary: #ffffff;
   --v-text-muted: #888888;
 }
@@ -50,35 +47,11 @@
   align-items: stretch;
 }
 
-/* Vengeance UI - Glow Border Card */
-.glow-border-card {
-  position: relative;
-  border-radius: 20px;
-  padding: 1px; /* Border thickness */
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
-}
-
-.glow-border-card:hover {
-  transform: translateY(-2px);
-  background: rgba(59, 130, 246, 0.3);
-  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.2);
-}
-
-.glow-border-card-inner {
-  position: relative;
-  background: rgba(10, 10, 12, 0.75);
-  border-radius: 19px;
+.connect-card .global-glow-border-card-inner {
   padding: 1.5rem 2rem;
-  height: 100%;
-  width: 100%;
-  z-index: 1;
-  backdrop-filter: blur(20px);
 }
 
-/* Vengeance UI - Social Flip Cards */
+/* Social Flip Cards */
 .social-grid {
   display: flex;
   flex-direction: column;
@@ -151,7 +124,7 @@
   font-size: 1.1rem;
 }
 
-/* Vengeance UI - Inputs & Forms */
+/* Inputs & Forms */
 .form-title {
   font-size: 1.5rem;
   font-weight: 700;
@@ -187,7 +160,7 @@
   font-weight: 600;
 }
 
-/* Vengeance UI - Animated Button */
+/* Animated Button */
 .animated-v-btn {
   position: relative;
   width: 100%;

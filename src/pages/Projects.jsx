@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Row, Col, Typography, Tag, Drawer, Button } from 'antd';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Code2, Layers, Gamepad2, X, MonitorPlay, CheckCircle2 } from 'lucide-react';
+import { Typography, Tag, Drawer } from 'antd';
+import { motion } from 'framer-motion';
+import { Code2, Layers, Gamepad2, X } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Projects.css';
@@ -12,41 +12,35 @@ const projectsData = [
   {
     id: 1,
     title: 'Neon Nexus',
-    category: 'Game Engine / Systems',
-    description: 'A custom WebGL rendering engine built for high-performance browser games with advanced post-processing pipelines.',
-    problem: 'Browser-based games often suffer from framerate drops and high memory overhead when handling thousands of concurrent entities.',
-    solution: 'Engineered a highly optimized WebGL rendering pipeline featuring an aggressive culling system and a custom Entity Component System (ECS).',
-    systemDesign: 'Client-heavy architecture utilizing SharedArrayBuffer for multi-threading calculations off the main thread, routing to a WebGL2 deferred rendering pipeline.',
-    impact: 'Improved absolute frame times by 40% vs Three.js vanilla setups, supporting 10,000+ interactive entities at a locked 60FPS.',
-    demo: 'WebGL rendering benchmark capturing 10k rotating cubes with real-time soft shadows.',
+    category: 'Game Engine',
+    description: 'A custom WebGL2 rendering engine for browser games, with a post-processing pipeline.',
+    problem: 'Browser games lose frames and use too much memory once a scene holds thousands of moving entities.',
+    solution: 'A WebGL renderer that culls what the camera cannot see, built around a custom Entity Component System (ECS).',
+    systemDesign: 'Heavy calculations run off the main thread through SharedArrayBuffer. Results feed a WebGL2 deferred rendering pipeline.',
     tech: ['WebGL', 'TypeScript', 'GLSL', 'Vite', 'C++ (WASM)'],
     icon: <Gamepad2 size={24} />,
-    color: 'var(--accent-purple)'
+    color: '#8b5cf6'
   },
   {
     id: 2,
     title: 'Aura Protocol',
-    category: 'Scalable Platforms',
-    description: 'A decentralized infrastructure orchestrator handling millions of concurrent socket connections.',
-    problem: 'Massive multiplayer servers have single points of failure and struggle to scale state management globally across regions.',
-    solution: 'Built a distributed backend using Rust and Tokio for raw networking speed, paired with Node.js microservices for player account APIs.',
-    systemDesign: 'Event-driven pub/sub mesh running on Redis clusters. Game servers connect via raw TCP/UDP, while web clients use WebSockets.',
-    impact: 'Scaled to support 1M+ concurrent users horizontally, reducing server cold-start deployment times to under 3 seconds.',
-    demo: 'Live telemetry dashboard visualizing real-time packet routing across 5 global regions.',
+    category: 'Multiplayer Backend',
+    description: 'A distributed backend for multiplayer games, covering socket connections and player accounts.',
+    problem: 'A single game server is a single point of failure, and keeping player state in sync across regions is hard.',
+    solution: 'Rust and Tokio handle the networking layer. Node.js services handle the player account APIs.',
+    systemDesign: 'Event-driven pub/sub on Redis clusters. Game servers connect over TCP/UDP and web clients use WebSockets.',
     tech: ['Rust', 'Node.js', 'Redis', 'Docker', 'Kubernetes'],
     icon: <Layers size={24} />,
-    color: 'var(--accent-blue)'
+    color: '#3b82f6'
   },
   {
     id: 3,
     title: 'Visionary XR',
-    category: 'Interactive XR',
-    description: 'An experimental WebXR playground focusing on hand-tracking and spatial UI paradigms.',
-    problem: 'Standard 2D UI paradigms do not translate well to volumetric 3D spaces, causing user fatigue and inaccurate inputs.',
-    solution: 'Designed and programmed a physics-based UI framework specifically for bare-hand tracking without controllers.',
-    systemDesign: 'Built on top of React Three Fiber and WebXR capabilities, utilizing a custom physics integration for robust collision detection on virtual buttons.',
-    impact: 'Achieved sub-millimeter tracking accuracy precision for interface interactions. Acquired by a leading educational tech firm.',
-    demo: 'First-person view of hand-tracking pinching a holographic data cube and tossing it into a folder.',
+    category: 'WebXR',
+    description: 'A WebXR playground for testing hand tracking and spatial UI.',
+    problem: 'Flat 2D interfaces do not carry over to 3D space. They tire users and make input inaccurate.',
+    solution: 'A physics-based UI framework designed for bare hands, with no controllers.',
+    systemDesign: 'Built on React Three Fiber and WebXR, with physics-based collision detection on virtual buttons.',
     tech: ['Three.js', 'WebXR', 'React Three Fiber', 'Cannon.js'],
     icon: <Code2 size={24} />,
     color: '#10b981'
@@ -75,7 +69,7 @@ const Projects = () => {
         <div className="page-header">
           <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Projects</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
-            A curated selection of interactive systems, engines, and scalable applications.
+            Engines, backends and XR experiments.
           </Paragraph>
         </div>
 
@@ -89,7 +83,15 @@ const Projects = () => {
             <motion.div 
               key={project.id} 
               variants={itemVariants}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedProject(project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
               whileHover={{ y: -8, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               style={{ cursor: 'pointer', height: '100%' }}
@@ -119,11 +121,11 @@ const Projects = () => {
         <Drawer
           title={null}
           placement="right"
-          width="100vw"
+          size="100vw"
           onClose={() => setSelectedProject(null)}
           open={!!selectedProject}
           closable={false}
-          destroyOnClose
+          destroyOnHidden
           className="portfolio-os-drawer"
           styles={{ body: { padding: 0, background: '#020617', overflowX: 'hidden' } }}
         >
@@ -136,9 +138,11 @@ const Projects = () => {
               transition={{ duration: 0.4, ease: "easeOut" }}
               style={{ minHeight: '100vh', padding: '4rem 8%', color: '#fff', position: 'relative' }}
             >
-              <button 
-                onClick={() => setSelectedProject(null)} 
-                style={{ position: 'fixed', top: '2rem', right: '3rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff', zIndex: 100, backdropFilter: 'blur(10px)' }}
+              <button
+                type="button"
+                aria-label="Close project details"
+                onClick={() => setSelectedProject(null)}
+                style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff', zIndex: 100, backdropFilter: 'blur(10px)' }}
               >
                 <X size={24} />
               </button>
@@ -149,7 +153,7 @@ const Projects = () => {
                     {selectedProject.icon}
                   </div>
                   <div>
-                    <h1 style={{ fontSize: '3rem', margin: 0, background: `linear-gradient(135deg, #fff, ${selectedProject.color})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                    <h1 style={{ fontSize: 'clamp(2rem, 8vw, 3rem)', margin: 0, background: `linear-gradient(135deg, #fff, ${selectedProject.color})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                       {selectedProject.title}
                     </h1>
                     <span style={{ color: selectedProject.color, fontSize: '1.1rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 600 }}>
@@ -158,12 +162,7 @@ const Projects = () => {
                   </div>
                 </div>
 
-                <div className="demo-placeholder" style={{ width: '100%', height: '400px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '3rem', flexDirection: 'column', gap: '1rem' }}>
-                  <MonitorPlay size={48} color={selectedProject.color} opacity={0.5} />
-                  <p style={{ color: '#94a3b8', fontStyle: 'italic' }}>Demo Visual: {selectedProject.demo}</p>
-                </div>
-
-                <div className="project-details-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
+                <div className="project-details-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '3rem', marginBottom: '3rem' }}>
                   <div>
                     <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                       <span style={{ color: '#f43f5e' }}>■</span> Problem
@@ -179,21 +178,12 @@ const Projects = () => {
                 </div>
 
                 <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2.5rem', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>System Design & Architecture</h3>
+                  <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>Architecture</h3>
                   <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.systemDesign}</p>
                 </div>
 
-                <div style={{ marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                    <CheckCircle2 color="#3b82f6" /> System Impact
-                  </h3>
-                  <p style={{ color: '#94a3b8', fontSize: '1.2rem', fontWeight: 500, paddingLeft: '2rem', borderLeft: '3px solid #3b82f6' }}>
-                    {selectedProject.impact}
-                  </p>
-                </div>
-
                 <div style={{ marginBottom: '4rem' }}>
-                  <h3 style={{ fontSize: '1.2rem', color: '#94a3b8', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Core Tech Stack</h3>
+                  <h3 style={{ fontSize: '1.2rem', color: '#94a3b8', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Tech Stack</h3>
                   <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     {selectedProject.tech.map(t => (
                       <Tag key={t} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', padding: '8px 16px', borderRadius: '8px', fontSize: '1rem' }}>{t}</Tag>

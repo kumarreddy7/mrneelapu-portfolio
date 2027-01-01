@@ -1,7 +1,5 @@
 import React from 'react';
-import { Typography, Button } from 'antd';
-import { motion } from 'framer-motion';
-import { Glasses, Play } from 'lucide-react';
+import { Typography } from 'antd';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './XRShowcase.css';
@@ -13,7 +11,7 @@ const XRShowcase = () => {
     <PageTransition>
       <div className="xr-container">
         <GlowBorderCard className="xr-content-wrapper-override">
-          <div className="xr-content-wrapper-inner" style={{ display: 'flex', gap: '3rem', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="xr-content-wrapper-inner">
             <div className="xr-animation-container">
               <div className="cube-wrapper">
                 <div className="cube">
@@ -30,20 +28,16 @@ const XRShowcase = () => {
 
             <div className="xr-info">
               <div className="availability-badge">
-                <span className="dot offline"></span> Maintenance Mode
+                <span className="dot offline"></span> In Progress
               </div>
               
               <Title level={1} className="text-gradient xr-title">
-                Spatial Canvas
+                XR Showcase
               </Title>
               
               <Paragraph className="text-secondary xr-desc">
-                The Interactive WebXR showcase is currently being upgraded. This space will feature WebGL and Three.js prototypes demonstrating immersive hand-tracking mechanics and spatial computing UI designed for the browser.
+                I am building WebXR demos with Three.js that run in the browser, including hand tracking and 3D interfaces. They will appear here when ready.
               </Paragraph>
-
-              <Button type="primary" size="large" className="neon-button primary xr-btn" disabled>
-                <Glasses size={18} style={{ marginRight: 8 }} /> Enter Environment
-              </Button>
             </div>
           </div>
         </GlowBorderCard>

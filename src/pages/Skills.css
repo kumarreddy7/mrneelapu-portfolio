@@ -10,19 +10,6 @@
   margin-top: 48px;
 }
 
-.skill-category-card {
-  padding: 40px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.skill-category-card:hover {
-  background: rgba(30, 41, 59, 0.6);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-}
-
 .skill-cat-header {
   display: flex;
   align-items: center;

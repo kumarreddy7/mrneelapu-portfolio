@@ -10,26 +10,26 @@ const { Title, Paragraph } = Typography;
 
 const buildData = [
   {
-    title: 'Real-time Multiplayer Systems',
-    description: 'Architecting scalable server-authoritative backends, deterministic netcode, and state synchronization for competitive latency-sensitive gameplay.',
+    title: 'Multiplayer Games',
+    description: 'Real-time multiplayer with Photon PUN and PlayFab, including casual mobile games such as Ludo and Rummy.',
     icon: <Server size={24} />,
     color: '#3b82f6'
   },
   {
-    title: 'Scalable Game Mechanics',
-    description: 'Designing extensible Entity Component Systems (ECS) and data-oriented implementations handling thousands of concurrent entities.',
+    title: 'Gameplay Programming',
+    description: 'Gameplay code, car physics and particle effects in Unity and C#, tuned to run well on Android.',
     icon: <Swords size={24} />,
     color: '#8b5cf6'
   },
   {
-    title: 'XR & Spatial Computing',
-    description: 'Transforming interfaces from 2D planes into immersive 3D/AR environments using WebXR, Three.js, and hand-tracking interactions.',
+    title: 'AR and VR',
+    description: 'VR training simulations and Web AR apps with Unity, Unreal Engine, Three.js, A-Frame and 8thWall.',
     icon: <Glasses size={24} />,
     color: '#ec4899'
   },
   {
-    title: 'Data-driven Game Systems',
-    description: 'Engineering robust LiveOps infrastructure, player telemetry, and dynamic balancing systems leveraging persistent databases.',
+    title: 'LiveOps',
+    description: 'Live events, content scheduling, analytics and in-app purchases for released games.',
     icon: <Database size={24} />,
     color: '#10b981'
   }
@@ -55,7 +55,7 @@ const WhatIBuild = () => {
         <div className="page-header" style={{ marginBottom: '4rem' }}>
           <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>What I Build</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 650 }}>
-            Systems and platforms engineered for maximum scalability, deterministic behavior, and immersive engagement.
+            Games and XR apps, from first prototype to live operations.
           </Paragraph>
         </div>
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Timeline } from 'antd';
 import { motion } from 'framer-motion';
-import { Briefcase, Crosshair, Server, Gamepad2, Glasses, Code2 } from 'lucide-react';
+import { Crosshair, Server, Gamepad2, Glasses, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Experience.css';
@@ -16,7 +16,7 @@ const experienceData = [
     icon: <Glasses size={20} />,
     color: '#8b5cf6', // purple
     impact: [
-      'Designed and developed immersive VR training simulations and Web AR solutions using Unity, Unreal Engine, Three.js, A-Frame, and 8thWall.',
+      'Designed and developed VR training simulations and Web AR solutions using Unity, Unreal Engine, Three.js, A-Frame, and 8thWall.',
       'Optimized application performance and usability through efficient rendering techniques and integrated apps with external APIs and cloud services.',
       'Mentored junior developers, reviewed code, and researched emerging AR/VR technologies.'
     ]
@@ -28,9 +28,9 @@ const experienceData = [
     icon: <Server size={20} />,
     color: '#10b981', // green
     impact: [
-      'Designed and delivered intensive training modules on full-stack development (Java, Angular, Flutter, Go, SQL).',
+      'Designed and taught training modules on full-stack development (Java, Angular, Flutter, Go, SQL).',
       'Mentored students on real-time projects and industry best practices like Agile, clean code, and design patterns.',
-      'Demonstrated cross-platform software development workflows to solve complex algorithmic challenges.'
+      'Taught cross-platform development workflows and algorithm problem solving.'
     ]
   },
   {
@@ -42,7 +42,7 @@ const experienceData = [
     impact: [
       'Developed and launched live events for CSR2, contributing to over $20M in revenue and boosting daily active users.',
       'Implemented car physics systems in Unity to ensure realistic handling and integrated 3D assets across release branches.',
-      'Managed Live-Ops content, scheduling, and IAP integrations to drive heavy player retention.'
+      'Managed Live-Ops content, scheduling, and IAP integrations to keep players coming back.'
     ]
   },
   {
@@ -52,9 +52,9 @@ const experienceData = [
     icon: <Code2 size={20} />,
     color: '#f59e0b', // amber
     impact: [
-      'Authored clean, reusable C# logic and actively participated in core level and game design pipelines.',
-      'Engineered dynamic particle systems and rapidly fixed gameplay bugs during development cycles.',
-      'Integrated Google AdMob and configured complex In-App Purchase ecosystems.'
+      'Wrote reusable C# gameplay code and contributed to level and game design.',
+      'Built particle effects and fixed gameplay bugs.',
+      'Integrated Google AdMob and set up in-app purchases.'
     ]
   },
   {
@@ -78,7 +78,7 @@ const Experience = () => {
         <div className="page-header">
           <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Experience</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
-            My professional timeline defining scalable systems and interactive interfaces.
+            Games, XR and training work since 2021.
           </Paragraph>
         </div>
 
@@ -87,7 +87,7 @@ const Experience = () => {
             className="glass-timeline"
             items={experienceData.map((item, index) => ({
               color: item.color,
-              dot: (
+              icon: (
                 <motion.div 
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -98,7 +98,7 @@ const Experience = () => {
                   {item.icon}
                 </motion.div>
               ),
-              children: (
+              content: (
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
