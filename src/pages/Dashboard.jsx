@@ -24,7 +24,7 @@ const Dashboard = () => {
   };
 
   const navCards = [
-    { title: 'Projects', icon: <Blocks size={24} />, section: 'projects', color: '#3b82f6', desc: 'Things I have built' },
+    { title: 'Projects', icon: <Blocks size={24} />, section: 'projects', color: '#3b82f6', desc: 'What I am building' },
     { title: 'Experience', icon: <Briefcase size={24} />, section: 'experience', color: '#8b5cf6', desc: 'Where I have worked' },
     { title: 'Skills', icon: <Code2 size={24} />, section: 'skills', color: '#10b981', desc: 'Tools and languages' },
     { title: 'XR Showcase', icon: <Gamepad2 size={24} />, section: 'xr', color: '#ec4899', desc: 'WebXR work in progress' }

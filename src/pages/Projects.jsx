@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Typography, Tag, Drawer } from 'antd';
 import { motion } from 'framer-motion';
-import { Code2, Layers, Gamepad2, X } from 'lucide-react';
+import { BookOpenCheck, Gamepad2, Glasses, Layers, Wrench, X } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
 import './Projects.css';
@@ -11,39 +11,73 @@ const { Title, Paragraph } = Typography;
 const projectsData = [
   {
     id: 1,
-    title: 'Neon Nexus',
-    category: 'Game Engine',
-    description: 'A custom WebGL2 rendering engine for browser games, with a post-processing pipeline.',
-    problem: 'Browser games lose frames and use too much memory once a scene holds thousands of moving entities.',
-    solution: 'A WebGL renderer that culls what the camera cannot see, built around a custom Entity Component System (ECS).',
-    systemDesign: 'Heavy calculations run off the main thread through SharedArrayBuffer. Results feed a WebGL2 deferred rendering pipeline.',
-    tech: ['WebGL', 'TypeScript', 'GLSL', 'Vite', 'C++ (WASM)'],
-    icon: <Gamepad2 size={24} />,
-    color: '#8b5cf6'
+    title: 'Field Assist',
+    status: 'Next up',
+    category: 'AI / Full Stack',
+    description: 'An assistant that answers repair questions from equipment manuals and shows the page each answer came from.',
+    problem: 'Technicians lose time searching long manuals. A chatbot that guesses is worse than no chatbot.',
+    solution: 'Search the manuals first, answer only from what was found, cite the page, and say "not found" when the manual has no answer.',
+    systemDesign: 'React client, API service, PostgreSQL with vector search, and a language model behind a swappable interface. A fixed question set scores every change.',
+    doneWhen: 'Public demo, published accuracy, latency and cost numbers, and a setup guide another team can follow.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'React', 'Docker'],
+    icon: <BookOpenCheck size={24} />,
+    color: '#f59e0b'
   },
   {
     id: 2,
     title: 'Aura Protocol',
+    status: 'Planned',
     category: 'Multiplayer Backend',
-    description: 'A distributed backend for multiplayer games, covering socket connections and player accounts.',
-    problem: 'A single game server is a single point of failure, and keeping player state in sync across regions is hard.',
-    solution: 'Rust and Tokio handle the networking layer. Node.js services handle the player account APIs.',
-    systemDesign: 'Event-driven pub/sub on Redis clusters. Game servers connect over TCP/UDP and web clients use WebSockets.',
-    tech: ['Rust', 'Node.js', 'Redis', 'Docker', 'Kubernetes'],
+    description: 'A multiplayer game server that decides the game state itself, with a small browser arena game to prove it.',
+    problem: 'Clients can cheat, networks lag, and a single server limits how many people can play.',
+    solution: 'The server runs the simulation. Clients predict their own movement and correct themselves when the server disagrees.',
+    systemDesign: 'Go game servers over WebSockets, a matchmaker, Redis for shared state, and metrics for every room.',
+    doneWhen: 'Two browsers can play through added lag, and a load test reports players per server with the method included.',
+    tech: ['Go', 'WebSockets', 'Redis', 'TypeScript', 'Docker'],
     icon: <Layers size={24} />,
     color: '#3b82f6'
   },
   {
     id: 3,
     title: 'Visionary XR',
-    category: 'WebXR',
-    description: 'A WebXR playground for testing hand tracking and spatial UI.',
-    problem: 'Flat 2D interfaces do not carry over to 3D space. They tire users and make input inaccurate.',
-    solution: 'A physics-based UI framework designed for bare hands, with no controllers.',
-    systemDesign: 'Built on React Three Fiber and WebXR, with physics-based collision detection on virtual buttons.',
-    tech: ['Three.js', 'WebXR', 'React Three Fiber', 'Cannon.js'],
-    icon: <Code2 size={24} />,
+    status: 'Planned',
+    category: 'WebXR / Mixed Reality',
+    description: 'A hand-tracked workspace that runs in the headset browser, with mouse controls for everyone else.',
+    problem: 'Flat 2D interfaces do not carry over to 3D space. Small targets and floating panels tire people out.',
+    solution: 'Panels and buttons designed for bare hands, placed in the real room through passthrough.',
+    systemDesign: 'Three.js and WebXR with a shared input layer, so hands, controllers and mouse drive the same interface.',
+    doneWhen: 'Runs on a Meta Quest at its display refresh rate, and opens from a link on any laptop.',
+    tech: ['Three.js', 'WebXR', 'TypeScript'],
+    icon: <Glasses size={24} />,
     color: '#10b981'
+  },
+  {
+    id: 4,
+    title: 'Repair Guide MR',
+    status: 'Planned',
+    category: 'Unity / AI',
+    description: 'A Unity mixed reality app that guides a repair step by step, with answers supplied by Field Assist.',
+    problem: 'A technician with both hands busy cannot scroll through a PDF.',
+    solution: 'Steps pinned to the equipment, voice questions, and answers that cite the manual.',
+    systemDesign: 'Unity and OpenXR client using the Field Assist API, with saved steps for when the network drops.',
+    doneWhen: 'A full repair can be completed in the headset and recorded in one take.',
+    tech: ['Unity', 'C#', 'OpenXR', 'Meta Quest'],
+    icon: <Wrench size={24} />,
+    color: '#ec4899'
+  },
+  {
+    id: 5,
+    title: 'Neon Nexus',
+    status: 'Planned',
+    category: 'Graphics / Engine',
+    description: 'A small WebGL2 engine built to draw thousands of moving objects in the browser.',
+    problem: 'Browser games lose frames once a scene holds thousands of moving entities.',
+    solution: 'An Entity Component System (ECS) with instanced drawing, so the GPU gets few, large batches.',
+    systemDesign: 'Typed-array component storage, a worker for simulation, and a WebGL2 renderer with culling.',
+    doneWhen: 'A benchmark anyone can run in their browser, compared fairly with a Three.js version.',
+    tech: ['TypeScript', 'WebGL2', 'GLSL'],
+    icon: <Gamepad2 size={24} />,
+    color: '#8b5cf6'
   }
 ];
 
@@ -69,7 +103,7 @@ const Projects = () => {
         <div className="page-header">
           <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Projects</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
-            Engines, backends and XR experiments.
+            What I am building next, in order. Each one moves to live with a demo and source code when it is done.
           </Paragraph>
         </div>
 
@@ -105,6 +139,7 @@ const Projects = () => {
                 </div>
                 
                 <h3 className="project-title" style={{ color: '#fff', fontSize: '1.4rem', marginTop: '1rem', fontWeight: 600 }}>{project.title}</h3>
+                <span className="project-status">{project.status}</span>
                 <p className="project-desc text-secondary" style={{ marginTop: '0.8rem', lineHeight: 1.6 }}>{project.description}</p>
                 
                 <div className="project-tech" style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -159,6 +194,7 @@ const Projects = () => {
                     <span style={{ color: selectedProject.color, fontSize: '1.1rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 600 }}>
                       {selectedProject.category}
                     </span>
+                    <div><span className="project-status">{selectedProject.status}</span></div>
                   </div>
                 </div>
 
@@ -171,7 +207,7 @@ const Projects = () => {
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                      <span style={{ color: '#10b981' }}>■</span> Solution
+                      <span style={{ color: '#10b981' }}>■</span> Plan
                     </h3>
                     <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.solution}</p>
                   </div>
@@ -180,6 +216,11 @@ const Projects = () => {
                 <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2.5rem', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '3rem' }}>
                   <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>Architecture</h3>
                   <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.systemDesign}</p>
+                </div>
+
+                <div style={{ marginBottom: '3rem' }}>
+                  <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>Done When</h3>
+                  <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.doneWhen}</p>
                 </div>
 
                 <div style={{ marginBottom: '4rem' }}>

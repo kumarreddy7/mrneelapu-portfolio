@@ -82,6 +82,7 @@ To add a section: create the page in `src/pages/`, add a `<section id="...">` to
 
 ## Notes
 
+- Project build plan: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Each project's `status` in `projectsData` must match what is really built.
 - Project and skill `color` values must be hex. Alpha is added by appending two digits, which breaks with `var(--...)`.
 - Years of experience appear three times in `Dashboard.jsx`, and once more as a start year in `Experience.jsx`. Update them together.
 - Vendor code is split into separate chunks in `vite.config.js`.

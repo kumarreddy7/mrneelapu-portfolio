@@ -28,7 +28,7 @@ const XRShowcase = () => {
 
             <div className="xr-info">
               <div className="availability-badge">
-                <span className="dot offline"></span> In Progress
+                <span className="dot offline"></span> Planned
               </div>
               
               <Title level={1} className="text-gradient xr-title">
@@ -36,7 +36,7 @@ const XRShowcase = () => {
               </Title>
               
               <Paragraph className="text-secondary xr-desc">
-                I am building WebXR demos with Three.js that run in the browser, including hand tracking and 3D interfaces. They will appear here when ready.
+                This space is for Visionary XR, a planned WebXR demo with hand tracking and 3D interfaces that runs in the browser.
               </Paragraph>
             </div>
           </div>
