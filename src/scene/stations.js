@@ -74,7 +74,7 @@ export const STATIONS = [
   },
   {
     id: 'tas-shooting',
-    label: 'TAS Shooting',
+    label: 'Botuga',
     moving: {
       target: (object, time, start) => {
         // Falls back when hit, then stands up again.
