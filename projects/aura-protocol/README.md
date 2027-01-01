@@ -2,7 +2,7 @@
 
 A small multiplayer arena game with a server that decides everything. It was built to show how online games stay responsive and fair over a slow network.
 
-Demo: <https://mrneelapu-portfolio.vercel.app/aura/>
+Demo: <https://neelapu.dev/aura/>
 
 The website is static, so the demo runs this same Go server inside the visitor's browser, compiled to WebAssembly. The opponents are computer players and the page adds the network delay itself. No public online server is hosted yet. The online server works and is tested, and the steps to run it are below.
 

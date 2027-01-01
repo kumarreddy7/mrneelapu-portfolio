@@ -4,7 +4,7 @@ Where things live, how they connect, and what to watch for when editing.
 
 ## Overview
 
-Three static pages, one Python function and one Go project. React 19, Vite 8 and Three.js, plain JavaScript and plain CSS. No UI library and no router. Live at <https://mrneelapu-portfolio.vercel.app>.
+Three static pages, one Python function and one Go project. React 19, Vite 8 and Three.js, plain JavaScript and plain CSS. No UI library and no router. Live at <https://neelapu.dev>.
 
 | Page | HTML | Code |
 |---|---|---|

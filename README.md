@@ -2,7 +2,7 @@
 
 Personal site of Kumar Reddy Neelapu, game and XR developer.
 
-Live: <https://mrneelapu-portfolio.vercel.app>
+Live: <https://neelapu.dev>
 
 Built with React, Three.js and Vite, with a small Python search API for the Field Assist demo.
 

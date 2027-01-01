@@ -2,7 +2,7 @@
 
 Answers aircraft engine maintenance questions with the exact passage and page from the FAA powerplant handbook. Says "not found" when the handbook does not cover the question.
 
-Demo: <https://mrneelapu-portfolio.vercel.app/field-assist/>
+Demo: <https://neelapu.dev/field-assist/>
 
 ## How it works
 

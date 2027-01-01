@@ -1,5 +1,5 @@
 // The public pages: used for page titles, search data, the sitemap and llms.txt.
-export const SITE = 'https://mrneelapu-portfolio.vercel.app';
+export const SITE = 'https://neelapu.dev';
 export const PERSON = 'Kumar Reddy Neelapu';
 
 export const PAGES = [
