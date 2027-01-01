@@ -24,7 +24,7 @@ function structuredData(page) {
         person,
         { '@type': 'WebSite', url: `${SITE}/`, name: PERSON, inLanguage: 'en' },
       ]
-    : [{ '@type': 'WebApplication', url: SITE + page.path, name: page.title.split(' | ')[0], description: page.description, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', author: person }];
+    : [{ '@type': 'WebApplication', url: SITE + page.path, name: page.title.split(' | ')[0], description: page.description, applicationCategory: page.category ?? 'DeveloperApplication', operatingSystem: 'Any', author: person }];
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 }
 

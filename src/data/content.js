@@ -54,7 +54,7 @@ export const projects = [
     id: 'tas-shooting',
     name: 'Botuga',
     summary: 'A third-person mobile shooter in an abandoned shipyard. Waves of combat robots come for you, and you choose from rifles, lasers, rockets and grenades.',
-    detail: 'In development, single player. The rules of combat are plain C# with their own tests, apart from the Unity scene code.',
+    detail: 'In development, single player. The browser version is playable. The rules of combat are plain C# with their own tests, apart from the Unity scene code.',
     more: [
       'Seven kinds of weapon share one interface: hitscan, projectile, beam, piercing, chain, area and melee. A new kind is a new class, with no change to the others.',
       'Every hit goes through one damage pipeline: check, critical hit and distance, then shield, armour and health. Nothing else may change health.',
@@ -63,6 +63,7 @@ export const projects = [
       'Editor tools build the whole scene and every screen from code, then check it for missing parts.',
     ],
     stack: 'Unity 6, C#, URP',
+    links: [{ label: 'Play in your browser', url: '/botuga/', main: true }],
   },
   {
     id: 'quick-drop',

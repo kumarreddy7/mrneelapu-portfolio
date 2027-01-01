@@ -1,0 +1,138 @@
+.botuga-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 2.5vw, 40px) 80px;
+}
+
+.botuga-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.botuga-page header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.botuga-page h1 {
+  font-size: clamp(1.625rem, 4vw, 2.5rem);
+}
+
+.botuga-intro {
+  max-width: 46em;
+  margin: 6px 0 16px;
+}
+
+.botuga-stage {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 142vh);
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #12100f url('/botuga/poster.webp') center / cover;
+}
+
+.botuga-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.botuga-stage:not([data-status='running']) canvas {
+  visibility: hidden;
+}
+
+.botuga-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgb(10 14 18 / 0.55);
+  color: #fff;
+  text-align: center;
+}
+
+.botuga-cover .button {
+  min-width: 160px;
+}
+
+.botuga-cover progress {
+  width: min(320px, 80%);
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+.botuga-turn {
+  display: none;
+}
+
+.botuga-full {
+  margin-top: 12px;
+}
+
+.botuga-page h2 {
+  margin: 40px 0 8px;
+  font-size: 1.625rem;
+}
+
+.botuga-page dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 40px;
+  margin-top: 16px;
+}
+
+.botuga-page dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.botuga-page dt {
+  font-weight: 650;
+}
+
+/* On a phone the running game takes the whole window. The browser's Back button leaves it. */
+@media (pointer: coarse) {
+  .botuga-stage[data-status='running'] {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    width: auto;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .botuga-full {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .botuga-turn {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #12100f;
+    color: #fff;
+  }
+
+  .botuga-cover p:not([role]) {
+    font-size: 0.9375rem;
+  }
+}

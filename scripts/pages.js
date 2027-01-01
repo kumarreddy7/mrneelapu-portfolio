@@ -21,4 +21,11 @@ export const PAGES = [
     title: `Aura Protocol | ${PERSON}`,
     description: 'A small multiplayer arena game. Add network delay, switch the fixes on and off, and feel what each one does.',
   },
+  {
+    path: '/botuga/',
+    file: 'botuga/index.html',
+    title: `Botuga | ${PERSON}`,
+    description: 'A third-person shooter in an abandoned shipyard, made in Unity. Play it in the browser.',
+    category: 'GameApplication',
+  },
 ];
