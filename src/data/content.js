@@ -7,7 +7,7 @@ const CODE = 'https://github.com/kumarreddy7/mrneelapu-portfolio/tree/main/proje
 export const projects = [
   {
     id: 'wehire',
-    name: 'WeHire',
+    name: 'HiringHat',
     summary: 'A hiring platform that runs first-round interviews by voice with AI, so a small team can screen a large group.',
     detail: 'In one campus hiring drive, 229 students started the voice interview and 193 reached the end.',
     links: [{ label: 'Visit the official site', url: 'https://hiringhat.com/', main: true }],

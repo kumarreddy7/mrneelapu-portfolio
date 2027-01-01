@@ -71,7 +71,7 @@ How the realistic look works: the islands were built in Blender and lit there wi
 - Components must not touch `window` or `document` while rendering or at the top of a file, only in effects and handlers
 - `public/boot.js` sets the theme and checks for WebGL 2 before first paint
 - Security headers are in `vercel.json`. A new outside service must be added to `connect-src` there, or the browser blocks it
-- WeHire and Stepwise are private: show only the short text in `content.js`
+- HiringHat (id `wehire`) and Stepwise are private: show only the short text in `content.js` and the official link, never code
 
 ## Design
 

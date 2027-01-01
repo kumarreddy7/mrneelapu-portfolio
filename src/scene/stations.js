@@ -48,7 +48,7 @@ function followTube(object, part) {
  * paths are in the island's own space: +Z faces the camera, 1 unit is 1 metre.
  */
 export const STATIONS = [
-  { id: 'wehire', label: 'WeHire' },
+  { id: 'wehire', label: 'HiringHat' },
   {
     id: 'field-assist',
     label: 'Field Assist',
