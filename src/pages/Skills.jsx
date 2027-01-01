@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { MonitorPlay, Database, Layers, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
+import { accentText } from '../utils/theme';
 import './Skills.css';
 
 const { Title, Paragraph } = Typography;
@@ -77,7 +78,7 @@ const Skills = () => {
                   <div className="skill-icon" style={{ color: category.color, background: `${category.color}15` }}>
                     {category.icon}
                   </div>
-                  <h2 className="skill-title" style={{ color: category.color }}>{category.title}</h2>
+                  <h2 className="skill-title" style={{ color: accentText(category.color) }}>{category.title}</h2>
                 </div>
                 
                 <motion.div 

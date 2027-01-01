@@ -36,7 +36,7 @@ const Dashboard = () => {
         {/* Hero */}
         <GlowBorderCard className="hero-section v-hero-override">
           <div className="hero-content">
-            <div className="status-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '20px', color: '#60a5fa', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '1.5rem', boxShadow: '0 0 15px rgba(59, 130, 246, 0.2)' }}>
+            <div className="status-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '20px', color: 'var(--link)', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '1.5rem', boxShadow: '0 0 15px rgba(59, 130, 246, 0.2)' }}>
               <span className="pulse-dot" style={{ width: '8px', height: '8px', background: '#3b82f6', borderRadius: '50%', boxShadow: '0 0 10px #3b82f6' }}></span> Unity & XR
             </div>
             
@@ -45,7 +45,7 @@ const Dashboard = () => {
               Game Developer
             </Title>
             
-            <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: '1.5rem', color: '#cbd5e1', maxWidth: '800px' }}>
+            <Paragraph className="hero-desc v-subtitle" style={{ fontSize: '1.25rem', lineHeight: 1.7, marginTop: '1.5rem', color: 'var(--text-body)', maxWidth: '800px' }}>
               Senior Unity developer with 4+ years of experience building 2D and 3D games, VR training simulations and AR apps for PC, mobile and Meta Quest.
             </Paragraph>
             
@@ -58,8 +58,9 @@ const Dashboard = () => {
                 className="animated-v-btn ghost-override" 
                 style={{ 
                   width: '220px', 
-                  background: 'rgba(255,255,255,0.05)', 
-                  border: '1px solid rgba(255,255,255,0.1)', 
+                  background: 'rgba(var(--tint), 0.05)', 
+                  color: 'var(--text-primary)',
+                  border: '1px solid rgba(var(--tint), 0.15)',
                   animation: 'none', 
                   boxShadow: 'none' 
                 }} 
@@ -71,22 +72,22 @@ const Dashboard = () => {
           </div>
           
           {/* Quick Stats Panel */}
-          <div className="quick-stats-panel" style={{ marginTop: '4rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '2.5rem' }}>
+          <div className="quick-stats-panel" style={{ marginTop: '4rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', borderTop: '1px solid rgba(var(--tint), 0.08)', paddingTop: '2.5rem' }}>
             <div className="stat-block">
-              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Experience</div>
-              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 600 }}>4+ Years</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Experience</div>
+              <div style={{ color: 'var(--text-primary)', fontSize: '1.2rem', fontWeight: 600 }}>4+ Years</div>
             </div>
             <div className="stat-block">
-              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Domains</div>
-              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 600 }}>Games, XR, Web</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Domains</div>
+              <div style={{ color: 'var(--text-primary)', fontSize: '1.2rem', fontWeight: 600 }}>Games, XR, Web</div>
             </div>
             <div className="stat-block">
-              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Focus</div>
-              <div style={{ color: '#3b82f6', fontSize: '1.1rem', fontWeight: 600 }}>Multiplayer, LiveOps, AR/VR</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Focus</div>
+              <div style={{ color: 'var(--link)', fontSize: '1.1rem', fontWeight: 600 }}>Multiplayer, LiveOps, AR/VR</div>
             </div>
             <div className="stat-block">
-              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Core Tech</div>
-              <div style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 600 }}>Unity, Three.js, React</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.5rem' }}>Core Tech</div>
+              <div style={{ color: 'var(--text-primary)', fontSize: '1.1rem', fontWeight: 600 }}>Unity, Three.js, React</div>
             </div>
           </div>
 

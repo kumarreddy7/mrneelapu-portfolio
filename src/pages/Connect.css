@@ -1,7 +1,7 @@
 /* Buttons, inputs and social links adapted from Vengeance UI */
 :root {
-  --v-text-primary: #ffffff;
-  --v-text-muted: #888888;
+  --v-text-primary: var(--text-primary);
+  --v-text-muted: var(--text-secondary);
 }
 
 .connect-container {
@@ -26,7 +26,7 @@
   font-size: 2.8rem;
   font-weight: 900;
   letter-spacing: -2px;
-  background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+  background: linear-gradient(135deg, var(--title-from) 0%, var(--title-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -65,8 +65,8 @@
   gap: 1rem;
   padding: 0.8rem 1.2rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.02);
+  border: 1px solid rgba(var(--tint), 0.05);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   text-decoration: none;
   overflow: hidden;
@@ -105,13 +105,13 @@
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tint), 0.05);
   color: var(--social-color);
   transition: all 0.3s ease;
 }
 
 .social-flip-btn:hover .social-icon-wrapper {
-  color: #fff;
+  color: var(--on-social, #fff);
   background: var(--social-color);
   transform: rotate(360deg);
 }
@@ -129,25 +129,25 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1.2rem;
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #fff !important;
+  background: rgba(var(--tint), 0.03) !important;
+  border: 1px solid rgba(var(--tint), 0.08) !important;
+  color: var(--text-primary) !important;
   border-radius: 8px !important;
   padding: 8px 12px !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .glass-input:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  background: rgba(var(--tint), 0.06) !important;
+  border-color: rgba(var(--tint), 0.15) !important;
 }
 
 .glass-input:focus {
-  background: rgba(0, 0, 0, 0.4) !important;
+  background: var(--bg-input-focus) !important;
   border-color: #3b82f6 !important;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Layout, Menu } from 'antd';
 import { LayoutDashboard, FolderKanban, Briefcase, Code2, Glasses, Mail, ServerCog } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 import { scrollToSection } from '../utils/scrollToSection';
 import './MainLayout.css';
 
@@ -71,6 +72,7 @@ const MainLayout = ({ children }) => {
           className="sidebar-menu"
         />
       </Sider>
+      <ThemeToggle className="layout-theme-toggle" />
       <Layout style={{ background: 'transparent' }}>
         <Content className="main-content">
           {children}

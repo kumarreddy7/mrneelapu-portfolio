@@ -57,8 +57,8 @@
 }
 
 .tech-tag {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(var(--tint), 0.05) !important;
+  border: 1px solid rgba(var(--tint), 0.1) !important;
   color: var(--text-secondary) !important;
   border-radius: 6px !important;
   margin-inline-end: 0 !important;
@@ -72,7 +72,7 @@
   border: 1px solid rgba(245, 158, 11, 0.3);
   border-radius: 20px;
   background: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  color: var(--warn);
   font-size: 12px;
   font-weight: 600;
 }
@@ -80,7 +80,7 @@
 .project-status.live {
   border-color: rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.1);
-  color: #34d399;
+  color: var(--good);
 }
 
 .project-links {
@@ -92,9 +92,9 @@
 
 .project-links a {
   padding: 10px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--tint), 0.2);
   border-radius: 8px;
-  color: #fff;
+  color: var(--text-primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -102,4 +102,5 @@
 .project-links a:first-child {
   border-color: #2563eb;
   background: #2563eb;
+  color: #fff;
 }

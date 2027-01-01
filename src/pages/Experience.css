@@ -9,7 +9,7 @@
 }
 
 .glass-timeline .ant-timeline-item-tail {
-  border-inline-start: 2px solid rgba(255, 255, 255, 0.1) !important;
+  border-inline-start: 2px solid rgba(var(--tint), 0.1) !important;
 }
 
 .timeline-icon-wrapper {
@@ -30,14 +30,14 @@
 .experience-card {
   margin-left: 24px;
   margin-bottom: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(var(--tint), 0.08);
   transition: all 0.3s ease;
 }
 
 .experience-card:hover {
-  background: rgba(30, 41, 59, 0.7);
+  background: var(--bg-hover);
   transform: translateX(8px);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(var(--tint), 0.15);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 

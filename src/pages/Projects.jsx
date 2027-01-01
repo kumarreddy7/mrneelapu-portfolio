@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { BookOpenCheck, Gamepad2, Glasses, Layers, Wrench, X } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
+import { accentText } from '../utils/theme';
 import './Projects.css';
 
 const { Title, Paragraph } = Typography;
@@ -139,18 +140,18 @@ const Projects = () => {
                   <div className="project-icon" style={{ color: project.color, background: `${project.color}20` }}>
                     {project.icon}
                   </div>
-                  <span className="project-category" style={{ color: project.color }}>{project.category}</span>
+                  <span className="project-category" style={{ color: accentText(project.color) }}>{project.category}</span>
                 </div>
                 
-                <h3 className="project-title" style={{ color: '#fff', fontSize: '1.4rem', marginTop: '1rem', fontWeight: 600 }}>{project.title}</h3>
+                <h3 className="project-title" style={{ color: 'var(--text-primary)', fontSize: '1.4rem', marginTop: '1rem', fontWeight: 600 }}>{project.title}</h3>
                 <span className={`project-status ${project.live ? 'live' : ''}`}>{project.status}</span>
                 <p className="project-desc text-secondary" style={{ marginTop: '0.8rem', lineHeight: 1.6 }}>{project.description}</p>
                 
                 <div className="project-tech" style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   {project.tech.slice(0, 3).map(t => (
-                    <Tag key={t} className="glass-tag tech-tag" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', borderRadius: '6px', padding: '4px 10px' }}>{t}</Tag>
+                    <Tag key={t} className="glass-tag tech-tag" style={{ background: 'rgba(var(--tint), 0.05)', border: '1px solid rgba(var(--tint), 0.1)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '4px 10px' }}>{t}</Tag>
                   ))}
-                  {project.tech.length > 3 && <Tag className="glass-tag tech-tag" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', borderRadius: '6px', padding: '4px 10px' }}>+{project.tech.length - 3}</Tag>}
+                  {project.tech.length > 3 && <Tag className="glass-tag tech-tag" style={{ background: 'rgba(var(--tint), 0.05)', border: '1px solid rgba(var(--tint), 0.1)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '4px 10px' }}>+{project.tech.length - 3}</Tag>}
                 </div>
               </GlowBorderCard>
             </motion.div>
@@ -166,7 +167,7 @@ const Projects = () => {
           closable={false}
           destroyOnHidden
           className="portfolio-os-drawer"
-          styles={{ body: { padding: 0, background: '#020617', overflowX: 'hidden' } }}
+          styles={{ body: { padding: 0, background: 'var(--page)', overflowX: 'hidden' } }}
         >
           {selectedProject && (
             <motion.div 
@@ -175,13 +176,13 @@ const Projects = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 50 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              style={{ minHeight: '100vh', padding: '4rem 8%', color: '#fff', position: 'relative' }}
+              style={{ minHeight: '100vh', padding: '4rem 8%', color: 'var(--text-primary)', position: 'relative' }}
             >
               <button
                 type="button"
                 aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
-                style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff', zIndex: 100, backdropFilter: 'blur(10px)' }}
+                style={{ position: 'fixed', top: '1.5rem', right: '1.5rem', background: 'rgba(var(--tint), 0.1)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--text-primary)', zIndex: 100, backdropFilter: 'blur(10px)' }}
               >
                 <X size={24} />
               </button>
@@ -192,10 +193,10 @@ const Projects = () => {
                     {selectedProject.icon}
                   </div>
                   <div>
-                    <h1 style={{ fontSize: 'clamp(2rem, 8vw, 3rem)', margin: 0, background: `linear-gradient(135deg, #fff, ${selectedProject.color})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                    <h1 style={{ fontSize: 'clamp(2rem, 8vw, 3rem)', margin: 0, background: `linear-gradient(135deg, var(--text-primary), ${selectedProject.color})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                       {selectedProject.title}
                     </h1>
-                    <span style={{ color: selectedProject.color, fontSize: '1.1rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 600 }}>
+                    <span style={{ color: accentText(selectedProject.color), fontSize: '1.1rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 600 }}>
                       {selectedProject.category}
                     </span>
                     <div><span className={`project-status ${selectedProject.live ? 'live' : ''}`}>{selectedProject.status}</span></div>
@@ -211,38 +212,38 @@ const Projects = () => {
 
                 <div className="project-details-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '3rem', marginBottom: '3rem' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                    <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                       <span style={{ color: '#f43f5e' }}>■</span> Problem
                     </h3>
-                    <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.problem}</p>
+                    <p style={{ color: 'var(--text-body)', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.problem}</p>
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.5rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                    <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                       <span style={{ color: '#10b981' }}>■</span> {selectedProject.live ? 'Solution' : 'Plan'}
                     </h3>
-                    <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.solution}</p>
+                    <p style={{ color: 'var(--text-body)', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.solution}</p>
                   </div>
                 </div>
 
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2.5rem', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>Architecture</h3>
-                  <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.systemDesign}</p>
+                <div style={{ background: 'rgba(var(--tint), 0.02)', padding: '2.5rem', borderRadius: '24px', border: '1px solid rgba(var(--tint), 0.05)', marginBottom: '3rem' }}>
+                  <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>Architecture</h3>
+                  <p style={{ color: 'var(--text-body)', lineHeight: 1.8, fontSize: '1.1rem' }}>{selectedProject.systemDesign}</p>
                 </div>
 
                 {[['Results', selectedProject.results], ['Next', selectedProject.next], ['Done When', selectedProject.doneWhen]]
                   .filter(([, text]) => text)
                   .map(([label, text]) => (
                     <div key={label} style={{ marginBottom: '3rem' }}>
-                      <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '1rem' }}>{label}</h3>
-                      <p style={{ color: '#cbd5e1', lineHeight: 1.8, fontSize: '1.1rem' }}>{text}</p>
+                      <h3 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '1rem' }}>{label}</h3>
+                      <p style={{ color: 'var(--text-body)', lineHeight: 1.8, fontSize: '1.1rem' }}>{text}</p>
                     </div>
                   ))}
 
                 <div style={{ marginBottom: '4rem' }}>
-                  <h3 style={{ fontSize: '1.2rem', color: '#94a3b8', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Tech Stack</h3>
+                  <h3 style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Tech Stack</h3>
                   <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                     {selectedProject.tech.map(t => (
-                      <Tag key={t} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', padding: '8px 16px', borderRadius: '8px', fontSize: '1rem' }}>{t}</Tag>
+                      <Tag key={t} style={{ background: 'rgba(var(--tint), 0.05)', border: '1px solid rgba(var(--tint), 0.1)', color: 'var(--text-primary)', padding: '8px 16px', borderRadius: '8px', fontSize: '1rem' }}>{t}</Tag>
                     ))}
                   </div>
                 </div>

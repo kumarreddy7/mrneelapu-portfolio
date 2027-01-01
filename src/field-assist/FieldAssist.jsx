@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink, Github, Search, SearchX } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 import results from '../../projects/field-assist/eval/results.json';
 import './FieldAssist.css';
 
@@ -71,7 +72,10 @@ const FieldAssist = () => {
     <main className="fa-page">
       <nav className="fa-nav">
         <a href="/#projects"><ArrowLeft size={16} aria-hidden="true" /> Portfolio</a>
-        <a href={SOURCE_CODE} target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true" /> Source code</a>
+        <span className="fa-nav-right">
+          <a href={SOURCE_CODE} target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true" /> Source code</a>
+          <ThemeToggle />
+        </span>
       </nav>
 
       <h1 className="text-gradient">Field Assist</h1>

@@ -74,6 +74,7 @@ To add a section: create the page in `src/pages/`, add a `<section id="...">` to
 ## Styling
 
 - Colours and design variables: `:root` in `src/index.css`. antd tokens are set separately in `App.jsx`; change both together.
+- Themes: dark is the default set of variables, light overrides them under `:root[data-theme='light']`. `src/utils/theme.js` switches and remembers the choice; each HTML entry sets it before first paint. Use variables, not fixed colours, for text, fills and borders.
 - Utilities `.glass-panel` and `.text-gradient`: `src/index.css`.
 - Each page has a matching CSS file, but every file is global once loaded. Classes used across pages:
   - `.animated-v-btn`, `.v-title`, `.v-subtitle`: defined in `Connect.css`, also used by Dashboard

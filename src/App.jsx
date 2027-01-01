@@ -3,18 +3,21 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { ConfigProvider, theme } from 'antd';
 import MainLayout from './layouts/MainLayout';
 import Home from './pages/Home';
+import { useTheme } from './utils/theme';
 
 function App() {
+  const isLight = useTheme() === 'light';
+
   return (
     <ConfigProvider
       theme={{
-        algorithm: theme.darkAlgorithm,
+        algorithm: isLight ? theme.defaultAlgorithm : theme.darkAlgorithm,
         token: {
           colorPrimary: '#3b82f6',
-          colorBgBase: '#0f172a',
-          colorBgContainer: 'rgba(30, 41, 59, 0.4)',
-          colorBgElevated: 'rgba(30, 41, 59, 0.7)',
-          colorBorder: 'rgba(255, 255, 255, 0.08)',
+          colorBgBase: isLight ? '#ffffff' : '#0f172a',
+          colorBgContainer: isLight ? '#ffffff' : 'rgba(30, 41, 59, 0.4)',
+          colorBgElevated: isLight ? '#ffffff' : '#1e293b',
+          colorBorder: isLight ? 'rgba(15, 23, 42, 0.15)' : 'rgba(255, 255, 255, 0.08)',
           fontFamily: "'Inter', sans-serif",
           borderRadius: 8,
         },

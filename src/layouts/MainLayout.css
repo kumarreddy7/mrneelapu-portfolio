@@ -64,14 +64,14 @@
 
 .sidebar-menu .ant-menu-item-selected {
   background: rgba(59, 130, 246, 0.15) !important;
-  color: var(--accent-blue) !important;
+  color: var(--link) !important;
   border: 1px solid rgba(59, 130, 246, 0.3);
   box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
 }
 
 .sidebar-menu .ant-menu-item:hover {
   color: var(--text-primary) !important;
-  background: rgba(255, 255, 255, 0.05) !important;
+  background: rgba(var(--tint), 0.05) !important;
 }
 
 .main-content {
@@ -80,7 +80,21 @@
   min-height: 100vh;
 }
 
+.layout-theme-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 11;
+}
+
 @media (max-width: 992px) {
+  .layout-theme-toggle {
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+    left: auto;
+  }
+
   .main-content {
     margin-left: 0;
     padding: 24px;

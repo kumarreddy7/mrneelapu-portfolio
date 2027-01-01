@@ -72,8 +72,8 @@ const WhatIBuild = () => {
                 <div className="build-icon-wrapper" style={{ color: item.color, background: `${item.color}15`, border: `1px solid ${item.color}30` }}>
                   {item.icon}
                 </div>
-                <h3 style={{ color: '#fff', fontSize: '1.4rem', marginTop: '1.5rem', marginBottom: '0.8rem', fontWeight: 600 }}>{item.title}</h3>
-                <p style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: 1.6 }}>{item.description}</p>
+                <h3 style={{ color: 'var(--text-primary)', fontSize: '1.4rem', marginTop: '1.5rem', marginBottom: '0.8rem', fontWeight: 600 }}>{item.title}</h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>{item.description}</p>
               </GlowBorderCard>
             </motion.div>
           ))}

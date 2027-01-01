@@ -60,7 +60,7 @@ const Connect = () => {
   };
 
   const socialLinks = [
-    { name: 'GitHub', icon: <Github size={20} />, url: 'https://github.com/kumarreddy7', color: '#ffffff' },
+    { name: 'GitHub', icon: <Github size={20} />, url: 'https://github.com/kumarreddy7', color: 'var(--text-primary)' },
     { name: 'LinkedIn', icon: <Linkedin size={20} />, url: 'https://linkedin.com/in/kumarkaneelapu', color: '#0077b5' },
   ];
 
@@ -113,7 +113,7 @@ const Connect = () => {
                     rel="noopener noreferrer"
                     className="social-flip-btn"
                     variants={itemVariants}
-                    style={{ '--social-color': link.color }}
+                    style={{ '--social-color': link.color, '--on-social': link.name === 'GitHub' ? 'var(--page)' : '#fff' }}
                   >
                     <div className="social-icon-wrapper">
                       {link.icon}

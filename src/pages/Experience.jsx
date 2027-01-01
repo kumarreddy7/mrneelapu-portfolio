@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Crosshair, Server, Gamepad2, Glasses, Code2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import GlowBorderCard from '../components/GlowBorderCard';
+import { accentText } from '../utils/theme';
 import './Experience.css';
 
 const { Title, Paragraph } = Typography;
@@ -111,7 +112,7 @@ const Experience = () => {
                         <h2 className="exp-role text-gradient">{item.role}</h2>
                         <h3 className="exp-company">{item.company}</h3>
                       </div>
-                      <div className="exp-period" style={{ color: item.color, background: `${item.color}15` }}>
+                      <div className="exp-period" style={{ color: accentText(item.color), background: `${item.color}15` }}>
                         {item.period}
                       </div>
                     </div>
