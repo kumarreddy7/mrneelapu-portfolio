@@ -10,7 +10,7 @@ export const projects = [
     name: 'WeHire',
     summary: 'A hiring platform that runs first-round interviews by voice with AI, so a small team can screen a large group.',
     detail: 'In one campus hiring drive, 229 students started the voice interview and 193 reached the end.',
-    private: true,
+    links: [{ label: 'Visit the official site', url: 'https://hiringhat.com/', main: true }],
   },
   {
     id: 'field-assist',

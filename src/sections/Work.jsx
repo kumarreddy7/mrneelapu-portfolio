@@ -24,7 +24,7 @@ const Project = ({ project, first }) => {
       {detail && <p>{detail}</p>}
       {stack && <p className="muted">{stack}</p>}
       {isPrivate && (
-        <p className="private muted"><LockKeyhole size={18} aria-hidden="true" /> Private product. Ask me for a walkthrough.</p>
+        <p className="private muted"><LockKeyhole size={18} aria-hidden="true" /> Ask me for a walkthrough.</p>
       )}
       {more && (
         <details className="more">

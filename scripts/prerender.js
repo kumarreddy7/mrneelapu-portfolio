@@ -66,7 +66,7 @@ await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/
 // A plain summary for AI assistants and other tools that read text.
 const projectLines = projects.map(({ name, summary, detail, links = [], private: isPrivate }) => {
   const where = links.map(({ label, url }) => `${label}: ${url.startsWith('http') ? url : SITE + url}`).join('. ');
-  return `- ${name}: ${[summary, detail, isPrivate && 'Private product.', where].filter(Boolean).join(' ')}`;
+  return `- ${name}: ${[summary, detail, isPrivate && 'Ask for a walkthrough.', where].filter(Boolean).join(' ')}`;
 });
 const jobLines = experience.map(({ role, company, period, points }) => `- ${role}, ${company} (${period}): ${points[0]}`);
 await writeFile(

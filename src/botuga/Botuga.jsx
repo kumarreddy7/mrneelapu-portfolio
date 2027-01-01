@@ -7,6 +7,9 @@ import './Botuga.css';
 const KEYS = [
   ['W A S D', 'Move'],
   ['Shift', 'Sprint'],
+  ['Space', 'Jump, or climb what is in front of you'],
+  ['C', 'Crouch. While sprinting: slide'],
+  ['Z', 'Lie down'],
   ['Mouse', 'Look'],
   ['Left button', 'Fire'],
   ['Right button', 'Aim'],
@@ -44,7 +47,7 @@ const Botuga = () => {
       <main>
         <h1>Botuga</h1>
         <p className="botuga-intro">
-          Hold an abandoned shipyard against waves of combat robots. You have three lives. Each wave is harder than the last.
+          Hold an abandoned shipyard against waves of combat robots, in a storm at night. You have three lives. Each wave is harder than the last.
         </p>
 
         <div className="botuga-stage" data-status={status} ref={stage}>
