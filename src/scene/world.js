@@ -1,8 +1,10 @@
 import {
-  Color, DirectionalLight, Fog, Matrix4, Plane, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+  Color, DirectionalLight, Fog, Matrix4, Plane, PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { createIslandLoader } from './islands';
+import { createPrecipitation } from './precipitation';
 import { createSky } from './sky';
+import { ease } from './skyState';
 import { STATIONS } from './stations';
 
 const RING = 14;
@@ -10,6 +12,8 @@ const ISLAND = 2.9;
 const STEP = (Math.PI * 2) / STATIONS.length;
 const QUALITY = [1.75, 1.25, 1, 0.75];
 const HEADSET_HEIGHT = 2.5;
+const DRAG_PIXELS = 6;
+const HEADSET = { label: 'Spin me' };
 
 /** Where the camera is for each stop: angle around the world, distance from its centre, height, and where it looks. */
 function poses() {
@@ -36,11 +40,13 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   const camera = new PerspectiveCamera(32, 1, 0.5, 140);
   const stops = poses();
   const sky = createSky(renderer);
+  const fall = createPrecipitation();
   const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request() });
   // Lights only the parts that move. It turns with the camera, because each
   // island was lit from the same side as seen from its front.
   const sun = new DirectionalLight();
-  scene.add(sky.group, sun, sun.target);
+  scene.add(sky.group, ...fall.objects, sun, sun.target);
+  scene.fog = new Fog('#000', 26, 84);
 
   const headset = islands.add({ id: 'headset' });
   headset.group.position.y = HEADSET_HEIGHT;
@@ -86,6 +92,15 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   let pose = null;
   let hovered = null;
   const pointer = { x: 0, y: 0, easedX: 0, easedY: 0 };
+  // Turned by dragging. It swings on a little after letting go, and back when the page is scrolled.
+  const turn = { angle: 0, speed: 0, from: null, moved: 0 };
+  let spin = 0; // Of the headset, after a click
+  let turned = 0;
+  let look = null; // The sky as it is drawn now
+  let wantedLook = null;
+  let background = new Color();
+  const tint = new Color();
+  const sideways = new Vector3();
   const target = new Vector3();
 
   function wantedPose(view) {
@@ -124,7 +139,13 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const clearWidth = view.split ? width * 0.52 : width;
     const back = Math.min(1.75, Math.max(1, 1.2 / (clearWidth / height)));
     target.set(pose.x, pose.y, pose.z);
-    const angle = pose.angle + pointer.easedX * 0.07;
+    if (turn.from === null) {
+      turn.angle += turn.speed * seconds;
+      turn.speed *= Math.exp(-seconds * 2.5);
+      if (view.blend > 0 && view.blend < 1) turn.angle *= Math.exp(-seconds * 3);
+      if (Math.abs(turn.speed) < 0.002) turn.speed = 0;
+    }
+    const angle = pose.angle + turn.angle + pointer.easedX * 0.07;
     camera.position.set(Math.sin(angle) * pose.distance, pose.height - pointer.easedY * 0.5, Math.cos(angle) * pose.distance);
     camera.position.sub(target).multiplyScalar(back).add(target);
     camera.lookAt(target);
@@ -135,7 +156,26 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     // Full detail only for the island being visited, and only where it shows.
     const stop = STATIONS.findIndex(({ id }) => id === (view.blend > 0.5 ? view.next : view.stop));
     if (stop >= 0 && clearWidth * renderer.getPixelRatio() > 620) added[stop].sharpen();
-    return Object.keys(wanted).some((key) => Math.abs(wanted[key] - pose[key]) > 0.002);
+    return turn.speed !== 0 || Object.keys(wanted).some((key) => Math.abs(wanted[key] - pose[key]) > 0.002);
+  }
+
+  /** Moves the sky towards the hour and weather asked for, and lights everything by it. */
+  function drawSky(seconds) {
+    if (!wantedLook) return false;
+    look = look && !still ? ease(look, wantedLook, 1 - Math.exp(-seconds * 1.6)) : wantedLook;
+    const settling = Math.abs(look.light - wantedLook.light) + Math.abs(look.cover - wantedLook.cover) + Math.abs(look.fog - wantedLook.fog) > 0.004;
+    const facing = Math.atan2(target.x - camera.position.x, target.z - camera.position.z);
+    const flash = sky.update(look, camera.position, facing, seconds, idleMotion);
+    sideways.set(-Math.cos(facing), 0, Math.sin(facing)); // To the right in the picture
+    fall.update(look, target, idleMotion ? seconds : 0, height * renderer.getPixelRatio(), sideways);
+
+    tint.setRGB(...look.tint, SRGBColorSpace).multiplyScalar(1 + flash * 0.8);
+    islands.setTint(tint);
+    sun.intensity = (look.day ? 3 : 1.9) * (1 - look.cover * 0.35) * (1 + flash);
+    scene.fog.color.setRGB(...look.horizon, SRGBColorSpace).lerp(background, 0.55);
+    scene.fog.near = mix(26, 11, look.fog);
+    scene.fog.far = mix(84, 44, look.fog);
+    return settling;
   }
 
   function watchSpeed(milliseconds) {
@@ -166,14 +206,16 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const fading = islands.update(time, seconds, idleMotion || !previous);
     if (idleMotion) {
       headset.group.position.y = HEADSET_HEIGHT + Math.sin(time * 0.8) * 0.12;
-      headset.group.rotation.y = time * 0.18 - 0.6;
+      spin *= Math.exp(-seconds * 1.1);
+      turned += spin * seconds;
+      headset.group.rotation.y = time * 0.18 - 0.6 + turned;
     }
-    sky.follow(camera.position);
+    const settling = drawSky(seconds);
     renderer.render(scene, camera);
     previous = now;
     if (document.hidden) {
       previous = 0;
-    } else if (idleMotion || travelling || fading) {
+    } else if (idleMotion || travelling || fading || settling) {
       request();
     } else {
       previous = 0;
@@ -195,12 +237,16 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   }
 
   function setTheme(theme) {
-    const background = new Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-    scene.fog = new Fog(background, 26, 84);
+    background = new Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
     // At night every island has its own warm lamps
     sun.color.set(theme === 'light' ? '#ffeed1' : '#ffd3a1');
-    sun.intensity = theme === 'light' ? 3 : 1.9;
-    islands.setTheme(theme, sky.setTheme(theme)).then(request).catch(() => {});
+    islands.setTheme(theme, sky.reflectionFor(theme)).then(request).catch(() => {});
+    request();
+  }
+
+  /** Takes what lookOf() in skyState.js returns. The world changes to it slowly. */
+  function setLook(next) {
+    wantedLook = next;
     request();
   }
 
@@ -212,29 +258,70 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const box = canvas.getBoundingClientRect();
     const point = new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2);
     ray.setFromCamera(point, camera);
+    if (ray.ray.distanceToPoint(headset.group.position) < 1.5) return HEADSET;
     if (!ray.ray.intersectPlane(floor, hit)) return null;
     return STATIONS.find((_, i) => Math.hypot(hit.x - Math.sin(i * STEP) * RING, hit.z - Math.cos(i * STEP) * RING) < ISLAND) || null;
   }
+  function setHovered(station) {
+    if (station === hovered) return;
+    added[STATIONS.indexOf(hovered)]?.setGlow(false);
+    hovered = station;
+    added[STATIONS.indexOf(station)]?.setGlow(true);
+    canvas.style.cursor = station ? 'pointer' : '';
+  }
   const handlers = {
+    pointerdown(event) {
+      if (event.button) return;
+      turn.from = event.clientX;
+      turn.at = performance.now();
+      turn.moved = 0;
+      turn.speed = 0;
+    },
     pointermove(event) {
+      if (turn.from !== null) {
+        const step = (turn.from - event.clientX) * (event.pointerType === 'touch' ? 0.005 : 0.0035);
+        const now = performance.now();
+        turn.moved += Math.abs(event.clientX - turn.from);
+        turn.from = event.clientX;
+        if (turn.moved > DRAG_PIXELS) {
+          if (!canvas.hasPointerCapture(event.pointerId)) canvas.setPointerCapture(event.pointerId);
+          turn.angle += step;
+          turn.speed = mix(turn.speed, step / Math.max(0.008, (now - turn.at) / 1000), 0.4);
+          canvas.style.cursor = 'grabbing';
+          onHover(null);
+        }
+        turn.at = now;
+        request();
+        if (turn.moved > DRAG_PIXELS) return;
+      }
       if (event.pointerType === 'touch') return;
       pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
       const station = islandAt(event);
-      if (station !== hovered) {
-        hovered = station;
-        canvas.style.cursor = station ? 'pointer' : '';
-      }
+      setHovered(station);
       onHover(station && { label: station.label, x: event.clientX, y: event.clientY });
       if (!still) request();
     },
+    pointerup() {
+      if (performance.now() - turn.at > 120) turn.speed = 0; // Held still before letting go
+      turn.speed = Math.max(-2, Math.min(2, still ? 0 : turn.speed));
+      turn.from = null;
+      canvas.style.cursor = hovered ? 'pointer' : '';
+      request();
+    },
+    pointercancel() {
+      turn.from = null;
+    },
     pointerleave() {
-      hovered = null;
+      setHovered(null);
       onHover(null);
+      request();
     },
     click(event) {
+      if (turn.moved > DRAG_PIXELS) return;
       const station = islandAt(event);
-      if (station) onPick(station.id);
+      if (station === HEADSET) spin = 9;
+      else if (station) onPick(station.id);
     },
   };
   Object.entries(handlers).forEach(([name, handler]) => canvas.addEventListener(name, handler));
@@ -246,6 +333,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
 
   return {
     setTheme,
+    setLook,
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -255,6 +343,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       scene.traverse((object) => object.geometry?.dispose());
       islands.dispose();
       sky.dispose();
+      fall.dispose();
       renderer.dispose();
     },
   };

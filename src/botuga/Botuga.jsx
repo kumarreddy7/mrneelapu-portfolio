@@ -81,6 +81,12 @@ const Botuga = () => {
           </button>
         )}
 
+        <section aria-labelledby="botuga-video">
+          <h2 id="botuga-video">Gameplay video</h2>
+          <video className="botuga-video" src="/botuga/trailer.mp4" poster="/botuga/trailer.jpg" aria-labelledby="botuga-video" controls playsInline preload="none" />
+          <p>26 seconds, recorded from the browser version. A script presses the buttons, with the same rules as a player.</p>
+        </section>
+
         <section aria-labelledby="botuga-controls">
           <h2 id="botuga-controls">Controls</h2>
           <p>On a phone or tablet the controls appear on the screen. A gamepad works too.</p>

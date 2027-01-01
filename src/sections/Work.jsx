@@ -14,7 +14,7 @@ const QuestionBox = ({ question, demo }) => (
 );
 
 const Project = ({ project, first }) => {
-  const { id, name, summary, detail, more, stack, links, question, private: isPrivate } = project;
+  const { id, name, summary, detail, more, stack, links, question, video, private: isPrivate } = project;
   return (
     <article className="stop" data-stop={id}>
       {first && <h2>Work</h2>}
@@ -22,6 +22,9 @@ const Project = ({ project, first }) => {
       <p>{summary}</p>
       {question && <QuestionBox question={question} demo={links[0].url} />}
       {detail && <p>{detail}</p>}
+      {video && (
+        <video className="clip" src={video.src} poster={video.poster} aria-label={video.label} controls playsInline preload="none" />
+      )}
       {stack && <p className="muted">{stack}</p>}
       {isPrivate && (
         <p className="private muted"><LockKeyhole size={18} aria-hidden="true" /> Ask me for a walkthrough.</p>

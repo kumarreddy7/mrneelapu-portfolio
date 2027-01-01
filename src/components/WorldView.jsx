@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createScrollView } from '../scene/scrollView';
+import { useLiveSky } from '../utils/liveSky';
 import { useTheme } from '../utils/theme';
 
 /** The 3D world behind the page. The text works without it, so screen readers skip it. */
@@ -10,11 +11,18 @@ const WorldView = () => {
   const [hint, setHint] = useState(null);
   const theme = useTheme();
   const themeRef = useRef(theme);
+  const look = useLiveSky()?.look;
+  const lookRef = useRef(look);
 
   useEffect(() => {
     themeRef.current = theme;
     worldRef.current?.setTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    lookRef.current = look;
+    if (look) worldRef.current?.setLook(look);
+  }, [look]);
 
   useEffect(() => {
     if (document.documentElement.dataset.world === 'off') return undefined; // Set in public/boot.js
@@ -36,6 +44,7 @@ const WorldView = () => {
           still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         });
         worldRef.current.setTheme(themeRef.current);
+        if (lookRef.current) worldRef.current.setLook(lookRef.current);
         setReady(true);
       })
       .catch((error) => {

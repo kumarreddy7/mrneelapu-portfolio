@@ -1,5 +1,5 @@
 import {
-  AdditiveBlending, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
+  AdditiveBlending, Color, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -7,6 +7,7 @@ import { softDot } from './sky';
 
 const FOLDER = '/world/';
 const MAX_SHARP = 3;
+const LIFT = 0.12;
 
 /**
  * Loads models whose light was worked out in advance and stored in a picture,
@@ -21,6 +22,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
   const items = [];
   let theme = 'light';
   let environment = null;
+  const tint = new Color(1, 1, 1);
 
   async function loadPicture(item, sharp) {
     const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp`;
@@ -56,10 +58,15 @@ export function createIslandLoader({ anisotropy, onChange }) {
       return Promise.all(reload);
     },
 
+    /** Colours the light of the baked pictures: warm in the evening, dull in the rain. */
+    setTint(color) {
+      tint.copy(color);
+    },
+
     /** Returns a Group that fills in when its files arrive. */
     add({ id, moving = {}, glows = [], copies = null }) {
       const group = new Group();
-      const item = { id, lastUsed: 0, material: new MeshBasicMaterial({ transparent: true, opacity: 0 }), lit: [], glows: [], parts: [], age: null, sharp: false };
+      const item = { id, lastUsed: 0, material: new MeshBasicMaterial({ transparent: true, opacity: 0 }), lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, lifts: id !== 'headset' };
       const load = async () => {
         const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, false)]);
         model.scene.updateMatrixWorld(true);
@@ -105,6 +112,10 @@ export function createIslandLoader({ anisotropy, onChange }) {
       return {
         group,
         load,
+        /** Lifts and lights the island under the pointer. */
+        setGlow(on) {
+          item.glow = on ? 1 : 0;
+        },
         /** Swaps in the detailed picture. Only a few are kept, to save memory. */
         sharpen() {
           if (item.age === null) return;
@@ -130,6 +141,11 @@ export function createIslandLoader({ anisotropy, onChange }) {
           item.material.needsUpdate = item.age === 1;
           fading = true;
         }
+        const step = (item.glow - item.base) * (1 - Math.exp(-seconds * 7));
+        if (Math.abs(step) > 0.0004) fading = true;
+        item.base += step;
+        if (item.lifts && (item.base > 0.001 || step)) item.group.position.y = item.base * LIFT;
+        item.material.color.copy(tint).multiplyScalar(1 + item.base * 0.14);
         if (animate) item.parts.forEach(({ object, update, start }) => update(object, time, start));
       });
       return fading;

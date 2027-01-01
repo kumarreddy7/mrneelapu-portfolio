@@ -63,6 +63,7 @@ export const projects = [
       'Editor tools build the whole scene and every screen from code, then check it for missing parts.',
     ],
     stack: 'Unity 6, C#, URP',
+    video: { src: '/botuga/trailer.mp4', poster: '/botuga/trailer.jpg', label: 'Botuga gameplay, 26 seconds' },
     links: [{ label: 'Play in your browser', url: '/botuga/', main: true }],
   },
   {

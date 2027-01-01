@@ -9,7 +9,7 @@ const Hero = () => (
       <a className="button" href="#work">See my work</a>
     </div>
     <p className="hero-note muted">
-      4+ years in games and XR. <span className="needs-world">Each island is a part of my work. Pick one to go there.</span>
+      4+ years in games and XR. <span className="needs-world">Each island is a part of my work. Pick one to go there, or drag to look around.</span>
     </p>
   </section>
 );

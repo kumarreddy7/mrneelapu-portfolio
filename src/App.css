@@ -116,6 +116,128 @@ html {
   pointer-events: none;
 }
 
+/* Sky panel, in the corner of the world */
+.world canvas {
+  touch-action: pan-y;
+}
+
+.sky {
+  position: fixed;
+  z-index: 6;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.sky > * {
+  pointer-events: auto;
+}
+
+.sky-button {
+  display: inline-flex;
+  order: 2;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sky-button:hover {
+  border-color: var(--text);
+}
+
+.sky-panel {
+  position: relative;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--header) - 90px);
+  padding: 16px;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.sky-panel > .icon-button {
+  float: right;
+  margin: -8px -8px 0 8px;
+}
+
+.sky-panel label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-weight: 650;
+}
+
+.sky-panel output {
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-panel input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sky-panel fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.sky-panel legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 650;
+}
+
+.sky-panel fieldset button {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sky-panel fieldset button:hover {
+  border-color: var(--text);
+}
+
+.sky-panel fieldset button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.sky-panel .muted {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
 /* Text column */
 main {
   position: relative;
@@ -371,6 +493,30 @@ h1 {
     height: var(--band);
   }
 
+  .sky {
+    top: calc(var(--header) + 8px);
+    right: 10px;
+    bottom: auto;
+  }
+
+  .sky-button {
+    order: 0;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+  }
+
+  /* At the bottom, so that the sky above stays in view while it changes */
+  .sky-panel {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: calc(100vh - var(--header) - var(--band));
+    border-width: 1px 0 0;
+    border-radius: 12px 12px 0 0;
+  }
+
   .world::after {
     top: auto;
     bottom: -24px;
@@ -488,6 +634,15 @@ h1 {
 :root[data-world='off'] .stop {
   min-height: 0;
   padding: 36px 0;
+}
+
+.clip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 4px 0 16px;
+  border-radius: 8px;
+  background: #12100f;
 }
 
 .private {

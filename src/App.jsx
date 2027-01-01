@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SkyPanel from './components/SkyPanel';
 import ThemeToggle from './components/ThemeToggle';
 import WorldView from './components/WorldView';
 import Contact from './sections/Contact';
@@ -57,6 +58,7 @@ function App() {
         <ThemeToggle />
       </header>
       <WorldView />
+      <SkyPanel />
       <main id="main">
         <Hero />
         <Work />

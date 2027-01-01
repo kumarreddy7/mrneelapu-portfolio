@@ -74,6 +74,15 @@
   accent-color: var(--accent);
 }
 
+.botuga-video {
+  display: block;
+  width: min(100%, 860px);
+  aspect-ratio: 16 / 9;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #12100f;
+}
+
 .botuga-turn {
   display: none;
 }
