@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     target: ['chrome88', 'edge88', 'firefox78', 'safari14'],
     rolldownOptions: {
-      input: ['index.html', 'field-assist/index.html'],
+      input: ['index.html', 'field-assist/index.html', 'aura/index.html'],
     },
   },
 })

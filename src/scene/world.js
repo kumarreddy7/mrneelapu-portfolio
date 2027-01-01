@@ -1,112 +1,79 @@
 import {
-  Color, DirectionalLight, Fog, Group, HemisphereLight, Matrix4, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera,
-  PointLight, Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer, PCFShadowMap,
+  Color, DirectionalLight, Fog, Matrix4, Plane, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { createBuilder } from './builder';
-import { headset, MOVING, STATIONS } from './stations';
+import { createIslandLoader } from './islands';
+import { createSky } from './sky';
+import { STATIONS } from './stations';
 
-const RING = 9;
-const ISLAND = 2.75;
+const RING = 14;
+const ISLAND = 2.9;
 const STEP = (Math.PI * 2) / STATIONS.length;
 const QUALITY = [1.75, 1.25, 1, 0.75];
-
-const LIGHTING = {
-  light: { sky: '#ffffff', ground: '#6fb0ac', ambient: 2.0, sun: '#fff3d6', sunPower: 2.5, lamp: 0 },
-  dark: { sky: '#7fb9d6', ground: '#123236', ambient: 0.95, sun: '#9fd0ff', sunPower: 0.9, lamp: 38 },
-};
+const HEADSET_HEIGHT = 2.5;
 
 /** Where the camera is for each stop: angle around the world, distance from its centre, height, and where it looks. */
 function poses() {
-  const stops = { start: { angle: -0.55, distance: 20.5, height: 10.5, lookAt: 0, lookHeight: -0.3 } };
+  const stops = { start: { angle: -0.5, distance: 25, height: 8.6, lookAt: 0, lookHeight: -0.7 } };
   STATIONS.forEach(({ id }, i) => {
-    stops[id] = { angle: i * STEP + 0.3, islandAngle: i * STEP, distance: RING + 8.2, height: 5, lookAt: RING, lookHeight: 1.05 };
+    stops[id] = { angle: i * STEP + 0.24, islandAngle: i * STEP, distance: RING + 9.4, height: 4.9, lookAt: RING, lookHeight: 0.95 };
   });
-  // The mast is taller than the other models
-  Object.assign(stops.contact, { distance: RING + 10, height: 5.6, lookHeight: 1.6 });
-  stops.skills = { angle: (STATIONS.length - 1.5) * STEP, distance: 23, height: 15, lookAt: 0, lookHeight: -0.8 };
+  stops.skills = { angle: (STATIONS.length - 1.5) * STEP, distance: 29, height: 15, lookAt: 0, lookHeight: -0.6 };
   return stops;
 }
 
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
 const islandMatrix = (i) => new Matrix4().makeRotationY(i * STEP).multiply(new Matrix4().makeTranslation(0, 0, RING));
+const bridgeMatrix = (i) => new Matrix4().makeRotationY((i + 0.5) * STEP).multiply(new Matrix4().makeTranslation(0, 0.02, RING * Math.cos(STEP / 2)));
 
 /**
  * Draws the world into `canvas`.
  * getView() returns { stop, next, blend, split } for the current scroll position.
  */
 export function createWorld(canvas, { getView, onHover, onPick, still }) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   const scene = new Scene();
-  const camera = new PerspectiveCamera(32, 1, 0.5, 90);
-  const solid = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const glow = new MeshBasicMaterial({ vertexColors: true });
+  const camera = new PerspectiveCamera(32, 1, 0.5, 140);
   const stops = poses();
-
-  const hemisphere = new HemisphereLight();
+  const sky = createSky(renderer);
+  const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request() });
+  // Lights only the parts that move. It turns with the camera, because each
+  // island was lit from the same side as seen from its front.
   const sun = new DirectionalLight();
-  sun.position.set(-11, 20, 9);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 });
-  sun.shadow.normalBias = 0.05;
-  // A warm lamp that travels with the camera at night
-  const lamp = new PointLight('#ffd9a0', 0, 16, 1.6);
-  scene.add(hemisphere, sun, lamp);
+  scene.add(sky.group, sun, sun.target);
 
-  // Everything that never moves, merged into two meshes
-  const ground = createBuilder();
-  STATIONS.forEach(({ top, model }, i) => {
-    ground.at(islandMatrix(i));
-    ground.cylinder(ISLAND, ISLAND - 0.15, 0.3, top, [0, -0.15, 0], { sides: 40 });
-    ground.cylinder(ISLAND - 0.15, ISLAND - 0.7, 0.7, 'rock', [0, -0.65, 0], { sides: 11 });
-    ground.cone(ISLAND - 0.72, 1.7 + (i % 3) * 0.45, 'rock', [0, -1.85 - (i % 3) * 0.22, 0], { rotate: [Math.PI, i, 0], sides: 9 });
-    model(ground);
-    // Bridge to the next island
-    ground.at(new Matrix4().makeRotationY((i + 0.5) * STEP).multiply(new Matrix4().makeTranslation(0, 0, RING * Math.cos(STEP / 2))));
-    for (let plank = -3; plank <= 3; plank += 1) ground.box(0.24, 0.08, 0.8, 'paper', [plank * 0.3, -0.06, 0]);
-    [-0.4, 0.4].forEach((side) => {
-      ground.box(1.8, 0.06, 0.06, 'coral', [0, 0.3, side]);
-      [-0.85, 0, 0.85].forEach((x) => ground.box(0.06, 0.34, 0.06, 'coral', [x, 0.13, side]));
-    });
+  const headset = islands.add({ id: 'headset' });
+  headset.group.position.y = HEADSET_HEIGHT;
+  headset.group.scale.setScalar(1.45);
+  scene.add(headset.group);
+  const added = STATIONS.map((station, i) => {
+    const island = islands.add(station);
+    island.group.applyMatrix4(islandMatrix(i));
+    scene.add(island.group);
+    return island;
   });
-  ground.at(new Matrix4());
-  ground.cylinder(2.2, 1.9, 0.5, 'teal', [0, -0.25, 0], { sides: 32 });
-  ground.cone(1.9, 2.2, 'rock', [0, -1.6, 0], { rotate: [Math.PI, 0, 0], sides: 9 });
-  ground.cylinder(1.3, 1.5, 0.25, 'coral', [0, 0.12, 0], { sides: 32 });
-  ground.build(solid, glow).forEach((mesh) => {
-    mesh.castShadow = mesh.material === solid;
-    mesh.receiveShadow = mesh.material === solid;
-    scene.add(mesh);
-  });
+  const bridges = islands.add({ id: 'bridge', copies: STATIONS.map((_, i) => bridgeMatrix(i)) });
+  scene.add(bridges.group);
 
-  // Parts that move
-  const moving = [];
-  function addMoving(parent, { position, model, update }) {
-    const object = new Group();
-    object.position.set(...position);
-    const parts = createBuilder();
-    model(parts);
-    object.add(...parts.build(solid, glow));
-    parent.add(object);
-    moving.push({ object, update });
+  // Nearest islands load first, two at a time. With data saving on, only those close by.
+  const waiting = added.map((island, i) => ({ island, angle: i * STEP }));
+  const savesData = Boolean(navigator.connection?.saveData);
+  let loading = 0;
+  function loadNearest() {
+    while (loading < 2 && waiting.length) {
+      const away = ({ angle }) => Math.abs(Math.atan2(Math.sin(angle - (pose?.angle ?? -0.5)), Math.cos(angle - (pose?.angle ?? -0.5))));
+      waiting.sort((a, b) => away(a) - away(b));
+      if (savesData && away(waiting[0]) > STEP * 1.5) return;
+      const { island } = waiting.shift();
+      loading += 1;
+      island.load().catch((error) => console.warn('An island did not load.', error)).finally(() => {
+        loading -= 1;
+        loadNearest();
+      });
+    }
   }
-  STATIONS.forEach(({ id }, i) => {
-    const island = new Group();
-    island.applyMatrix4(islandMatrix(i));
-    (MOVING[id] || []).forEach((part) => addMoving(island, part));
-    scene.add(island);
-  });
-  addMoving(scene, {
-    position: [0, 3.1, 0],
-    model: headset,
-    update: (object, time) => {
-      object.position.y = 3.1 + Math.sin(time * 0.9) * 0.16;
-      object.rotation.y = time * 0.25 - 0.5;
-    },
-  });
+  Promise.allSettled([headset.load(), bridges.load()]).then(loadNearest);
+  sky.onChange = () => request();
 
   let width = 0;
   let height = 0;
@@ -121,11 +88,10 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   const pointer = { x: 0, y: 0, easedX: 0, easedY: 0 };
   const target = new Vector3();
 
-  function wantedPose() {
-    const { stop, next, blend } = getView();
-    const a = stops[stop] || stops.start;
-    const b = stops[next] || a;
-    const t = smooth(blend);
+  function wantedPose(view) {
+    const a = stops[view.stop] || stops.start;
+    const b = stops[view.next] || a;
+    const t = smooth(view.blend);
     const look = (p) => {
       const angle = p.islandAngle ?? p.angle;
       return [Math.sin(angle) * p.lookAt, p.lookHeight, Math.cos(angle) * p.lookAt];
@@ -134,7 +100,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const to = look(b);
     return {
       angle: mix(a.angle, b.angle, t),
-      distance: mix(a.distance, b.distance, t) + Math.sin(t * Math.PI) * 2.2,
+      distance: mix(a.distance, b.distance, t) + Math.sin(t * Math.PI) * 2.4,
       height: mix(a.height, b.height, t) + Math.sin(t * Math.PI) * 1.2,
       x: mix(from[0], to[0], t),
       y: mix(from[1], to[1], t),
@@ -143,27 +109,32 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   }
 
   function placeCamera(seconds) {
-    const wanted = wantedPose();
+    const view = getView();
+    const wanted = wantedPose(view);
     if (!pose || still) {
       pose = wanted;
     } else {
-      const ease = 1 - Math.exp(-seconds * 4.5);
+      const ease = 1 - Math.exp(-seconds * 4);
       Object.keys(wanted).forEach((key) => { pose[key] = mix(pose[key], wanted[key], ease); });
     }
     pointer.easedX = mix(pointer.easedX, pointer.x, 1 - Math.exp(-seconds * 3));
     pointer.easedY = mix(pointer.easedY, pointer.y, 1 - Math.exp(-seconds * 3));
 
     // The part of the picture not covered by text decides how far back to stand.
-    const { split } = getView();
-    const clearWidth = split ? width * 0.52 : width;
-    const back = Math.min(1.75, Math.max(1, 1.22 / (clearWidth / height)));
+    const clearWidth = view.split ? width * 0.52 : width;
+    const back = Math.min(1.75, Math.max(1, 1.2 / (clearWidth / height)));
     target.set(pose.x, pose.y, pose.z);
-    const angle = pose.angle + pointer.easedX * 0.09;
-    camera.position.set(Math.sin(angle) * pose.distance, pose.height - pointer.easedY * 0.7, Math.cos(angle) * pose.distance);
+    const angle = pose.angle + pointer.easedX * 0.07;
+    camera.position.set(Math.sin(angle) * pose.distance, pose.height - pointer.easedY * 0.5, Math.cos(angle) * pose.distance);
     camera.position.sub(target).multiplyScalar(back).add(target);
     camera.lookAt(target);
-    camera.setViewOffset(width, height, split ? -width * 0.23 : 0, 0, width, height);
-    lamp.position.set(pose.x * 1.12, pose.y + 3.4, pose.z * 1.12);
+    camera.setViewOffset(width, height, view.split ? -width * 0.23 : 0, 0, width, height);
+    sun.target.position.copy(target);
+    sun.position.set(-4.3, 7.2, 5.5).applyAxisAngle(new Vector3(0, 1, 0), pose.angle - 0.24).add(target);
+
+    // Full detail only for the island being visited, and only where it shows.
+    const stop = STATIONS.findIndex(({ id }) => id === (view.blend > 0.5 ? view.next : view.stop));
+    if (stop >= 0 && clearWidth * renderer.getPixelRatio() > 620) added[stop].sharpen();
     return Object.keys(wanted).some((key) => Math.abs(wanted[key] - pose[key]) > 0.002);
   }
 
@@ -190,15 +161,22 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const seconds = Math.min(gap, 100) / 1000;
     if (previous && gap < 400) watchSpeed(gap);
     const travelling = placeCamera(seconds);
-    if (idleMotion || !previous) moving.forEach(({ object, update }) => update(object, now / 1000));
+    if (travelling && savesData) loadNearest();
+    const time = still ? 1 : now / 1000;
+    const fading = islands.update(time, seconds, idleMotion || !previous);
+    if (idleMotion) {
+      headset.group.position.y = HEADSET_HEIGHT + Math.sin(time * 0.8) * 0.12;
+      headset.group.rotation.y = time * 0.18 - 0.6;
+    }
+    sky.follow(camera.position);
     renderer.render(scene, camera);
     previous = now;
     if (document.hidden) {
       previous = 0;
-    } else if (idleMotion || travelling) {
+    } else if (idleMotion || travelling || fading) {
       request();
     } else {
-      previous = 1;
+      previous = 0;
     }
   }
 
@@ -217,23 +195,18 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   }
 
   function setTheme(theme) {
-    const setting = LIGHTING[theme];
     const background = new Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-    scene.background = background;
-    scene.fog = new Fog(background, 24, 62);
-    hemisphere.color.set(setting.sky);
-    hemisphere.groundColor.set(setting.ground);
-    hemisphere.intensity = setting.ambient;
-    sun.color.set(setting.sun);
-    sun.intensity = setting.sunPower;
-    lamp.intensity = setting.lamp;
-    renderer.shadowMap.needsUpdate = true;
+    scene.fog = new Fog(background, 26, 84);
+    // At night every island has its own warm lamps
+    sun.color.set(theme === 'light' ? '#ffeed1' : '#ffd3a1');
+    sun.intensity = theme === 'light' ? 3 : 1.9;
+    islands.setTheme(theme, sky.setTheme(theme)).then(request).catch(() => {});
     request();
   }
 
   // Islands can be picked by pointing at them
   const ray = new Raycaster();
-  const floor = new Plane(new Vector3(0, 1, 0), -0.4);
+  const floor = new Plane(new Vector3(0, 1, 0), -0.3);
   const hit = new Vector3();
   function islandAt(event) {
     const box = canvas.getBoundingClientRect();
@@ -269,9 +242,6 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   document.addEventListener('visibilitychange', request);
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-
-  // The sun never moves, so its shadows are drawn once per theme.
-  renderer.shadowMap.autoUpdate = false;
   resize();
 
   return {
@@ -283,8 +253,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       document.removeEventListener('visibilitychange', request);
       Object.entries(handlers).forEach(([name, handler]) => canvas.removeEventListener(name, handler));
       scene.traverse((object) => object.geometry?.dispose());
-      solid.dispose();
-      glow.dispose();
+      islands.dispose();
+      sky.dispose();
       renderer.dispose();
     },
   };

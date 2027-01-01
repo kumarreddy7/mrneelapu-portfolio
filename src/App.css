@@ -489,3 +489,56 @@ h1 {
   min-height: 0;
   padding: 36px 0;
 }
+
+.private {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.more {
+  width: 100%;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more summary svg {
+  transition: transform 0.15s;
+}
+
+.more[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.more ul {
+  padding: 4px 0 20px 20px;
+  list-style: disc;
+}
+
+.more li {
+  padding-left: 4px;
+}
+
+.more li + li {
+  margin-top: 8px;
+}

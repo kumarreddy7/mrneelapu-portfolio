@@ -1,11 +1,12 @@
 /** True when the text and the world sit side by side. Keep in step with App.css. */
-const SPLIT = window.matchMedia('(min-width: 900px), (min-width: 560px) and (orientation: landscape)');
+const SPLIT = '(min-width: 900px), (min-width: 560px) and (orientation: landscape)';
 
 /**
  * Finds which stop is being read, and how far the reader is towards the next one.
  * A stop holds still while it is read. Travel happens around the boundary.
  */
 export function createScrollView() {
+  const wide = window.matchMedia(SPLIT);
   let spans = [];
 
   function measure() {
@@ -16,7 +17,7 @@ export function createScrollView() {
   }
 
   function getView() {
-    const split = SPLIT.matches;
+    const split = wide.matches;
     const view = { stop: 'start', next: 'start', blend: 0, split };
     if (!spans.length) return view;
     const hidden = split ? 0 : document.querySelector('.world')?.getBoundingClientRect().bottom || 0;

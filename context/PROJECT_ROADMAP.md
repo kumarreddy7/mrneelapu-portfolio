@@ -47,19 +47,11 @@ Needs: a language model API key with a spending limit, and a small host with Pos
 
 Multiplayer server that owns the game state, with a browser arena game.
 
-Steps:
+Status: version 1 is live at `/aura/`. The server, prediction, interpolation, lag compensation, reconnect, matchmaking, metrics and load test are done. A public online server is not hosted yet, so the demo runs the server inside the visitor's browser.
 
-1. Fixed-tick simulation in Go with tests and no networking.
-2. WebSocket protocol and one playable room.
-3. Client prediction, correction, and smoothing of other players. Add a lag and packet delay switch to the demo.
-4. Several rooms, matchmaking, reconnect, Redis.
-5. Metrics, then load tests with bots.
+Left to do: host the server, then run the load test across a real network. Redis is only needed once there is more than one server.
 
-Done when: two browsers play smoothly through added lag, and the load test report states hardware, method and limits.
-
-Be able to explain: why the server decides, tick rate against bandwidth, what happens when a server dies, WebSockets against UDP.
-
-Needs: a host that allows long-lived connections. Vercel does not suit the game server.
+Be able to explain: why the server decides, tick rate against bandwidth, what happens when a server dies, WebSockets against UDP, and why lag compensation has a limit.
 
 ## 3. Visionary XR
 

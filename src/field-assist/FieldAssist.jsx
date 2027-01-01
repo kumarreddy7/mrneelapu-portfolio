@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
-import { fieldAssist } from '../data/content';
+
 import results from '../../projects/field-assist/eval/results.json';
 import './FieldAssist.css';
+
+const SOURCE = 'https://github.com/kumarreddy7/mrneelapu-portfolio/tree/main/projects/field-assist';
 
 const EXAMPLES = [
   'How do I put out a tailpipe fire during a false start?',
@@ -72,7 +74,7 @@ const Answer = ({ result }) => {
 };
 
 const FieldAssist = () => {
-  const [question, setQuestion] = useState(questionInAddress);
+  const [question, setQuestion] = useState('');
   const [state, setState] = useState({ status: 'idle' });
   const latest = useRef(0);
 
@@ -180,7 +182,7 @@ const FieldAssist = () => {
             ones. If the best passage covers too little of the question, the answer is &quot;not found&quot;. This version uses no
             language model, so every answer is a direct quote.
           </p>
-          <p><a href={fieldAssist.source} target="_blank" rel="noopener noreferrer">Read the source code and full test method</a></p>
+          <p><a href={SOURCE} target="_blank" rel="noopener noreferrer">Read the source code and full test method</a></p>
           <p className="muted">
             Text: Aviation Maintenance Technician Handbook-Powerplant, FAA-H-8083-32B (2023), U.S. Federal Aviation Administration.
             This is a demo and is not affiliated with the FAA. Do not use it to maintain an aircraft. Follow the manufacturer&apos;s

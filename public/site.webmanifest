@@ -1,0 +1,12 @@
+{
+  "name": "Kumar Reddy Neelapu",
+  "short_name": "Neelapu",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a1521",
+  "theme_color": "#0a1521",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

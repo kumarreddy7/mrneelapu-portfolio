@@ -1,0 +1,139 @@
+import {
+  AdditiveBlending, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
+} from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { softDot } from './sky';
+
+const FOLDER = '/world/';
+const MAX_SHARP = 3;
+
+/**
+ * Loads models whose light was worked out in advance and stored in a picture,
+ * one for day and one for night. They need no lights in the browser, so they
+ * look real and still run on a phone. Parts that move keep normal materials.
+ */
+export function createIslandLoader({ anisotropy, onChange }) {
+  const models = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const pictures = new TextureLoader();
+  const shadowPicture = softDot('0, 0, 0');
+  const glowPicture = softDot('255, 255, 255');
+  const items = [];
+  let theme = 'light';
+  let environment = null;
+
+  async function loadPicture(item, sharp) {
+    const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp`;
+    if (item.picture === file || item.wanted === file) return;
+    item.wanted = file;
+    const texture = await pictures.loadAsync(FOLDER + file);
+    if (item.wanted !== file) {
+      texture.dispose();
+      return;
+    }
+    texture.colorSpace = SRGBColorSpace;
+    texture.flipY = false;
+    texture.anisotropy = anisotropy;
+    item.material.map?.dispose();
+    item.material.map = texture;
+    item.material.needsUpdate = true;
+    item.picture = file;
+    item.wanted = null;
+  }
+
+  return {
+    setTheme(next, reflection) {
+      theme = next;
+      environment = reflection;
+      const reload = items.map((item) => {
+        item.lit.forEach((material) => {
+          material.envMap = environment;
+          material.envMapIntensity = theme === 'light' ? 1 : 1.6;
+        });
+        item.glows.forEach((glow) => { glow.visible = theme === 'dark'; });
+        return item.picture || item.wanted ? loadPicture(item, item.sharp) : null;
+      });
+      return Promise.all(reload);
+    },
+
+    /** Returns a Group that fills in when its files arrive. */
+    add({ id, moving = {}, glows = [], copies = null }) {
+      const group = new Group();
+      const item = { id, lastUsed: 0, material: new MeshBasicMaterial({ transparent: true, opacity: 0 }), lit: [], glows: [], parts: [], age: null, sharp: false };
+      const load = async () => {
+        const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, false)]);
+        model.scene.updateMatrixWorld(true);
+        model.scene.traverse((object) => {
+          if (!object.isMesh) return;
+          if (object.name.startsWith('baked')) {
+            object.material = item.material;
+          } else {
+            object.material.envMap = environment;
+            item.lit.push(object.material);
+          }
+        });
+        Object.entries(moving).forEach(([name, update]) => {
+          const object = model.scene.getObjectByName(name);
+          if (!object) return;
+          item.parts.push({ object, update, start: { position: object.position.clone(), rotation: object.rotation.clone() } });
+          if (name.startsWith('robot')) {
+            const shadow = new Mesh(new PlaneGeometry(1.25, 0.95), new MeshBasicMaterial({ map: shadowPicture, transparent: true, opacity: 0.7, depthWrite: false }));
+            shadow.rotation.x = -Math.PI / 2;
+            shadow.position.y = 0.012;
+            object.add(shadow);
+          }
+        });
+        glows.forEach(([x, y, z, size, color]) => {
+          const glow = new Sprite(new SpriteMaterial({ map: glowPicture, color, blending: AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 }));
+          glow.position.set(x, y, z);
+          glow.scale.setScalar(size);
+          glow.visible = theme === 'dark';
+          group.add(glow);
+          item.glows.push(glow);
+        });
+        if (copies) copies.forEach((matrix) => { const copy = model.scene.clone(); copy.applyMatrix4(matrix); group.add(copy); });
+        else group.add(model.scene);
+        item.age = 0;
+        onChange();
+      };
+      items.push(item);
+      return {
+        group,
+        load,
+        /** Swaps in the detailed picture. Only a few are kept, to save memory. */
+        sharpen() {
+          if (item.age === null) return;
+          item.lastUsed = performance.now();
+          if (item.sharp) return;
+          item.sharp = true;
+          loadPicture(item, true).then(onChange).catch(() => {});
+          const sharp = items.filter((other) => other.sharp).sort((a, b) => a.lastUsed - b.lastUsed);
+          sharp.slice(0, -MAX_SHARP).forEach((other) => { other.sharp = false; loadPicture(other, false).catch(() => {}); });
+        },
+      };
+    },
+
+    /** Fades new islands in and moves their parts. Returns true while fading. */
+    update(time, seconds, animate) {
+      let fading = false;
+      items.forEach((item) => {
+        if (item.age === null) return;
+        if (item.age < 1) {
+          item.age = Math.min(1, item.age + seconds * 2);
+          item.material.opacity = item.age;
+          if (item.age === 1) item.material.transparent = false;
+          item.material.needsUpdate = item.age === 1;
+          fading = true;
+        }
+        if (animate) item.parts.forEach(({ object, update, start }) => update(object, time, start));
+      });
+      return fading;
+    },
+
+    dispose() {
+      items.forEach((item) => { item.material.map?.dispose(); item.material.dispose(); });
+      shadowPicture.dispose();
+      glowPicture.dispose();
+    },
+  };
+}

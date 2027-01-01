@@ -4,12 +4,13 @@ Where things live, how they connect, and what to watch for when editing.
 
 ## Overview
 
-Two static pages and one Python function. React 19 and Vite 8, plain JavaScript and plain CSS. Three.js draws the 3D view. No UI library and no router. Live at <https://mrneelapu-portfolio.vercel.app>.
+Three static pages, one Python function and one Go project. React 19, Vite 8 and Three.js, plain JavaScript and plain CSS. No UI library and no router. Live at <https://mrneelapu-portfolio.vercel.app>.
 
 | Page | HTML | Code |
 |---|---|---|
-| Portfolio | `index.html` | `src/main.jsx`, `src/App.jsx`, `src/sections/` |
+| Portfolio | `index.html` | `src/main.jsx`, `src/App.jsx`, `src/sections/`, `src/scene/` |
 | Field Assist demo | `field-assist/index.html` | `src/field-assist/` |
+| Aura Protocol demo | `aura/index.html` | `src/aura/` |
 
 ## Commands
 
@@ -20,46 +21,63 @@ Two static pages and one Python function. React 19 and Vite 8, plain JavaScript 
 | `npm run build` | Production build to `dist/` |
 | `npm run lint` | ESLint |
 | `python -m pytest projects/field-assist` | Python tests |
+| `node --test "src/aura/*.test.js"` | Game client tests |
+| `go test ./...` in `projects/aura-protocol` | Game server tests |
 
 ## Where to edit content
 
 | To change | Edit |
 |---|---|
-| Jobs, skills, planned projects | `src/data/content.js` |
+| Projects, planned projects, jobs, skills | `src/data/content.js` |
 | Headline and summary | `src/sections/Hero.jsx` |
-| Live project text | `src/sections/Work.jsx` |
 | Contact links | `src/sections/Contact.jsx` |
 | Contact form fields and messages | `src/components/ContactForm.jsx` |
 | Menu and section order | `src/App.jsx` (`SECTIONS` and the list inside `<main>`) |
-| Page titles, descriptions | the two HTML files |
+| Page titles, descriptions | `scripts/pages.js` |
 
-Years of experience appear in `Hero.jsx` only. Test scores on both pages come from `projects/field-assist/eval/results.json`.
+Years of experience appear in `Hero.jsx` only. Test numbers are read from `projects/field-assist/eval/results.json` and `projects/aura-protocol/loadtest.json`.
 
 ## The 3D world
 
-The page is a small floating world. Each stop in the text has an island, and the camera flies between them on scroll.
+Each stop in the text has a floating island, and the camera flies between them on scroll.
 
 | File | Job |
 |---|---|
 | `src/components/WorldView.jsx` | Loads the world after the text and connects it to the page |
-| `src/scene/world.js` | Renderer, lights, camera path, picking islands |
-| `src/scene/stations.js` | The model on each island and its moving parts |
-| `src/scene/builder.js` | Makes simple coloured shapes and merges them into few draw calls |
+| `src/scene/world.js` | Renderer, camera path, loading order, picking islands |
+| `src/scene/islands.js` | Loads models and their day and night pictures, fades them in, moves parts |
+| `src/scene/stations.js` | The list of islands and how their moving parts move |
+| `src/scene/sky.js` | Sky, clouds and the reflections on moving parts |
 | `src/scene/scrollView.js` | Works out which stop is being read |
+| `public/world/` | One `.glb` per island, with `-day` and `-night` pictures, each also in a `-small` size |
 
-- Each `data-stop` in the page must match an id in `STATIONS`, in the same order. Jobs take theirs from `id` in `src/data/content.js`.
-- To add an island: write a model function, add it to `STATIONS`, and give the text block the same `data-stop`.
+How the realistic look works: the islands were built in Blender and lit there with real light, and the result was stored in one picture for day and one for night. The browser only shows that picture on the model, so no lights are needed and phones can run it. Parts that move are separate objects with normal materials.
+
+- Each `data-stop` in the page must match an id in `STATIONS`, in the same order. Projects and jobs take theirs from `id` in `src/data/content.js`.
+- To add an island: export a `.glb` whose still objects are one mesh named `baked`, add its four pictures, and add it to `STATIONS`.
+- Small pictures load first, nearest island first. The full-size picture loads for the island being visited, and only three are kept.
 - Wide screens put text left and world right. Upright phones and tablets put the world above the text. The switch is written twice, in `App.css` and `scrollView.js`.
 - The world lowers its own quality if frames are slow, then stops its moving parts.
 - With reduced motion on, nothing moves by itself and the camera cuts. Without WebGL 2, the page is a plain column of text.
 - Screen readers skip the world. Everything it does is also in the menu.
+- Models and surfaces that were not made for this site come from Poly Haven and are free for any use (CC0). See `public/world/CREDITS.md`.
+
+## Build and page data
+
+`npm run build` does three things: builds the pages, builds `src/entry-server.jsx`, and runs `scripts/prerender.js`, which writes the page text into the HTML so it can be read without JavaScript. The same script adds titles, share data and structured data, and writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+
+- Page titles and descriptions: `scripts/pages.js`
+- Components must not touch `window` or `document` while rendering or at the top of a file, only in effects and handlers
+- `public/boot.js` sets the theme and checks for WebGL 2 before first paint
+- Security headers are in `vercel.json`. A new outside service must be added to `connect-src` there, or the browser blocks it
+- WeHire and Stepwise are private: show only the short text in `content.js`
 
 ## Design
 
-- Mint and dark text by day, deep teal and yellow headings by night. Colours are variables in `src/base.css`. The world's own colours are `PALETTE` in `builder.js`.
+- Sky blue with dark text by day, deep navy with amber headings by night. Colours are variables in `src/base.css`. The sky's own colours are in `src/scene/sky.js`.
 - Font: Archivo, bundled with the site. Large headings use its widest width.
 - `src/base.css` holds shared pieces: buttons, inputs, headings. `src/App.css` and `src/field-assist/FieldAssist.css` hold page layout.
-- `src/utils/theme.js` switches the theme and remembers the choice. Each HTML file sets it before first paint.
+- `src/utils/theme.js` switches the theme and remembers the choice. `public/boot.js` sets it before first paint.
 - Supported widths: 280px and up. Oldest browsers targeted: Chrome 88, Edge 88, Firefox 78, Safari 14.
 
 ## Field Assist
@@ -67,6 +85,12 @@ The page is a small floating world. Each stop in the text has an island, and the
 - API: `api/field-assist.py`, a Vercel Python function. `vercel.json` bundles the project files with it
 - Search code, data, questions and tests: `projects/field-assist/`
 - The question is kept in the page address as `?q=`, so answers can be linked
+
+## Aura Protocol
+
+- Server, tests, load test and notes: `projects/aura-protocol/`
+- The demo runs the same server in the browser: `public/aura/server.wasm`. After changing Go code, run `projects/aura-protocol/build-wasm.sh` and commit the result, because the site build has no Go
+- Movement rules exist in Go and in `src/aura/rules.js`. `testdata/movement.json` makes the tests fail if they differ
 
 ## External services
 

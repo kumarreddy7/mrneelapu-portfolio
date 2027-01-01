@@ -6,11 +6,7 @@ import Experience from './sections/Experience';
 import Hero from './sections/Hero';
 import Skills from './sections/Skills';
 import Work from './sections/Work';
-import { supportsWorld } from './utils/supportsWorld';
 import './App.css';
-
-const showWorld = supportsWorld();
-document.documentElement.dataset.world = showWorld ? 'on' : 'off';
 
 const SECTIONS = [
   { id: 'work', label: 'Work' },
@@ -60,7 +56,7 @@ function App() {
         </nav>
         <ThemeToggle />
       </header>
-      {showWorld && <WorldView />}
+      <WorldView />
       <main id="main">
         <Hero />
         <Work />

@@ -17,6 +17,7 @@ const WorldView = () => {
   }, [theme]);
 
   useEffect(() => {
+    if (document.documentElement.dataset.world === 'off') return undefined; // Set in public/boot.js
     let cancelled = false;
     const view = createScrollView();
     const observer = new ResizeObserver(view.measure);

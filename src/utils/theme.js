@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'theme';
-const root = document.documentElement;
+const inBrowser = typeof window !== 'undefined'; // Pages are also rendered once at build time
+const root = inBrowser ? document.documentElement : null;
 const listeners = new Set();
 
-// Each HTML file sets data-theme before the first paint. This module keeps it up to date.
+// public/boot.js sets data-theme before the first paint. This module keeps it up to date.
 const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
 
 function applyTheme(theme) {
@@ -26,7 +27,7 @@ function readChoice() {
 }
 
 // Follow the device setting until the visitor picks a theme.
-window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (event) => {
+if (inBrowser) window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (event) => {
   if (!readChoice()) applyTheme(event.matches ? 'light' : 'dark');
 });
 
@@ -40,4 +41,4 @@ export function toggleTheme() {
   applyTheme(next);
 }
 
-export const useTheme = () => useSyncExternalStore(subscribe, currentTheme);
+export const useTheme = () => useSyncExternalStore(subscribe, currentTheme, () => 'dark');

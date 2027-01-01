@@ -1,0 +1,17 @@
+{
+  "players": 400,
+  "rooms": 50,
+  "seconds": 20,
+  "machine_cores": 4,
+  "failed_connections": 0,
+  "dropped_connections": 0,
+  "snapshot_gap_ms_p50": 66.67,
+  "snapshot_gap_ms_p99": 72.75,
+  "round_trip_ms_p50": 0.18,
+  "round_trip_ms_p99": 5.75,
+  "tick_mean_microseconds": 27.37,
+  "ticks_over_1ms_percent": 0.5,
+  "server_cpu_cores_used": 0.4,
+  "down_per_player_kB_per_second": 1.66,
+  "up_per_player_kB_per_second": 0.43
+}

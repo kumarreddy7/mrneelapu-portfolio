@@ -1,32 +1,97 @@
-const REPOSITORY = 'https://github.com/kumarreddy7/mrneelapu-portfolio';
+import fieldAssistScores from '../../projects/field-assist/eval/results.json';
+import auraLoad from '../../projects/aura-protocol/loadtest.json';
 
-export const fieldAssist = {
-  demo: '/field-assist/',
-  source: `${REPOSITORY}/tree/main/projects/field-assist`,
-};
+const CODE = 'https://github.com/kumarreddy7/mrneelapu-portfolio/tree/main/projects';
+
+// Each id names the island for that project or job. See src/scene/stations.js
+export const projects = [
+  {
+    id: 'wehire',
+    name: 'WeHire',
+    summary: 'A hiring platform that runs first-round interviews by voice with AI, so a small team can screen a large group.',
+    detail: 'In one campus hiring drive, 229 students started the voice interview and 193 reached the end.',
+    private: true,
+  },
+  {
+    id: 'field-assist',
+    name: 'Field Assist',
+    summary:
+      'Ask an aircraft engine maintenance question and get the exact passage and page from the FAA handbook. If the handbook does not cover it, the answer is "not found" instead of a guess.',
+    detail: `On ${fieldAssistScores.answerable} test questions, the right page was among the three shown ${fieldAssistScores.right_page_in_top_3} times, and the first result was fully correct ${fieldAssistScores.correct_answers} times.`,
+    more: [
+      'Seven handbook chapters are split into 1,377 passages, each tagged with its page.',
+      'A keyword ranking (BM25) finds the closest passages. If the best one covers too little of the question, the answer is "not found".',
+      'Settings were tuned on 60 questions. The scores come from 34 others, 10 of which the handbook cannot answer.',
+      'No language model is used, so every answer is a direct quote.',
+    ],
+    stack: 'Python, React',
+    links: [{ label: 'Open the demo', url: '/field-assist/' }, { label: 'Source code', url: `${CODE}/field-assist` }],
+    question: 'What protects the oil pump drive if the gears seize?',
+  },
+  {
+    id: 'aura',
+    name: 'Aura Protocol',
+    summary:
+      'A multiplayer game server that decides the game state itself, with a robot arena to prove it. Turn the network delay up to 400 ms and feel how the game hides it.',
+    detail: `In a load test on one ${auraLoad.machine_cores}-core machine, ${auraLoad.players} players in ${auraLoad.rooms} rooms used ${auraLoad.server_cpu_cores_used} of a core, with no dropped connections.`,
+    more: [
+      'The server runs 30 steps a second and decides every move and hit. Clients send only what they want to do.',
+      'Your robot moves at once by prediction, then corrects itself when the server answers.',
+      'When you fire, the server checks the hit against what you saw on your screen, up to a third of a second back.',
+      'Sending inputs faster than real time gains nothing, and a dropped player can return with the same score.',
+      'The demo runs the same Go server inside your browser. A public online server is not hosted yet.',
+    ],
+    stack: 'Go, WebSockets, WebAssembly, Three.js',
+    links: [{ label: 'Play in your browser', url: '/aura/', main: true }, { label: 'Source code', url: `${CODE}/aura-protocol` }],
+  },
+  {
+    id: 'stepwise',
+    name: 'Stepwise',
+    summary: 'A learning platform for colleges that teaches programming by showing each step as it happens.',
+    private: true,
+  },
+  {
+    id: 'tas-shooting',
+    name: 'TAS Shooting',
+    summary: 'A third-person mobile shooter prototype with waves of computer enemies, touch controls and a wide set of weapons.',
+    detail: 'Single player and not released. The combat rules are plain C#, apart from the Unity scene code.',
+    more: [
+      'Seven kinds of weapon share one interface: hitscan, projectile, beam, piercing, chain, area and melee. A new kind is a new class, with no change to the others.',
+      'Every hit goes through one damage pipeline: check, critical hit and distance, then shield, armour and health. Nothing else may change health.',
+      'Who decides a shot is behind an interface, so an online server could replace the local one later.',
+      'Editor tools build the demo scene, generate the weapon list and check the scene for missing parts.',
+    ],
+    stack: 'Unity 6, C#, URP',
+  },
+  {
+    id: 'quick-drop',
+    name: 'Quick Drop',
+    summary: 'Send files, text or links to another device with a 4-digit code. No account and no app.',
+    detail: 'Files up to 500 MB are encrypted in the browser and uploaded. Bigger ones go straight from one browser to the other.',
+    more: [
+      'Each share gets its own AES-256-GCM key, made in the sender\'s browser. In link or QR mode the key never reaches the server. With a typed code the server keeps it, and the page says so.',
+      'Uploads are split into encrypted 1 MB parts, so they resume after a dropped connection.',
+      'One Durable Object hands out the codes and limits abuse. Another is created for each share.',
+      'Two devices can pair for a two-way session, and devices on the same network can find each other.',
+      'Every push runs the tests, then deploys.',
+    ],
+    stack: 'Cloudflare Workers, Durable Objects, WebRTC, Web Crypto',
+    links: [{ label: 'Open Quick Drop', url: 'https://qdrp.pages.dev/', main: true }],
+  },
+];
 
 export const plannedProjects = [
-  {
-    name: 'Aura Protocol',
-    field: 'Multiplayer backend',
-    summary: 'A multiplayer game server that decides the game state itself, with a small browser arena game to prove it.',
-    problem: 'Clients can cheat, networks lag, and a single server limits how many people can play.',
-    plan: 'Go game servers over WebSockets run the simulation. Clients predict their own movement and correct themselves when the server disagrees. Redis holds shared state.',
-    doneWhen: 'Two browsers can play through added lag, and a load test reports players per server with the method included.',
-  },
   {
     name: 'Visionary XR',
     field: 'WebXR and mixed reality',
     summary: 'A hand-tracked workspace that runs in the headset browser, with mouse controls for everyone else.',
-    problem: 'Flat 2D interfaces do not carry over to 3D space. Small targets and floating panels tire people out.',
-    plan: 'Three.js and WebXR with one input layer, so hands, controllers and mouse drive the same panels, placed in the real room through passthrough.',
+    plan: 'One input layer, so hands, controllers and mouse drive the same panels, placed in the real room through passthrough.',
     doneWhen: 'It runs on a Meta Quest at its display refresh rate, and opens from a link on any laptop.',
   },
   {
     name: 'Repair Guide MR',
     field: 'Unity and OpenXR',
     summary: 'A mixed reality app that guides a repair step by step, with answers supplied by Field Assist.',
-    problem: 'A technician with both hands busy cannot scroll through a PDF.',
     plan: 'A Unity client pins steps to the equipment and takes voice questions. Steps are saved for when the network drops.',
     doneWhen: 'A full repair can be completed in the headset and recorded in one take.',
   },
@@ -34,13 +99,11 @@ export const plannedProjects = [
     name: 'Neon Nexus',
     field: 'Graphics and engine',
     summary: 'A small WebGL2 engine built to draw thousands of moving objects in the browser.',
-    problem: 'Browser games lose frames once a scene holds thousands of moving entities.',
     plan: 'An Entity Component System with instanced drawing, so the GPU gets few, large batches, and a worker for the simulation.',
     doneWhen: 'Anyone can run the benchmark in their browser and compare it with a Three.js version.',
   },
 ];
 
-// Each id names the island for that job in src/scene/stations.js
 export const experience = [
   {
     id: 'spatial-grid',
@@ -106,18 +169,18 @@ export const skills = [
     tools: ['Unity', 'Unreal', 'Three.js', 'A-Frame', '8thWall'],
   },
   {
-    area: 'Gameplay',
-    detail: 'Gameplay code, car physics and particle effects, tuned to run well on Android.',
-    tools: ['Unity', 'C#', 'C++', 'PlayCanvas', 'GameMaker'],
+    area: 'Games and multiplayer',
+    detail: 'Gameplay, car physics, real-time multiplayer and live events for released games.',
+    tools: ['Unity', 'C#', 'C++', 'Go', 'Photon PUN', 'PlayFab', 'PlayCanvas', 'GameMaker'],
   },
   {
-    area: 'Multiplayer and LiveOps',
-    detail: 'Real-time multiplayer, live events, analytics and in-app purchases for released games.',
-    tools: ['Photon PUN', 'PlayFab', 'WebSockets'],
+    area: 'AI products',
+    detail: 'Voice interviews, and search that shows its source.',
+    tools: ['Python', 'FastAPI', 'Speech and language model APIs'],
   },
   {
-    area: 'Web and data',
-    detail: 'Full-stack apps, from interface to database.',
-    tools: ['React', 'Angular', 'Flutter', 'Node.js', 'TypeScript', 'JavaScript', 'HTML and CSS', 'MySQL', 'Java', 'Python', 'Go'],
+    area: 'Full stack',
+    detail: 'Products from interface to database and hosting.',
+    tools: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Angular', 'Flutter', 'Node.js', 'Java', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Redis', 'Docker', 'Cloudflare'],
   },
 ];
