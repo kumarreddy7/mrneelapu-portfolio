@@ -70,6 +70,11 @@ export function createIslandLoader({ anisotropy, onChange }) {
           } else {
             object.material.envMap = environment;
             item.lit.push(object.material);
+            if (object.material.transparent) {
+              // Glass is drawn last and never hides what is inside it.
+              object.material.depthWrite = false;
+              object.renderOrder = 2;
+            }
           }
         });
         Object.entries(moving).forEach(([name, update]) => {
