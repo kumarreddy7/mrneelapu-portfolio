@@ -26,7 +26,7 @@ function readChoice() {
 }
 
 // Follow the device setting until the visitor picks a theme.
-window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (event) => {
   if (!readChoice()) applyTheme(event.matches ? 'light' : 'dark');
 });
 
@@ -42,5 +42,8 @@ export function toggleTheme() {
 
 export const useTheme = () => useSyncExternalStore(subscribe, currentTheme);
 
+// Older browsers cannot mix colours. They show the plain accent.
+const canMixColors = Boolean(window.CSS?.supports?.('color', 'color-mix(in srgb, red, blue)'));
+
 /** Accent colour for text. Shifted darker or lighter per theme so it stays readable. */
-export const accentText = (color) => `color-mix(in srgb, ${color}, var(--accent-mix) var(--accent-shade))`;
+export const accentText = (color) => (canMixColors ? `color-mix(in srgb, ${color}, var(--accent-mix) var(--accent-shade))` : color);

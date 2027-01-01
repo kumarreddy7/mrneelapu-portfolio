@@ -106,7 +106,7 @@ const Projects = () => {
     <PageTransition>
       <div className="projects-container">
         <div className="page-header">
-          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Projects</Title>
+          <Title level={1} className="text-gradient" style={{ fontSize: 'clamp(34px, 12vw, 48px)', marginBottom: 8 }}>Projects</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
             One live, four to come. Each goes live with a demo and source code when it is done.
           </Paragraph>
@@ -176,7 +176,7 @@ const Projects = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 50 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              style={{ minHeight: '100vh', padding: '4rem 8%', color: 'var(--text-primary)', position: 'relative' }}
+              style={{ minHeight: '100vh', padding: 'clamp(5.5rem, 12vh, 7rem) 8% 4rem', color: 'var(--text-primary)', position: 'relative' }}
             >
               <button
                 type="button"

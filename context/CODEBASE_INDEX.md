@@ -80,6 +80,8 @@ To add a section: create the page in `src/pages/`, add a `<section id="...">` to
   - `.animated-v-btn`, `.v-title`, `.v-subtitle`: defined in `Connect.css`, also used by Dashboard
   - `.page-header`: defined in `Projects.css`, used by most sections
   - `.glass-tag`: defined in `Dashboard.css`, used by Projects
+- Supported widths: 280px and up. Oldest browsers targeted: Chrome 88, Edge 88, Firefox 78, Safari 14 (`vite.config.js`).
+- Scroll-in animations must not set a minimum visible `amount`. Tall sections would stay blank on short screens.
 - Main layout breakpoint: 992px. The sidebar collapses below it, and closes after a menu tap.
 
 ## External services

@@ -59,7 +59,7 @@ const Skills = () => {
     <PageTransition>
       <div className="skills-container">
         <div className="page-header">
-          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Skills</Title>
+          <Title level={1} className="text-gradient" style={{ fontSize: 'clamp(34px, 12vw, 48px)', marginBottom: 8 }}>Skills</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
             Engines, languages and tools I work with.
           </Paragraph>

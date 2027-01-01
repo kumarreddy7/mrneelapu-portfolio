@@ -77,7 +77,7 @@ const Experience = () => {
     <PageTransition>
       <div className="experience-container">
         <div className="page-header">
-          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>Experience</Title>
+          <Title level={1} className="text-gradient" style={{ fontSize: 'clamp(34px, 12vw, 48px)', marginBottom: 8 }}>Experience</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 600 }}>
             Games, XR and training work since 2021.
           </Paragraph>
@@ -103,7 +103,7 @@ const Experience = () => {
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                 >
                   <GlowBorderCard className="experience-card glow-override-exp">

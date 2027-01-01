@@ -213,7 +213,7 @@
   100% { background-position: 0% 50%; }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
   .connect-grid {
     grid-template-columns: 1fr;
     gap: 2rem;

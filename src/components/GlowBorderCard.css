@@ -32,3 +32,9 @@
     padding: 1.5rem;
   }
 }
+
+@media (max-width: 359.98px) {
+  .global-glow-border-card-inner {
+    padding: 1.1rem;
+  }
+}

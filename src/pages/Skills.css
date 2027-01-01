@@ -77,3 +77,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 359.98px) {
+  .skill-cat-header {
+    gap: 12px;
+  }
+
+  .skill-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .skill-title {
+    font-size: 20px;
+  }
+}

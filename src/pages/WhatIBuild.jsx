@@ -53,7 +53,7 @@ const WhatIBuild = () => {
     <PageTransition>
       <div className="what-i-build-container">
         <div className="page-header" style={{ marginBottom: '4rem' }}>
-          <Title level={1} className="text-gradient" style={{ fontSize: 48, marginBottom: 8 }}>What I Build</Title>
+          <Title level={1} className="text-gradient" style={{ fontSize: 'clamp(34px, 12vw, 48px)', marginBottom: 8 }}>What I Build</Title>
           <Paragraph className="text-secondary" style={{ fontSize: 18, maxWidth: 650 }}>
             Games and XR apps, from first prototype to live operations.
           </Paragraph>
@@ -64,7 +64,7 @@ const WhatIBuild = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true }}
         >
           {buildData.map((item, idx) => (
             <motion.div key={idx} variants={itemVariants} style={{ height: '100%' }}>

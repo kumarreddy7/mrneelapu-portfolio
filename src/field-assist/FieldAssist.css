@@ -11,6 +11,8 @@
 
 .fa-nav {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 48px;
@@ -27,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   text-decoration: none;
 }
 
@@ -101,6 +104,7 @@
 }
 
 .fa-examples button {
+  min-height: 44px;
   padding: 6px 14px;
   border: 1px solid rgba(var(--tint), 0.15);
   border-radius: 20px;
@@ -141,7 +145,7 @@
 }
 
 .fa-text + .fa-source {
-  margin-top: 14px;
+  margin-top: 4px;
 }
 
 .fa-page mark {
@@ -161,11 +165,12 @@
 }
 
 .fa-others details {
-  padding: 12px 0;
+  padding: 0;
   border-top: 1px solid rgba(var(--tint), 0.1);
 }
 
 .fa-others summary {
+  padding: 12px 0;
   cursor: pointer;
 }
 

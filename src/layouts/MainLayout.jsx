@@ -72,7 +72,8 @@ const MainLayout = ({ children }) => {
           className="sidebar-menu"
         />
       </Sider>
-      <ThemeToggle className="layout-theme-toggle" />
+      {!collapsed && <div className="menu-backdrop" onClick={() => setCollapsed(true)} aria-hidden="true" />}
+      <ThemeToggle className={`layout-theme-toggle ${collapsed ? '' : 'menu-open'}`} />
       <Layout style={{ background: 'transparent' }}>
         <Content className="main-content">
           {children}

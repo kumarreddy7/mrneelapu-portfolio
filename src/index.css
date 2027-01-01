@@ -116,3 +116,12 @@ body::after {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

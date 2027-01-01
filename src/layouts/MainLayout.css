@@ -11,6 +11,14 @@
   z-index: 10;
 }
 
+/* Let the menu scroll on short screens, such as a phone held sideways */
+.glass-sidebar .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 /* Fix for transparent hamburger menu on mobile */
 .ant-layout-sider-zero-width-trigger {
   background: #3b82f6 !important; /* var(--accent-blue) */
@@ -87,7 +95,32 @@
   z-index: 11;
 }
 
-@media (max-width: 992px) {
+.menu-backdrop {
+  display: none;
+}
+
+/* Keep the last menu item clear of the theme button */
+@media (min-width: 992px) {
+  .glass-sidebar .ant-layout-sider-children {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-height: 760px) {
+  .sidebar-header {
+    padding: 20px 24px;
+  }
+
+  .sidebar-menu {
+    margin-top: 0;
+  }
+
+  .sidebar-menu .ant-menu-item {
+    margin: 4px 16px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
   .layout-theme-toggle {
     top: 16px;
     right: 16px;
@@ -95,8 +128,34 @@
     left: auto;
   }
 
+  /* It would sit on top of the button that closes the menu */
+  .layout-theme-toggle.menu-open {
+    display: none;
+  }
+
+  .glass-sidebar {
+    background: var(--page) !important;
+  }
+
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
   .main-content {
     margin-left: 0;
     padding: 24px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .main-content {
+    padding: 16px;
   }
 }
