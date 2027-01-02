@@ -963,3 +963,75 @@ h1 {
     padding: 18px;
   }
 }
+
+/* Sideways phones: everything at the top in one row */
+@media (max-height: 480px) and (min-width: 480px) {
+  [data-view='explore'] .sky {
+    top: 4px;
+    right: calc(var(--gutter) + 52px);
+  }
+
+  [data-view='explore'] .sky-words {
+    display: none;
+  }
+
+  [data-view='explore'] .site-name {
+    display: none;
+  }
+
+  [data-view='explore'] .site-header {
+    justify-content: flex-end;
+  }
+
+  [data-view='explore'] main {
+    top: 58px;
+    bottom: 8px;
+    align-items: flex-start;
+    width: 38vw;
+  }
+
+  [data-view='explore'] .stop[data-open] {
+    padding: 14px 16px;
+  }
+
+  /* At the right, beside the card and the thumb stick */
+  .explore-bar {
+    right: var(--gutter);
+    bottom: 8px;
+    left: auto;
+    transform: none;
+  }
+
+  .stick {
+    bottom: 12px;
+  }
+
+  .explore-hint {
+    right: var(--gutter);
+    bottom: 68px;
+    left: auto;
+    max-width: calc(100vw - 190px);
+    transform: none;
+  }
+}
+
+/* The narrowest phones, upright and sideways */
+@media (max-width: 379.98px), (max-height: 480px) and (max-width: 700px) {
+  .explore-bar {
+    gap: 0;
+  }
+
+  .explore-bar .icon-button {
+    width: 36px;
+  }
+
+  .explore-all {
+    padding: 0 7px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .explore-all svg {
+    display: none;
+  }
+}

@@ -114,8 +114,8 @@ const Explore = ({ labels, sound, onSound }) => {
           <button type="button" key={id} className="island-label" onClick={() => pick(id)}>{label}</button>
         ))}
       </div>
-      {walk && <Stick onMove={head} />}
-      {walk && (
+      {walk && !picked && <Stick onMove={head} />}
+      {walk && !picked && (
         <p className="explore-hint">
           <span className="with-mouse">W A S D to walk, Shift to run, drag to look around. Click things to try them.</span>
           <span className="with-touch">Left stick to walk, drag to look around. Tap things to try them.</span>

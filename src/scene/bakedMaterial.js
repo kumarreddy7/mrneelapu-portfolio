@@ -30,6 +30,15 @@ export function createWeatherLight() {
           vec3 painted = texture2D(map, vMapUv).rgb;
           if (fromShare > 0.001) painted = mix(painted, texture2D(fromMap, vMapUv).rgb, fromShare);
 
+          // Seen from close by, the picture runs out of detail. A fine grain in the surface takes over.
+          float close = smoothstep(3.6, 0.5, distance(cameraPosition, place));
+          if (close > 0.01) {
+            vec3 side = abs(normalize(cross(dFdx(place), dFdy(place))));
+            vec2 flat_ = side.y > 0.6 ? place.xz : side.x > side.z ? place.zy : place.xy;
+            float fine = patches(flat_ * 46.0) * 0.5 + patches(flat_ * 131.0 + 3.7) * 0.5;
+            painted *= 1.0 + close * (fine - 0.5) * 0.3;
+          }
+
           float cloud = patches(place.xz * 0.16 + drift) * 0.65 + patches(place.xz * 0.37 + drift * 1.7) * 0.35;
           painted *= 1.0 - shade * smoothstep(0.42, 0.62, cloud);
 

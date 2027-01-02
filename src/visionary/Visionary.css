@@ -2,7 +2,7 @@
   position: relative;
   height: 100vh;
   height: 100dvh;
-  min-height: 420px;
+  min-height: 300px;
   overflow: hidden;
   background: var(--panel);
 }
@@ -201,5 +201,12 @@
 
   .visionary-hands {
     width: 132px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .visionary-windows button {
+    padding: 0 5px;
+    font-size: 0.8125rem;
   }
 }
