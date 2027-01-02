@@ -4,10 +4,13 @@ import auraLoad from '../../projects/aura-protocol/loadtest.json';
 const CODE = 'https://github.com/kumarreddy7/mrneelapu-portfolio/tree/main/projects';
 
 // Each id names the island for that project or job. See src/scene/stations.js
+// Every project has name, field (its category), summary and stack.
+// HiringHat and Stepwise are private and have no stack listed yet.
 export const projects = [
   {
     id: 'wehire',
     name: 'HiringHat',
+    field: 'AI product',
     summary: 'A hiring platform that runs first-round interviews by voice with AI, so a small team can screen a large group.',
     detail: 'In one campus hiring drive, 229 students started the voice interview and 193 reached the end.',
     links: [{ label: 'Visit the official site', url: 'https://hiringhat.com/', main: true }],
@@ -15,6 +18,7 @@ export const projects = [
   {
     id: 'field-assist',
     name: 'Field Assist',
+    field: 'AI search',
     summary:
       'Ask an aircraft engine maintenance question and get the exact passage and page from the FAA handbook. If the handbook does not cover it, the answer is "not found" instead of a guess.',
     detail: `On ${fieldAssistScores.answerable} test questions, the right page was among the three shown ${fieldAssistScores.right_page_in_top_3} times, and the first result was fully correct ${fieldAssistScores.correct_answers} times.`,
@@ -31,6 +35,7 @@ export const projects = [
   {
     id: 'aura',
     name: 'Aura Protocol',
+    field: 'Multiplayer systems',
     summary:
       'A multiplayer game server that decides the game state itself, with a robot arena to prove it. Turn the network delay up to 400 ms and feel how the game hides it.',
     detail: `In a load test on one ${auraLoad.machine_cores}-core machine, ${auraLoad.players} players in ${auraLoad.rooms} rooms used ${auraLoad.server_cpu_cores_used} of a core, with no dropped connections.`,
@@ -47,12 +52,14 @@ export const projects = [
   {
     id: 'stepwise',
     name: 'Stepwise',
+    field: 'Education',
     summary: 'A learning platform for colleges that teaches programming by showing each step as it happens.',
     private: true,
   },
   {
     id: 'tas-shooting',
     name: 'Botuga',
+    field: 'Mobile game',
     summary: 'A third-person mobile shooter in an abandoned shipyard. Waves of combat robots come for you, and you choose from rifles, lasers, rockets and grenades.',
     detail: 'In development, single player. The browser version is playable. The rules of combat are plain C# with their own tests, apart from the Unity scene code.',
     more: [
@@ -69,6 +76,7 @@ export const projects = [
   {
     id: 'visionary',
     name: 'Visionary XR',
+    field: 'Extended reality',
     summary: 'A workspace of floating windows that you move with your bare hands. A webcam is enough, and a headset works from the same link.',
     detail: 'Pinch to grab, throw and stretch windows, draw in the air, and take a working gearbox apart.',
     more: [
@@ -84,6 +92,7 @@ export const projects = [
   {
     id: 'quick-drop',
     name: 'Quick Drop',
+    field: 'Web app',
     summary: 'Send files, text or links to another device with a 4-digit code. No account and no app.',
     detail: 'Files up to 500 MB are encrypted in the browser and uploaded. Bigger ones go straight from one browser to the other.',
     more: [
@@ -98,17 +107,20 @@ export const projects = [
   },
 ];
 
+// These have no id or links: they share one island and are not built yet.
 export const plannedProjects = [
   {
     name: 'Repair Guide MR',
-    field: 'Unity and OpenXR',
+    field: 'Mixed reality',
+    stack: 'Unity, OpenXR',
     summary: 'A mixed reality app that guides a repair step by step, with answers supplied by Field Assist.',
     plan: 'A Unity client pins steps to the equipment and takes voice questions. Steps are saved for when the network drops.',
     doneWhen: 'A full repair can be completed in the headset and recorded in one take.',
   },
   {
     name: 'Neon Nexus',
-    field: 'Graphics and engine',
+    field: 'Graphics engine',
+    stack: 'WebGL2, Web Workers',
     summary: 'A small WebGL2 engine built to draw thousands of moving objects in the browser.',
     plan: 'An Entity Component System with instanced drawing, so the GPU gets few, large batches, and a worker for the simulation.',
     doneWhen: 'Anyone can run the benchmark in their browser and compare it with a Three.js version.',
