@@ -27,6 +27,11 @@ export default defineConfig([
     },
   },
   {
+    // Runs only while building, so there is nothing to refresh
+    files: ['src/entry-server.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
