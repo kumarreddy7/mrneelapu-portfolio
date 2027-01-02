@@ -129,7 +129,7 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
     }
     return maps.get(i);
   };
-  const foot = { walker: null, on: false, start: 0, share: 0, near: -1, steps: 0, sky: 0 };
+  const foot = { walker: null, going: false, on: false, start: 0, share: 0, near: -1, steps: 0, sky: 0 };
   const eye = new Vector3();
   const glance = new Quaternion();
   const tilt = new Euler(0, 0, 0, 'YXZ');
@@ -374,7 +374,8 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
   /** The visitor flew somewhere else, opened the whole screen or left it. */
   function visit() {
     const view = getView();
-    if (view.walk && foot.walker) { request(); return; } // Only opened or closed a text
+    if (view.walk && foot.going) { request(); return; } // Only opened or closed a text
+    foot.going = view.walk;
     if (view.walk) {
       const from = ((Math.round((pose?.angle ?? 0) / STEP) % STATIONS.length) + STATIONS.length) % STATIONS.length;
       const last = STATIONS.findIndex(({ id }) => id === foot.last);
