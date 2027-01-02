@@ -82,6 +82,7 @@ export const STATIONS = [
   {
     id: 'tas-shooting',
     label: 'Botuga',
+    hd: 1,
     moving: {
       target: (object, time, start) => {
         // Falls back when hit, then stands up again.
@@ -128,12 +129,14 @@ export const STATIONS = [
   {
     id: 'next',
     label: 'Building next',
+    hd: 1,
     rim: true,
     moving: { hook: (object, time) => { object.rotation.z = Math.sin(time * 1.1) * 0.07; } },
   },
   {
     id: 'spatial-grid',
     label: 'Spatial Grid',
+    hd: 1,
     moving: { valve: (object, time, start) => { object.rotation.z = start.rotation.z + Math.sin(time * 0.5) * 1.1; } },
   },
   { id: 'freelance', label: 'Freelance' },
