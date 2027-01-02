@@ -55,11 +55,13 @@ export const STATIONS = [
   {
     id: 'field-assist',
     label: 'Field Assist',
+    hd: true,
     moving: { propeller: (object, time) => { object.rotation.z = -time * 1.4; } },
   },
   {
     id: 'aura',
     label: 'Aura Protocol',
+    hd: true,
     moving: Object.fromEntries(['robot_a', 'robot_b'].map((name, i) => [name, (object, time) => {
       const angle = time * 0.42 + i * Math.PI + Math.sin(time * 0.8 + i * 2) * 0.3;
       object.position.x = Math.cos(angle) * 1.35;
@@ -98,6 +100,7 @@ export const STATIONS = [
   {
     id: 'repair-guide',
     label: 'Repair Guide MR',
+    hd: true,
     glows: [[-0.16, 2.85, -0.01, 1.1, '#ffb870']],
     moving: {
       wrench: (object, time, start) => {
