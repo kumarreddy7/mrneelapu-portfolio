@@ -44,6 +44,7 @@ function followTube(object, part) {
  * The islands, in page order. Each id matches a data-stop in the page and the
  * files public/world/<id>.glb, <id>-day.webp and <id>-night.webp.
  *
+ * `rim` is explained in walkMap.js.
  * `moving` animates objects by their name in the .glb. Positions in `glows` and
  * paths are in the island's own space: +Z faces the camera, 1 unit is 1 metre.
  */
@@ -88,6 +89,7 @@ export const STATIONS = [
   {
     id: 'visionary',
     label: 'Visionary XR',
+    rim: true,
     fit: { scale: 0.58, turn: Math.PI, raise: 0 },
     glows: [[-1.54, 0.14, 1.52, 0.5, '#ff9c48'], [1.36, 0.12, -0.58, 0.4, '#ff9c48'], [-0.46, 0.39, -0.95, 0.6, '#ffc080']],
   },
@@ -118,6 +120,7 @@ export const STATIONS = [
   {
     id: 'next',
     label: 'Building next',
+    rim: true,
     moving: { hook: (object, time) => { object.rotation.z = Math.sin(time * 1.1) * 0.07; } },
   },
   {

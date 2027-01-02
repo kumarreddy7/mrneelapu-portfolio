@@ -1,5 +1,5 @@
 import {
-  AdditiveBlending, Color, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
+  AdditiveBlending, Color, Group, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -85,7 +85,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
     /** Returns a Group that fills in when its files arrive. */
     add({ id, moving = {}, glows = [], copies = null, fit = null }) {
       const group = new Group();
-      const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, lifts: id !== 'headset' };
+      const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, rush: 0, extra: 0, lifts: id !== 'headset' };
       const load = async () => {
         const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, false)]);
         model.scene.updateMatrixWorld(true);
@@ -130,6 +130,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
           model.scene.rotation.y = fit.turn;
           model.scene.position.y = fit.raise;
         }
+        item.scene = model.scene;
         item.age = 0;
         onChange();
       };
@@ -140,6 +141,32 @@ export function createIslandLoader({ anisotropy, onChange }) {
         /** Lifts and lights the island under the pointer. */
         setGlow(on) {
           item.glow = on ? 1 : 0;
+        },
+        /** What moves here runs fast for a moment, and the island lights up. */
+        react() {
+          item.rush = 1;
+          onChange();
+        },
+        /** Corners of everything that stands still, in the space of the island, for walkMap.js. Null while it loads. */
+        triangles() {
+          if (!item.scene) return null;
+          const corners = [];
+          const corner = new Vector3();
+          const space = new Matrix4();
+          group.updateMatrixWorld(true);
+          const back = group.matrixWorld.clone().invert();
+          item.scene.updateMatrixWorld(true);
+          item.scene.traverse((object) => {
+            if (!object.isMesh || moving[object.name]) return;
+            space.multiplyMatrices(back, object.matrixWorld);
+            const { position } = object.geometry.attributes;
+            const { index } = object.geometry;
+            for (let i = 0; i < (index ?? position).count; i += 1) {
+              corner.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(space);
+              corners.push(corner.x, corner.y, corner.z);
+            }
+          });
+          return Float32Array.from(corners);
         },
         /** Swaps in the detailed picture. Only a few are kept, to save memory. */
         sharpen() {
@@ -182,8 +209,13 @@ export function createIslandLoader({ anisotropy, onChange }) {
         if (Math.abs(step) > 0.0004) fading = true;
         item.base += step;
         if (item.lifts && (item.base > 0.001 || step)) item.group.position.y = item.base * LIFT;
-        item.material.color.copy(tint).multiplyScalar(1 + item.base * 0.14);
-        if (animate) item.parts.forEach(({ object, update, start }) => update(object, time, start));
+        if (item.rush > 0) {
+          item.rush = Math.max(0, item.rush - seconds / 2.6);
+          item.extra += seconds * 7 * item.rush;
+          fading = true;
+        }
+        item.material.color.copy(tint).multiplyScalar(1 + item.base * 0.14 + item.rush * 0.3);
+        if (animate) item.parts.forEach(({ object, update, start }) => update(object, time + item.extra, start));
       });
       return fading;
     },

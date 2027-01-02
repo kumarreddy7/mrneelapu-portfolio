@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { keepSound, soundWanted } from './utils/sounds';
 import Explore from './components/Explore';
 import SkyPanel from './components/SkyPanel';
 import ThemeToggle from './components/ThemeToggle';
@@ -39,6 +40,7 @@ function useCurrentSection() {
 
 function App() {
   const current = useCurrentSection();
+  const [sound, setSound] = useState(() => typeof window === 'undefined' || soundWanted());
   const labels = useRef(null); // Names of the islands, which the 3D world moves along with them
 
   // The browser looks for the #section before React has drawn it, so go there once it exists.
@@ -59,9 +61,9 @@ function App() {
         </nav>
         <ThemeToggle />
       </header>
-      <WorldView labels={labels} />
+      <WorldView labels={labels} sound={sound} />
       <SkyPanel />
-      <Explore labels={labels} />
+      <Explore labels={labels} sound={sound} onSound={(on) => { keepSound(on); setSound(on); }} />
       <main id="main">
         <Hero />
         <Work />

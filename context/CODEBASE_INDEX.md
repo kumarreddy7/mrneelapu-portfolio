@@ -121,3 +121,5 @@ The button in the corner switches between the page and the 3D world on the whole
 - `src/components/Explore.jsx` has the names of the islands, the bar at the bottom and the keys. It marks the text of the picked island with `data-open`.
 - `src/App.css`, last part: in the world, that text is the card and the rest of the page is hidden. So every text exists once.
 - `src/scene/world.js`: `getView()` says where the camera goes. Dragging, zooming and flying on the whole screen are in `placeCamera()` and the pointer handlers.
+- On foot: `src/scene/walkMap.js` works out from each model where there is room to walk, and `src/scene/walker.js` moves the visitor over islands and bridges. Nobody gets behind the islands, because their backs are not modelled.
+- `src/utils/sounds.js` makes all sounds in the browser. There are no sound files.

@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { createScrollView } from '../scene/scrollView';
 import { useLiveSky } from '../utils/liveSky';
 import { useTheme } from '../utils/theme';
-import { leaveWorld, pick, useView, viewNow } from '../utils/view';
+import { createSounds } from '../utils/sounds';
+import { leaveWorld, pick, setNear, useView, viewNow, wayNow } from '../utils/view';
 
 /** The 3D world behind the page. The text works without it, so screen readers skip it. */
-const WorldView = ({ labels }) => {
+const WorldView = ({ labels, sound }) => {
+  const sounds = useRef(null);
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -22,11 +24,35 @@ const WorldView = ({ labels }) => {
 
   useEffect(() => {
     lookRef.current = look;
-    if (look) worldRef.current?.setLook(look);
+    if (look) {
+      worldRef.current?.setLook(look);
+      sounds.current?.setLook(look);
+    }
   }, [look]);
 
-  const { explore, picked } = useView();
-  useEffect(() => worldRef.current?.visit(), [explore, picked]);
+  const { explore, walk, picked } = useView();
+  useEffect(() => worldRef.current?.visit(), [explore, walk, picked]);
+
+  // Made at the first click, because browsers keep a page silent until then
+  useEffect(() => {
+    const wanted = explore && sound;
+    const start = () => {
+      sounds.current ??= createSounds();
+      if (lookRef.current) sounds.current.setLook(lookRef.current);
+      sounds.current.setOn(true);
+    };
+    if (!wanted) {
+      sounds.current?.setOn(false);
+      return undefined;
+    }
+    if (navigator.userActivation?.hasBeenActive ?? true) start();
+    else window.addEventListener('pointerdown', start, { once: true });
+    return () => window.removeEventListener('pointerdown', start);
+  }, [explore, sound]);
+  useEffect(() => () => {
+    sounds.current?.dispose();
+    sounds.current = null;
+  }, []);
 
   useEffect(() => {
     if (document.documentElement.dataset.world === 'off') return undefined; // Set in public/boot.js
@@ -42,9 +68,11 @@ const WorldView = ({ labels }) => {
         view.measure();
         observer.observe(main);
         worldRef.current = createWorld(canvasRef.current, {
-          getView: () => (viewNow().explore ? { explore: true, picked: viewNow().picked } : view.getView()),
+          getView: () => (viewNow().explore ? { explore: true, walk: viewNow().walk, way: wayNow(), picked: viewNow().picked } : view.getView()),
           getLabels: () => labels.current?.children,
           onHover: setHint,
+          onNear: setNear,
+          onEvent: (kind, id) => sounds.current?.[kind](id),
           onPick: (id) => (viewNow().explore ? pick(id) : document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView()),
           still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         });

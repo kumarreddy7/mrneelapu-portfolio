@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react';
 const HASH = '#explore';
 const listeners = new Set();
 const inBrowser = typeof window !== 'undefined'; // Pages are also rendered once at build time
-const PAGE = { explore: false, picked: null };
+const PAGE = { explore: false, walk: false, picked: null, near: null };
 
 const wanted = () => window.location.hash === HASH && document.documentElement.dataset.world !== 'off';
 let state = { ...PAGE, explore: inBrowser && wanted() };
@@ -21,7 +21,7 @@ if (inBrowser) window.addEventListener('hashchange', () => {
 
 export function enterWorld() {
   window.history.pushState(null, '', HASH);
-  publish({ explore: true, picked: null });
+  publish({ ...PAGE, explore: true });
 }
 
 export function leaveWorld() {
@@ -32,6 +32,18 @@ export function leaveWorld() {
 /** Flies to an island and opens its text. Null goes back to the view of all islands. */
 export const pick = (id) => publish({ picked: id });
 
+/** On foot, an island is picked to read its text and not to fly there. */
+export const setWalk = (walk) => publish({ walk, picked: null, near: null });
+
+/** The island the visitor stands on, or null. */
+export const setNear = (near) => publish({ near });
+
+// Where a visitor on foot is heading: { ahead, side, turn } from -1 to 1, and { run }. The world reads
+// it for every picture, so nothing is drawn anew on the page when it changes.
+let way = {};
+export const head = (next) => { way = next; };
+export const wayNow = () => way;
+
 export const viewNow = () => state;
 
 const subscribe = (listener) => {
@@ -39,5 +51,5 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener);
 };
 
-/** { explore, picked } */
+/** { explore, walk, picked, near } */
 export const useView = () => useSyncExternalStore(subscribe, () => state, () => PAGE);
