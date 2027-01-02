@@ -4,7 +4,7 @@ Where things live, how they connect, and what to watch for when editing.
 
 ## Overview
 
-Three static pages, one Python function and one Go project. React 19, Vite 8 and Three.js, plain JavaScript and plain CSS. No UI library and no router. Live at <https://neelapu.dev>.
+Five static pages, two Python functions and one Go project. React 19, Vite 8 and Three.js, plain JavaScript and plain CSS. No UI library and no router. Live at <https://neelapu.dev>.
 
 | Page | HTML | Code |
 |---|---|---|
@@ -14,16 +14,23 @@ Three static pages, one Python function and one Go project. React 19, Vite 8 and
 | Visionary XR | `visionary/index.html` | `src/visionary/`, tracking files in `public/visionary/hands/` |
 | Botuga, playable | `botuga/index.html` | `src/botuga/`, Unity build in `public/botuga/Build/` |
 
+| Function | Job |
+|---|---|
+| `api/field-assist.py` | Answers questions for the Field Assist demo |
+| `api/weather.py` | Weather, sunrise and sunset near the visitor, for the sky |
+
+A new page needs its HTML file listed in `vite.config.js` and its title in `scripts/pages.js`.
+
 ## Commands
 
 | Command | Purpose |
 |---|---|
 | `npm ci` | Install dependencies |
-| `npm run dev` | Development server. Run `python api/field-assist.py` beside it for the demo API |
+| `npm run dev` | Development server. Run `python api/field-assist.py` beside it for the demo API. The weather function does not run locally, so the sky follows the clock only |
 | `npm run build` | Production build to `dist/` |
 | `npm run lint` | ESLint |
 | `python -m pytest projects/field-assist` | Python tests |
-| `node --test "src/aura/*.test.js"` | Game client tests |
+| `node --test "src/**/*.test.js"` | JavaScript tests: Aura client, sky rules, Visionary XR movement |
 | `go test ./...` in `projects/aura-protocol` | Game server tests |
 
 ## Where to edit content
@@ -71,10 +78,10 @@ How the realistic look works: the islands were built in Blender and lit there wi
 - Page titles and descriptions: `scripts/pages.js`
 - Components must not touch `window` or `document` while rendering or at the top of a file, only in effects and handlers
 - `public/boot.js` sets the theme and checks for WebGL 2 before first paint
-- Security headers are in `vercel.json`. A new outside service must be added to `connect-src` there, or the browser blocks it
+- Security headers are in `vercel.json`, in separate blocks for `/botuga/`, `/visionary/` and everything else. An outside service that the browser calls must be added to `connect-src` in the right block, or the browser blocks it
 - The sky of the 3D world: rules for hour and weather in `src/scene/skyState.js` (tests next to it), drawing in `sky.js`, `precipitation.js`, `bakedMaterial.js` (cloud shadows, wet ground, snow) and `life.js` (birds, fireflies, splashes), live data in `src/utils/liveSky.js` and `api/weather.py`
 - Without a choice of their own, visitors get the light theme by day and the dark one at night
-- HiringHat (id `wehire`) and Stepwise are private: show only the short text in `content.js` and the official link, never code
+- HiringHat (id `wehire`) and Stepwise are private: show only the short text in `content.js` and the official link, never code. Stepwise has no link there yet
 
 ## Design
 
@@ -99,6 +106,7 @@ How the realistic look works: the islands were built in Blender and lit there wi
 ## External services
 
 - **Web3Forms** delivers the contact form. The access key in `ContactForm.jsx` is public by design.
+- **Open-Meteo** supplies the weather. Only `api/weather.py` calls it, with a place rounded to half a degree, so the browser never contacts it.
 
 ## Related
 
