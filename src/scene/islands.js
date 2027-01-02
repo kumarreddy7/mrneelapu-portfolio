@@ -30,7 +30,7 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
   let lamps = 0;
 
   async function loadPicture(item, sharp) {
-    const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp`;
+    const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp${item.bake}`;
     if (item.picture === file || item.wanted === file) return;
     item.wanted = file;
     const texture = await pictures.loadAsync(FOLDER + file);
@@ -84,11 +84,11 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
     },
 
     /** Returns a Group that fills in when its files arrive. */
-    add({ id, moving = {}, glows = [], copies = null, fit = null, hd = false }) {
+    add({ id, moving = {}, glows = [], copies = null, fit = null, hd = 0, bake = '' }) {
       const group = new Group();
-      const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, rush: 0, extra: 0, lifts: id !== 'headset' };
+      const item = { id, bake, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, rush: 0, extra: 0, lifts: id !== 'headset' };
       const load = async () => {
-        const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, item.sharp)]);
+        const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb${bake}`), loadPicture(item, item.sharp)]);
         model.scene.updateMatrixWorld(true);
         model.scene.traverse((object) => {
           if (!object.isMesh) return;
@@ -158,7 +158,7 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
           if (!fine || !hd || !item.scene) return;
           item.fineUsed = performance.now();
           if (item.fine) return;
-          const island = loader.add({ id: `${id}-hd`, moving });
+          const island = loader.add({ id: `${id}-hd`, moving, bake: `?v=${hd}` });
           item.fine = island;
           island.item.isFine = true;
           island.item.sharp = true;

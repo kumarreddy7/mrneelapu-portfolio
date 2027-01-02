@@ -123,4 +123,4 @@ The button in the corner switches between the page and the 3D world on the whole
 - `src/scene/world.js`: `getView()` says where the camera goes. Dragging, zooming and flying on the whole screen are in `placeCamera()` and the pointer handlers.
 - On foot: `src/scene/walkMap.js` works out from each model where there is room to walk, and `src/scene/walker.js` moves the visitor over islands and bridges. Nobody gets behind the islands, because their backs are not modelled.
 - `src/utils/sounds.js` makes all sounds in the browser. There are no sound files.
-- Fine models: `public/world/<id>-hd.*`, for islands with `hd: true` in `stations.js`. `refine()` in `src/scene/islands.js` loads them on computers only, for the island being visited, and keeps two at most.
+- Fine models: `public/world/<id>-hd.*`, for islands with an `hd` number in `stations.js`. Raise the number when the files are baked again: it is part of their address, and a model only fits the pictures of its own bake. `refine()` in `src/scene/islands.js` loads them on computers only, for the island being visited, and keeps two at most.

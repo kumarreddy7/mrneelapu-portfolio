@@ -45,23 +45,24 @@ function followTube(object, part) {
  * files public/world/<id>.glb, <id>-day.webp and <id>-night.webp.
  *
  * With `hd` there is a finer model too, <id>-hd.glb with its own pictures, for visits from close by.
+ * Its number goes up with every new bake, so that no browser mixes an old model with new pictures.
  * `from` is where visitors on foot arrive, if the usual place in front has something in the way.
  * `rim` is explained in walkMap.js.
  * `moving` animates objects by their name in the .glb. Positions in `glows` and
  * paths are in the island's own space: +Z faces the camera, 1 unit is 1 metre.
  */
 export const STATIONS = [
-  { id: 'wehire', label: 'HiringHat', hd: true, from: [-0.75, 2.25] },
+  { id: 'wehire', label: 'HiringHat', hd: 2, from: [-0.75, 2.25] },
   {
     id: 'field-assist',
     label: 'Field Assist',
-    hd: true,
+    hd: 1,
     moving: { propeller: (object, time) => { object.rotation.z = -time * 1.4; } },
   },
   {
     id: 'aura',
     label: 'Aura Protocol',
-    hd: true,
+    hd: 1,
     moving: Object.fromEntries(['robot_a', 'robot_b'].map((name, i) => [name, (object, time) => {
       const angle = time * 0.42 + i * Math.PI + Math.sin(time * 0.8 + i * 2) * 0.3;
       object.position.x = Math.cos(angle) * 1.35;
@@ -72,6 +73,7 @@ export const STATIONS = [
   {
     id: 'stepwise',
     label: 'Stepwise',
+    hd: 1,
     moving: {
       bar_a: (object, time, start) => swapBars(object, time, start, BAR_B_X - BAR_A_X, 0.09),
       bar_b: (object, time, start) => swapBars(object, time, start, BAR_A_X - BAR_B_X, -0.09),
@@ -100,7 +102,7 @@ export const STATIONS = [
   {
     id: 'repair-guide',
     label: 'Repair Guide MR',
-    hd: true,
+    hd: 1,
     glows: [[-0.16, 2.85, -0.01, 1.1, '#ffb870']],
     moving: {
       wrench: (object, time, start) => {
@@ -113,6 +115,7 @@ export const STATIONS = [
   {
     id: 'quick-drop',
     label: 'Quick Drop',
+    hd: 1,
     moving: {
       capsule: (object, time) => {
         // Waits at one end, flies through the tube, waits, and comes back.
@@ -135,7 +138,7 @@ export const STATIONS = [
   },
   { id: 'freelance', label: 'Freelance' },
   { id: 'indium', label: 'Indium, CSR2' },
-  { id: 'golive', label: 'GoLive Games' },
+  { id: 'golive', label: 'GoLive Games', hd: 1 },
   {
     id: 'colour-moon',
     label: 'Colour Moon',
@@ -151,5 +154,5 @@ export const STATIONS = [
       },
     },
   },
-  { id: 'contact', label: 'Contact' },
+  { id: 'contact', label: 'Contact', hd: 1 },
 ];
