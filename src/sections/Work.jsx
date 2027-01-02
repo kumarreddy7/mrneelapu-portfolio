@@ -67,6 +67,7 @@ const Work = () => (
               </summary>
               <p>{project.summary}</p>
               <dl>
+                <div><dt>Built with</dt><dd>{project.stack}</dd></div>
                 <div><dt>Plan</dt><dd>{project.plan}</dd></div>
                 <div><dt>Done when</dt><dd>{project.doneWhen}</dd></div>
               </dl>
