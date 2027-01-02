@@ -139,12 +139,13 @@ export const STATIONS = [
     hd: 1,
     moving: { valve: (object, time, start) => { object.rotation.z = start.rotation.z + Math.sin(time * 0.5) * 1.1; } },
   },
-  { id: 'freelance', label: 'Freelance' },
-  { id: 'indium', label: 'Indium, CSR2' },
+  { id: 'freelance', label: 'Freelance', hd: 1 },
+  { id: 'indium', label: 'Indium, CSR2', hd: 1 },
   { id: 'golive', label: 'GoLive Games', hd: 1 },
   {
     id: 'colour-moon',
     label: 'Colour Moon',
+    hd: 1,
     moving: {
       dice: (object, time, start) => {
         // Rests, then hops once and lands on another side.
