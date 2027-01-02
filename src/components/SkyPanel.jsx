@@ -33,7 +33,7 @@ const SkyPanel = () => {
         onClick={() => setOpen(!open)}
       >
         <CloudSun size={18} aria-hidden="true" />
-        {sky?.live && sky.known ? `Live sky: ${weather}` : 'Sky'}
+        {sky?.live ? `Live ${clock(sky.hour)}${sky.known ? `: ${weather}` : ''}` : 'Sky'}
       </button>
       {open && sky && (
         <section id="sky-panel" className="sky-panel" aria-label="Sky">

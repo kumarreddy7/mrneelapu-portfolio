@@ -71,7 +71,7 @@ How the realistic look works: the islands were built in Blender and lit there wi
 - Components must not touch `window` or `document` while rendering or at the top of a file, only in effects and handlers
 - `public/boot.js` sets the theme and checks for WebGL 2 before first paint
 - Security headers are in `vercel.json`. A new outside service must be added to `connect-src` there, or the browser blocks it
-- The sky of the 3D world: rules for hour and weather in `src/scene/skyState.js` (tests next to it), drawing in `sky.js` and `precipitation.js`, live data in `src/utils/liveSky.js` and `api/weather.py`
+- The sky of the 3D world: rules for hour and weather in `src/scene/skyState.js` (tests next to it), drawing in `sky.js`, `precipitation.js`, `bakedMaterial.js` (cloud shadows, wet ground, snow) and `life.js` (birds, fireflies, splashes), live data in `src/utils/liveSky.js` and `api/weather.py`
 - Without a choice of their own, visitors get the light theme by day and the dark one at night
 - HiringHat (id `wehire`) and Stepwise are private: show only the short text in `content.js` and the official link, never code
 

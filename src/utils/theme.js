@@ -6,7 +6,8 @@ const root = inBrowser ? document.documentElement : null;
 const listeners = new Set();
 
 // public/boot.js sets data-theme before the first paint: the visitor's own choice, or else light by
-// day and dark at night. This module keeps it up to date.
+// day and dark at night. This module keeps it up to date. A choice lasts for one visit. Kept longer, it
+// would stop the sky from following the time for good.
 const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
 
 function applyTheme(theme) {
@@ -22,7 +23,7 @@ function subscribe(listener) {
 
 export function readChoice() {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    return sessionStorage.getItem(STORAGE_KEY);
   } catch {
     return null;
   }
@@ -35,7 +36,7 @@ export function followSun(theme, force) {
 
 export function clearChoice() {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
   } catch {
     // Storage can be blocked. Then nothing was stored either.
   }
@@ -44,7 +45,7 @@ export function clearChoice() {
 export function toggleTheme() {
   const next = currentTheme() === 'light' ? 'dark' : 'light';
   try {
-    localStorage.setItem(STORAGE_KEY, next);
+    sessionStorage.setItem(STORAGE_KEY, next);
   } catch {
     // Storage can be blocked. The theme still changes for this visit.
   }

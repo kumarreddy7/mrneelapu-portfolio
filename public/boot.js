@@ -2,7 +2,8 @@
 (function () {
   var root = document.documentElement;
   var choice = null;
-  try { choice = localStorage.getItem('theme'); } catch { /* storage blocked */ }
+  // Only for this visit. Earlier versions kept it for good, which stopped the live sky.
+  try { choice = sessionStorage.getItem('theme'); localStorage.removeItem('theme'); } catch { /* storage blocked */ }
   // Light by day and dark at night. The real sunrise and sunset are kept from an earlier page.
   var sun = [6.25, 18.25];
   try { sun = JSON.parse(sessionStorage.getItem('sun')) || sun; } catch { /* storage blocked */ }

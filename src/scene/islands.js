@@ -3,11 +3,13 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { createWeatherLight } from './bakedMaterial';
 import { softDot } from './sky';
 
 const FOLDER = '/world/';
 const MAX_SHARP = 3;
 const LIFT = 0.12;
+const FADE_SECONDS = 2.5; // From the day to the night picture
 
 /**
  * Loads models whose light was worked out in advance and stored in a picture,
@@ -23,6 +25,8 @@ export function createIslandLoader({ anisotropy, onChange }) {
   let theme = 'light';
   let environment = null;
   const tint = new Color(1, 1, 1);
+  const weather = createWeatherLight();
+  let lamps = 0;
 
   async function loadPicture(item, sharp) {
     const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp`;
@@ -36,9 +40,19 @@ export function createIslandLoader({ anisotropy, onChange }) {
     texture.colorSpace = SRGBColorSpace;
     texture.flipY = false;
     texture.anisotropy = anisotropy;
-    item.material.map?.dispose();
+    const old = item.material.map;
+    item.from.fromMap.value?.dispose();
+    item.from.fromMap.value = null;
+    item.from.fromShare.value = 0;
+    if (old && item.hour !== theme) {
+      item.from.fromMap.value = old;
+      item.from.fromShare.value = 1;
+    } else {
+      old?.dispose();
+    }
+    item.hour = theme;
     item.material.map = texture;
-    item.material.needsUpdate = true;
+    if (!old) item.material.needsUpdate = true;
     item.picture = file;
     item.wanted = null;
   }
@@ -52,7 +66,6 @@ export function createIslandLoader({ anisotropy, onChange }) {
           material.envMap = environment;
           material.envMapIntensity = theme === 'light' ? 1 : 1.6;
         });
-        item.glows.forEach((glow) => { glow.visible = theme === 'dark'; });
         return item.picture || item.wanted ? loadPicture(item, item.sharp) : null;
       });
       return Promise.all(reload);
@@ -63,10 +76,16 @@ export function createIslandLoader({ anisotropy, onChange }) {
       tint.copy(color);
     },
 
+    /** Cloud shadows, wet ground and snow. Lamps come on at dusk, and by day in a storm. */
+    setWeather(look, seconds, moving) {
+      weather.update(look, seconds, moving);
+      lamps = Math.min(1, Math.max(0, 0.5 - look.light * 5));
+    },
+
     /** Returns a Group that fills in when its files arrive. */
     add({ id, moving = {}, glows = [], copies = null }) {
       const group = new Group();
-      const item = { id, lastUsed: 0, material: new MeshBasicMaterial({ transparent: true, opacity: 0 }), lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, lifts: id !== 'headset' };
+      const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, lifts: id !== 'headset' };
       const load = async () => {
         const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, false)]);
         model.scene.updateMatrixWorld(true);
@@ -99,7 +118,6 @@ export function createIslandLoader({ anisotropy, onChange }) {
           const glow = new Sprite(new SpriteMaterial({ map: glowPicture, color, blending: AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 }));
           glow.position.set(x, y, z);
           glow.scale.setScalar(size);
-          glow.visible = theme === 'dark';
           group.add(glow);
           item.glows.push(glow);
         });
@@ -141,6 +159,18 @@ export function createIslandLoader({ anisotropy, onChange }) {
           item.material.needsUpdate = item.age === 1;
           fading = true;
         }
+        if (item.from.fromShare.value > 0) {
+          item.from.fromShare.value = animate ? Math.max(0, item.from.fromShare.value - seconds / FADE_SECONDS) : 0;
+          if (item.from.fromShare.value === 0) {
+            item.from.fromMap.value.dispose();
+            item.from.fromMap.value = null;
+          }
+          fading = true;
+        }
+        item.glows.forEach((glow) => {
+          glow.visible = lamps > 0.01;
+          glow.material.opacity = lamps * 0.55;
+        });
         const step = (item.glow - item.base) * (1 - Math.exp(-seconds * 7));
         if (Math.abs(step) > 0.0004) fading = true;
         item.base += step;
@@ -152,7 +182,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
     },
 
     dispose() {
-      items.forEach((item) => { item.material.map?.dispose(); item.material.dispose(); });
+      items.forEach((item) => { item.from.fromMap.value?.dispose(); item.material.map?.dispose(); item.material.dispose(); });
       shadowPicture.dispose();
       glowPicture.dispose();
     },

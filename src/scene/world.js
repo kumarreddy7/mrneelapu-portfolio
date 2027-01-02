@@ -2,6 +2,7 @@ import {
   Color, DirectionalLight, Fog, Matrix4, Plane, PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { createIslandLoader } from './islands';
+import { createLife } from './life';
 import { createPrecipitation } from './precipitation';
 import { createSky } from './sky';
 import { ease } from './skyState';
@@ -41,11 +42,12 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   const stops = poses();
   const sky = createSky(renderer);
   const fall = createPrecipitation();
+  const life = createLife(STATIONS.map((_, i) => new Vector3(Math.sin(i * STEP) * RING, 0, Math.cos(i * STEP) * RING)));
   const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request() });
   // Lights only the parts that move. It turns with the camera, because each
   // island was lit from the same side as seen from its front.
   const sun = new DirectionalLight();
-  scene.add(sky.group, ...fall.objects, sun, sun.target);
+  scene.add(sky.group, ...fall.objects, ...life.objects, sun, sun.target);
   scene.fog = new Fog('#000', 26, 84);
 
   const headset = islands.add({ id: 'headset' });
@@ -167,6 +169,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const facing = Math.atan2(target.x - camera.position.x, target.z - camera.position.z);
     const flash = sky.update(look, camera.position, facing, seconds, idleMotion);
     sideways.set(-Math.cos(facing), 0, Math.sin(facing)); // To the right in the picture
+    islands.setWeather(look, seconds, idleMotion);
+    life.update(look, idleMotion ? seconds : 0, height * renderer.getPixelRatio());
     fall.update(look, target, idleMotion ? seconds : 0, height * renderer.getPixelRatio(), sideways);
 
     tint.setRGB(...look.tint, SRGBColorSpace).multiplyScalar(1 + flash * 0.8);
@@ -322,6 +326,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       const station = islandAt(event);
       if (station === HEADSET) spin = 9;
       else if (station) onPick(station.id);
+      else life.scare();
     },
   };
   Object.entries(handlers).forEach(([name, handler]) => canvas.addEventListener(name, handler));
@@ -344,6 +349,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       islands.dispose();
       sky.dispose();
       fall.dispose();
+      life.dispose();
       renderer.dispose();
     },
   };
