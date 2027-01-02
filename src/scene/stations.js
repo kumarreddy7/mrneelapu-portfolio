@@ -85,7 +85,12 @@ export const STATIONS = [
     },
   },
   // The terrace of the workspace in real size, made smaller and turned to show its front
-  { id: 'visionary', label: 'Visionary XR', fit: { scale: 0.58, turn: Math.PI, raise: 0 } },
+  {
+    id: 'visionary',
+    label: 'Visionary XR',
+    fit: { scale: 0.58, turn: Math.PI, raise: 0 },
+    glows: [[-1.54, 0.14, 1.52, 0.5, '#ff9c48'], [1.36, 0.12, -0.58, 0.4, '#ff9c48'], [-0.46, 0.39, -0.95, 0.6, '#ffc080']],
+  },
   {
     id: 'quick-drop',
     label: 'Quick Drop',

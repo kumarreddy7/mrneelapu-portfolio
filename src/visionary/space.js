@@ -22,7 +22,14 @@ const QUALITY = [2, 1.5, 1.15, 0.85];
 const MACHINE = new Vector3(0, 1.0, -1.25);
 const START_OPEN = ['game', 'work', 'clock', 'machine'];
 /** Lamps of the terrace, for their glow at night: x, y, z, size, colour. */
-const LAMPS = [];
+const LAMPS = [
+  ...[-3.03, -1.38, -0.82, 0.82, 1.38, 3.03].map((x) => [x, 2.17, 0.34]),
+  ...[-2.47, -1.92, -0.28, 0.28, 1.92, 2.47].map((x) => [x, 2.06, 0.34]),
+  ...[-2.82, -1.28, -0.53, 0.93, 1.63, 2.97].map((x) => [x, 2.15, 1.93]),
+  ...[-2.05, 0.2, 2.3].map((x) => [x, 2.05, 1.93]),
+].map((place) => [...place, 0.34, '#ffb060']).concat([
+  [0.8, 0.68, 1.63, 0.7, '#ffc080'], [2.66, 0.24, -2.62, 0.5, '#ff9c48'], [-2.35, 0.2, 1, 0.45, '#ff9c48'],
+]);
 
 /**
  * The workspace in `canvas`. The same windows and the same rules for mouse, touch, hands in the
@@ -145,7 +152,7 @@ export function createSpace(canvas, { getSky, onChange, onHint, still }) {
       panel.target = { place, turn: facing(place, head), size };
     });
     const machine = windows.windows.find((panel) => panel.id === 'machine');
-    const place = new Vector3(0.6, 1.06, -1.12);
+    const place = new Vector3(0.66, 1.2, -1.14);
     machine.target = { place, turn: facing(place, head), size: 0.62 };
     if (!renderer.xr.isPresenting) view.wantedYaw = 0;
   }
@@ -396,7 +403,7 @@ export function createSpace(canvas, { getSky, onChange, onHint, still }) {
       islands.setTheme(theme, reflection).catch(() => {});
       gearbox.materials.forEach((material) => {
         material.envMap = reflection;
-        material.envMapIntensity = theme === 'light' ? 1.1 : 2.4;
+        material.envMapIntensity = theme === 'light' ? 0.85 : 2.4;
         material.needsUpdate = true;
       });
     },

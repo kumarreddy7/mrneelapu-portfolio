@@ -92,6 +92,8 @@ export function createIslandLoader({ anisotropy, onChange }) {
         model.scene.traverse((object) => {
           if (!object.isMesh) return;
           if (object.name.startsWith('baked')) {
+            // Thin leaves are seen from both sides
+            item.material.side = object.material.side;
             object.material = item.material;
           } else {
             object.material.envMap = environment;
