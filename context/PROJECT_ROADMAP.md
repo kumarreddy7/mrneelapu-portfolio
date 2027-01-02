@@ -1,6 +1,8 @@
 # Project Roadmap
 
-Five projects, built one at a time. Together they cover AI, customer-facing engineering, system design, web, games and XR.
+The site shows seven projects and two planned ones. This file has the build plan for five of them, built one at a time. Together they cover AI, customer-facing engineering, system design, web, games and XR. The other four are under [Other projects on the site](#other-projects-on-the-site).
+
+The text shown to visitors is in `src/data/content.js`. If the two disagree, `content.js` is right.
 
 ## Rules
 
@@ -88,6 +90,24 @@ Steps: typed-array ECS with tests, instanced renderer, simulation worker, cullin
 Done when: anyone can run the benchmark in a browser and see both results.
 
 Be able to explain: memory layout, draw calls, and when Three.js is the better choice.
+
+## Other projects on the site
+
+These have no build plan here, and their source code is not in this repository.
+
+| Project | What it is | Status | Where |
+|---|---|---|---|
+| HiringHat | Hiring platform that runs first-round interviews by voice with AI | Private code | <https://hiringhat.com/> |
+| Stepwise | Learning platform for colleges that teaches programming by showing each step as it happens | Private, no link on the site | Walkthrough on request |
+| Botuga | Third-person mobile shooter in an abandoned shipyard, made in Unity 6 | In development, single player. The browser version is playable | `/botuga/` |
+| Quick Drop | Sends files, text or links to another device with a 4-digit code | Live | <https://qdrp.pages.dev/> |
+
+HiringHat and Stepwise get a short text and the official link only, never code. Stepwise has no official link in `content.js` yet.
+
+Open questions:
+
+- Botuga: what is left to do, and when does it count as done?
+- Quick Drop: is more work planned, or is it finished?
 
 ## Alongside the projects
 
