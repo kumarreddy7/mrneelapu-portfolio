@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ease, fromReport, isDay, KINDS, lookOf, moonPhase, orbit, USUAL_SUN } from './skyState.js';
+import { calmLook, ease, fromReport, isDay, KINDS, lookOf, moonPhase, orbit, USUAL_SUN } from './skyState.js';
 
 const sun = { sunrise: 6, sunset: 18 };
+
+test('the simple view has the same numbers as the live sky, so one can change into the other', () => {
+  const live = lookOf(12, USUAL_SUN, KINDS.clear);
+  ['light', 'dark'].forEach((theme) => {
+    const calm = calmLook(theme);
+    assert.deepEqual(Object.keys(calm).sort(), Object.keys(live).sort());
+    assert.equal(calm.day, theme === 'light');
+    assert.equal(ease(live, calm, 1).calm, 1);
+  });
+});
 
 test('the sun rises in the east, is highest at noon and sets in the west', () => {
   assert.equal(orbit(6, sun).along, 0);

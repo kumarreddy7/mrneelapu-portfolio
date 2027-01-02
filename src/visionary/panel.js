@@ -96,7 +96,7 @@ export function createPanel({ id, title, width, height, draw, closable = true, m
   texture.minFilter = LinearMipmapLinearFilter;
   texture.anisotropy = 8;
 
-  const surface = new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, fog: false }));
+  const surface = new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
   // A soft shadow, so that a window stands off from what is behind it
   const shadow = new Mesh(new PlaneGeometry(width * 1.3, height * 1.42), new ShaderMaterial({
     transparent: true,

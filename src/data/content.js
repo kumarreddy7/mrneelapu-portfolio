@@ -90,6 +90,22 @@ export const projects = [
     links: [{ label: 'Open the workspace', url: '/visionary/', main: true }],
   },
   {
+    id: 'repair-guide',
+    name: 'Repair Guide MR',
+    field: 'Mixed reality',
+    summary: 'Change a spark plug on an aircraft cylinder in 3D, with the page of the FAA handbook beside every step.',
+    detail: 'You turn the wrenches yourself. It notices a lead pulled sideways, a dropped plug and too much torque.',
+    more: [
+      'Every step quotes the handbook. A test compares each quote with the handbook text, word for word, and checks its page.',
+      'The repair is a set of rules apart from the 3D view, so it is tested without a browser or a headset.',
+      'Questions go to Field Assist, which answers with a passage and its page, or says that the handbook does not cover it.',
+      'The steps also open without a network after the first visit. Progress is kept on the device.',
+      'The headset mode, in VR or in your own room, was tested with a simulated Meta Quest, not yet on a real one.',
+    ],
+    stack: 'WebXR, Three.js, React, Field Assist API',
+    links: [{ label: 'Start the repair', url: '/repair-guide/', main: true }],
+  },
+  {
     id: 'quick-drop',
     name: 'Quick Drop',
     field: 'Web app',
@@ -109,14 +125,6 @@ export const projects = [
 
 // These have no id or links: they share one island and are not built yet.
 export const plannedProjects = [
-  {
-    name: 'Repair Guide MR',
-    field: 'Mixed reality',
-    stack: 'Unity, OpenXR',
-    summary: 'A mixed reality app that guides a repair step by step, with answers supplied by Field Assist.',
-    plan: 'A Unity client pins steps to the equipment and takes voice questions. Steps are saved for when the network drops.',
-    doneWhen: 'A full repair can be completed in the headset and recorded in one take.',
-  },
   {
     name: 'Neon Nexus',
     field: 'Graphics engine',

@@ -27,7 +27,7 @@ const FROM_ABOVE = { lowHorizon: 0.4, arcHeight: 0.245, arcWidth: 0.19 };
 const SKY_FRAGMENT = `
   uniform float lowHorizon;
   uniform vec3 top, horizon, bottom, cloud, glow, sun;
-  uniform float cover, stars, flash, time, day, phase, mist;
+  uniform float cover, stars, flash, time, day, phase, mist, calm;
   varying vec3 way;
 
   float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
@@ -67,13 +67,13 @@ const SKY_FRAGMENT = `
     float lit = phase < 0.5 ? smoothstep(-0.12, 0.12, -face.x - edge) : smoothstep(-0.12, 0.12, face.x - edge);
     float seas = 0.8 + 0.2 * noise(face * 2.2 + 4.0);
     vec3 moon = mix(color * 1.25, vec3(0.93, 0.95, 1.0) * seas, lit);
-    color = mix(color, mix(moon, vec3(1.0, 0.985, 0.94), day), disc * clear);
+    color = mix(color, mix(moon, vec3(1.0, 0.985, 0.94), day), disc * clear * (1.0 - calm));
 
     // High clouds on a flat layer, drifting with the wind
     float body = clouds(d.xz / (up + 0.3) * 2.1 + vec2(time, time * 0.35));
     float thick = smoothstep(0.62 - cover * 0.42, 0.86 - cover * 0.3, body) * smoothstep(-0.02, 0.2, height);
     vec3 lightSide = cloud * (0.8 + 0.3 * smoothstep(0.35, 0.75, body)) + glow * exp(-apart * 5.0) * 0.35;
-    color = mix(color, lightSide, thick * (0.3 + 0.5 * cover));
+    color = mix(color, lightSide, thick * (0.3 + 0.5 * cover) * (1.0 - calm));
 
     color = mix(color, horizon, mist * 0.75);
     color += flash * vec3(0.55, 0.62, 0.8) * (0.25 + thick);
@@ -92,7 +92,7 @@ export function createSky(renderer, { lowHorizon, arcHeight, arcWidth } = FROM_A
   const number = () => ({ value: 0 });
   const uniforms = {
     top: colour(), horizon: colour(), bottom: colour(), cloud: colour(), glow: colour(), sun: colour(),
-    cover: number(), stars: number(), flash: number(), time: number(), day: number(), mist: number(), phase: { value: moonPhase() }, lowHorizon: { value: lowHorizon },
+    cover: number(), stars: number(), flash: number(), time: number(), day: number(), mist: number(), calm: number(), phase: { value: moonPhase() }, lowHorizon: { value: lowHorizon },
   };
   const dome = new Mesh(new SphereGeometry(80, 48, 32), new ShaderMaterial({
     side: BackSide,
@@ -140,9 +140,11 @@ export function createSky(renderer, { lowHorizon, arcHeight, arcWidth } = FROM_A
       uniforms.stars.value = look.stars;
       uniforms.day.value = look.day ? 1 : 0;
       uniforms.mist.value = look.fog;
+      uniforms.calm.value = look.calm;
+      uniforms.lowHorizon.value = lowHorizon * (1 - look.calm);
       if (moving) {
         uniforms.time.value += seconds * (0.01 + look.wind * 0.05);
-        drift += seconds * (0.0035 + look.wind * 0.016);
+        drift += seconds * (0.0035 + look.wind * 0.016) * (1 - look.calm);
       }
 
       const angle = facing + (0.5 - look.along) * 2 * arcWidth;

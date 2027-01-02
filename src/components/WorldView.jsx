@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createScrollView } from '../scene/scrollView';
 import { useLiveSky } from '../utils/liveSky';
 import { useTheme } from '../utils/theme';
+import { useView } from '../utils/view';
+import { calmLook } from '../scene/skyState';
 
 /** The 3D world behind the page. The text works without it, so screen readers skip it. */
 const WorldView = () => {
@@ -11,7 +13,9 @@ const WorldView = () => {
   const [hint, setHint] = useState(null);
   const theme = useTheme();
   const themeRef = useRef(theme);
-  const look = useLiveSky()?.look;
+  const live = useLiveSky()?.look;
+  const simple = useView() === 'simple';
+  const look = useMemo(() => (simple ? calmLook(theme) : live), [simple, theme, live]);
   const lookRef = useRef(look);
 
   useEffect(() => {

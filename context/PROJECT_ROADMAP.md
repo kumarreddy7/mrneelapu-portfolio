@@ -73,13 +73,19 @@ Be able to explain: coordinate spaces, pinch detection, the one euro filter, com
 
 ## 4. Repair Guide MR
 
-Unity mixed reality client for Field Assist.
+Spark plug change on an aircraft cylinder, step by step, with quotes from the FAA handbook.
 
-Steps: OpenXR project and passthrough, anchored repair steps, voice questions to the Field Assist API, offline steps, recorded full repair.
+Status: version 1 is at `/repair-guide/`, with its own island. Built for the browser and not with Unity, because there is no headset to test a Unity build on and a link is easier to open. Mouse, touch, webcam hands, headset hands and controllers, and passthrough work. The headset part was tested with a simulated Quest 3 only.
+
+Left to do:
+
+1. Webcam check with real hands.
+2. Record one full repair.
+3. On a real headset: passthrough, size of text, reach.
 
 Done when: one complete repair is done in the headset and recorded in one take.
 
-Needs: projects 1 and 3 finished, Unity, a Meta Quest.
+Be able to explain: why rules and 3D view are apart, how quotes are tested, what happens without a network, pointing against direct touch.
 
 ## 5. Neon Nexus
 

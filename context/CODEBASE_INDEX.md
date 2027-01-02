@@ -12,6 +12,7 @@ Five static pages, two Python functions and one Go project. React 19, Vite 8 and
 | Field Assist demo | `field-assist/index.html` | `src/field-assist/` |
 | Aura Protocol demo | `aura/index.html` | `src/aura/` |
 | Visionary XR | `visionary/index.html` | `src/visionary/`, tracking files in `public/visionary/hands/` |
+| Repair Guide MR | `repair-guide/index.html` | `src/repair/`, offline support in `public/repair-guide/sw.js`. Input code shared with Visionary XR in `src/visionary/stage.js` |
 | Botuga, playable | `botuga/index.html` | `src/botuga/`, Unity build in `public/botuga/Build/` |
 
 | Function | Job |
@@ -111,3 +112,7 @@ How the realistic look works: the islands were built in Blender and lit there wi
 ## Related
 
 - Project build plan: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Only list a project as live when its demo works.
+
+## Two views of the 3D world
+
+The button in the corner switches between the interactive view (live time and weather, drag, birds) and the simple one (one calm sky by day and one at night). The choice is in `src/utils/view.js`, the calm sky is `calmLook()` in `src/scene/skyState.js`, and `src/scene/world.js` turns the interactions off when `look.calm` is 1. Islands and texts are the same in both.

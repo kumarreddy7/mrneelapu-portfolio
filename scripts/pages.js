@@ -34,4 +34,10 @@ export const PAGES = [
     title: `Visionary XR | ${PERSON}`,
     description: 'A workspace of floating windows that you move with your bare hands, in the browser. Works with a webcam, a mouse, touch or a headset.',
   },
+  {
+    path: '/repair-guide/',
+    file: 'repair-guide/index.html',
+    title: `Repair Guide MR | ${PERSON}`,
+    description: 'Change a spark plug on an aircraft cylinder in 3D, step by step, with quotes from the FAA handbook. Works on a screen, with a webcam or in a headset.',
+  },
 ];

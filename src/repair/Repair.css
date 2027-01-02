@@ -1,0 +1,306 @@
+.repair-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.repair-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.repair-stage canvas[hidden],
+.repair-hands[hidden] {
+  display: none;
+}
+
+.repair-stage canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+.repair-stage header {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.repair-stage header > * {
+  border-radius: 22px;
+  background: var(--panel);
+  pointer-events: auto;
+}
+
+.repair-stage header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repair-guide {
+  position: absolute;
+  top: 72px;
+  left: 12px;
+  width: 340px;
+  max-height: calc(100% - 84px);
+  padding: 18px 20px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.repair-guide h2 {
+  margin: 10px 0 6px;
+  font-size: 1.5rem;
+}
+
+.repair-guide p {
+  margin: 8px 0;
+}
+
+.repair-count {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9375rem;
+}
+
+.repair-guide progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: var(--input);
+  appearance: none;
+}
+
+.repair-guide progress::-webkit-progress-bar {
+  background: var(--input);
+}
+
+.repair-guide progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.repair-guide progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.repair-message {
+  padding: 8px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.repair-choices {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.repair-guide blockquote {
+  margin: 16px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.repair-guide .muted {
+  font-size: 0.9375rem;
+}
+
+.repair-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.repair-tools .button {
+  margin-right: auto;
+}
+
+.repair-note {
+  position: absolute;
+  top: 72px;
+  left: calc(50% + 180px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 384px);
+  padding: 8px 8px 8px 18px;
+  border-radius: 12px;
+  background: var(--panel);
+  transform: translateX(-50%);
+}
+
+.repair-hands {
+  position: absolute;
+  top: 68px;
+  right: 12px;
+  width: 190px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.repair-hands video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: var(--input);
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.repair-bar {
+  position: absolute;
+  top: 12px;
+  right: 68px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.repair-bar .button {
+  background: var(--panel);
+}
+
+.repair-page main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+}
+
+.repair-page main h1 {
+  margin-top: 64px;
+}
+
+.repair-page main h2 {
+  margin: 44px 0 10px;
+  font-size: 1.625rem;
+}
+
+.repair-page main section h2 {
+  margin-top: 0;
+}
+
+.repair-page main p {
+  margin: 10px 0;
+}
+
+.repair-page main ul,
+.repair-guide ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.repair-page main li + li {
+  margin-top: 8px;
+}
+
+.repair-page label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.repair-ask {
+  display: flex;
+  gap: 8px;
+}
+
+.repair-ask input {
+  flex: 1;
+  min-width: 0;
+}
+
+.repair-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.repair-suggestions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.repair-suggestions button:hover {
+  background: var(--input);
+}
+
+@media (max-width: 760px) {
+  .repair-stage {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .repair-stage canvas {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 52vh;
+    height: 52svh;
+  }
+
+  .repair-stage header {
+    z-index: 2;
+  }
+
+  .repair-guide {
+    position: static;
+    width: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .repair-bar {
+    position: static;
+    padding: 0 20px 20px;
+  }
+
+  .repair-hands {
+    z-index: 2;
+    width: 132px;
+  }
+
+  .repair-note {
+    left: 50%;
+    z-index: 3;
+    max-width: calc(100% - 24px);
+  }
+}

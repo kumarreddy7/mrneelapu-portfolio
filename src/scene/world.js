@@ -101,6 +101,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   let turned = 0;
   let look = null; // The sky as it is drawn now
   let wantedLook = null;
+  let calm = false; // The simple view: islands can be picked, and nothing else reacts
   let background = new Color();
   const tint = new Color();
   const sideways = new Vector3();
@@ -166,18 +167,21 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   function drawSky(seconds) {
     if (!wantedLook) return false;
     look = look && !still ? ease(look, wantedLook, 1 - Math.exp(-seconds * 1.6)) : wantedLook;
-    const settling = Math.abs(look.light - wantedLook.light) + Math.abs(look.cover - wantedLook.cover) + Math.abs(look.fog - wantedLook.fog) > 0.004;
+    const settling = Math.abs(look.light - wantedLook.light) + Math.abs(look.cover - wantedLook.cover) + Math.abs(look.fog - wantedLook.fog) + Math.abs(look.calm - wantedLook.calm) > 0.004;
     const facing = Math.atan2(target.x - camera.position.x, target.z - camera.position.z);
     const flash = sky.update(look, camera.position, facing, seconds, idleMotion);
     sideways.set(-Math.cos(facing), 0, Math.sin(facing)); // To the right in the picture
     islands.setWeather(look, seconds, idleMotion);
-    life.update(look, idleMotion ? seconds : 0, height * renderer.getPixelRatio());
-    fall.update(look, target, idleMotion ? seconds : 0, height * renderer.getPixelRatio(), sideways);
+    [...life.objects, ...fall.objects].forEach((object) => { object.visible = !calm; });
+    if (!calm) {
+      life.update(look, idleMotion ? seconds : 0, height * renderer.getPixelRatio());
+      fall.update(look, target, idleMotion ? seconds : 0, height * renderer.getPixelRatio(), sideways);
+    }
 
     tint.setRGB(...look.tint, SRGBColorSpace).multiplyScalar(1 + flash * 0.8);
     islands.setTint(tint);
     sun.intensity = (look.day ? 3 : 1.9) * (1 - look.cover * 0.35) * (1 + flash);
-    scene.fog.color.setRGB(...look.horizon, SRGBColorSpace).lerp(background, 0.55);
+    scene.fog.color.setRGB(...look.horizon, SRGBColorSpace).lerp(background, mix(0.55, 1, look.calm));
     scene.fog.near = mix(26, 11, look.fog);
     scene.fog.far = mix(84, 44, look.fog);
     return settling;
@@ -254,6 +258,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   /** Takes what lookOf() in skyState.js returns. The world changes to it slowly. */
   function setLook(next) {
     wantedLook = next;
+    calm = next.calm === 1;
     request();
   }
 
@@ -265,7 +270,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     const box = canvas.getBoundingClientRect();
     const point = new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2);
     ray.setFromCamera(point, camera);
-    if (ray.ray.distanceToPoint(headset.group.position) < 1.5) return HEADSET;
+    if (!calm && ray.ray.distanceToPoint(headset.group.position) < 1.5) return HEADSET;
     if (!ray.ray.intersectPlane(floor, hit)) return null;
     return STATIONS.find((_, i) => Math.hypot(hit.x - Math.sin(i * STEP) * RING, hit.z - Math.cos(i * STEP) * RING) < ISLAND) || null;
   }
@@ -273,14 +278,15 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     if (station === hovered) return;
     added[STATIONS.indexOf(hovered)]?.setGlow(false);
     hovered = station;
-    added[STATIONS.indexOf(station)]?.setGlow(true);
+    if (!calm) added[STATIONS.indexOf(station)]?.setGlow(true);
     canvas.style.cursor = station ? 'pointer' : '';
     onHover(station && mouse && { label: station.label, x: mouse.clientX, y: mouse.clientY });
     request();
   }
   const handlers = {
     pointerdown(event) {
-      if (event.button) return;
+      turn.moved = 0;
+      if (event.button || calm) return;
       turn.from = event.clientX;
       turn.at = performance.now();
       turn.moved = 0;
@@ -332,7 +338,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       const station = islandAt(event);
       if (station === HEADSET) spin = 9;
       else if (station) onPick(station.id);
-      else life.scare();
+      else if (!calm) life.scare();
     },
   };
   Object.entries(handlers).forEach(([name, handler]) => canvas.addEventListener(name, handler));

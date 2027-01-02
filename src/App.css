@@ -137,9 +137,16 @@ html {
   pointer-events: auto;
 }
 
+.sky-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  order: 2;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .sky-button {
   display: inline-flex;
-  order: 2;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -499,8 +506,16 @@ h1 {
     bottom: auto;
   }
 
-  .sky-button {
+  .sky-buttons {
     order: 0;
+  }
+
+  /* Room for both buttons side by side. The world shows the weather, and the panel names it. */
+  .sky-words {
+    display: none;
+  }
+
+  .sky-button {
     padding: 8px 12px;
     font-size: 0.875rem;
   }

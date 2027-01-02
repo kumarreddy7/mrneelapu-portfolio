@@ -92,6 +92,18 @@ export const STATIONS = [
     glows: [[-1.54, 0.14, 1.52, 0.5, '#ff9c48'], [1.36, 0.12, -0.58, 0.4, '#ff9c48'], [-0.46, 0.39, -0.95, 0.6, '#ffc080']],
   },
   {
+    id: 'repair-guide',
+    label: 'Repair Guide MR',
+    glows: [[-0.16, 2.85, -0.01, 1.1, '#ffb870']],
+    moving: {
+      wrench: (object, time, start) => {
+        // Tightens with one slow swing, then goes back for the next.
+        const beat = time % 4;
+        object.rotation.y = start.rotation.y - (smooth(clamp(beat / 1.6)) - smooth(clamp((beat - 2.2) / 1.2))) * 0.9;
+      },
+    },
+  },
+  {
     id: 'quick-drop',
     label: 'Quick Drop',
     moving: {
