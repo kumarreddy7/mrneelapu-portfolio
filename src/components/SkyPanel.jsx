@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box, CloudSun, Sparkles, X } from 'lucide-react';
+import { CloudSun, FileText, Globe, X } from 'lucide-react';
 import { KINDS } from '../scene/skyState';
-import { isSimple, toggleView, useView } from '../utils/view';
+import { enterWorld, leaveWorld, useView } from '../utils/view';
 import { backToLive, setHour, setKind, startLiveSky, useLiveSky } from '../utils/liveSky';
 
 const clock = (hour) => {
@@ -9,16 +9,15 @@ const clock = (hour) => {
   return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 };
 
-/** Switches between the simple and the interactive world, shows its live time and weather, and lets visitors try others. */
+/** Opens the 3D world on the whole screen, shows its live time and weather, and lets visitors try others. */
 const SkyPanel = () => {
   const [open, setOpen] = useState(false);
   const button = useRef(null);
   const sky = useLiveSky();
 
-  const simple = useView() === 'simple';
+  const { explore } = useView();
 
-  // The first drawing after loading always says "live", like the page built in advance. So ask again here.
-  useEffect(() => (isSimple() ? undefined : startLiveSky()), [simple]);
+  useEffect(() => startLiveSky(), []);
 
   const close = () => {
     setOpen(false);
@@ -29,25 +28,23 @@ const SkyPanel = () => {
   return (
     <div className="sky needs-world" onKeyDown={(event) => event.key === 'Escape' && open && close()}>
       <div className="sky-buttons">
-        {!simple && (
-          <button
-            type="button"
-            className="sky-button"
-            ref={button}
-            aria-expanded={open}
-            aria-controls="sky-panel"
-            onClick={() => setOpen(!open)}
-          >
-            <CloudSun size={18} aria-hidden="true" />
-            <span>{sky?.live ? `Live ${clock(sky.hour)}` : 'Sky'}{sky?.live && sky.known && <><span className="sky-words">: {sky.label}</span>, {sky.temperature} °C</>}</span>
-          </button>
-        )}
-        <button type="button" className="sky-button view-button" onClick={() => { setOpen(false); toggleView(); }}>
-          {simple ? <Sparkles size={18} aria-hidden="true" /> : <Box size={18} aria-hidden="true" />}
-          {simple ? 'Interactive view' : 'Simple view'}
+        <button
+          type="button"
+          className="sky-button"
+          ref={button}
+          aria-expanded={open}
+          aria-controls="sky-panel"
+          onClick={() => setOpen(!open)}
+        >
+          <CloudSun size={18} aria-hidden="true" />
+          <span>{sky?.live ? `Live ${clock(sky.hour)}` : 'Sky'}{sky?.live && sky.known && <><span className="sky-words">: {sky.label}</span>, {sky.temperature} °C</>}</span>
+        </button>
+        <button type="button" className="sky-button view-button" onClick={explore ? leaveWorld : enterWorld}>
+          {explore ? <FileText size={18} aria-hidden="true" /> : <Globe size={18} aria-hidden="true" />}
+          {explore ? 'Back to the page' : 'Explore in 3D'}
         </button>
       </div>
-      {open && sky && !simple && (
+      {open && sky && (
         <section id="sky-panel" className="sky-panel" aria-label="Sky">
           <button type="button" className="icon-button" onClick={close} aria-label="Close"><X size={18} aria-hidden="true" /></button>
           <p>{sky.live ? `Follows your clock and your real weather: ${weather}.` : 'Your own sky. The islands change with it.'}</p>

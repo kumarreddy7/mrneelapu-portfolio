@@ -1,35 +1,43 @@
 import { useSyncExternalStore } from 'react';
 
-// Two ways to show the 3D world: "live" has real time and weather and reacts to the visitor, and
-// "simple" is calm, with one sky by day and one at night. The choice is kept for the next visit.
-const STORAGE_KEY = 'view';
+// Two ways to see the portfolio: the page with its text, and the 3D world on the whole screen.
+// The world has its own address, #explore, so that it can be shared and the Back button leaves it.
+const HASH = '#explore';
 const listeners = new Set();
+const inBrowser = typeof window !== 'undefined'; // Pages are also rendered once at build time
+const PAGE = { explore: false, picked: null };
 
-function read() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'simple' ? 'simple' : 'live';
-  } catch {
-    return 'live';
-  }
-}
+const wanted = () => window.location.hash === HASH && document.documentElement.dataset.world !== 'off';
+let state = { ...PAGE, explore: inBrowser && wanted() };
 
-let view = typeof window === 'undefined' ? 'live' : read(); // Pages are also rendered once at build time
-
-export function toggleView() {
-  view = view === 'live' ? 'simple' : 'live';
-  try {
-    localStorage.setItem(STORAGE_KEY, view);
-  } catch {
-    // Storage can be blocked. The view still changes for this visit.
-  }
+function publish(change) {
+  state = { ...state, ...change };
   listeners.forEach((listener) => listener());
 }
+
+if (inBrowser) window.addEventListener('hashchange', () => {
+  if (wanted() !== state.explore) publish({ ...PAGE, explore: wanted() });
+});
+
+export function enterWorld() {
+  window.history.pushState(null, '', HASH);
+  publish({ explore: true, picked: null });
+}
+
+export function leaveWorld() {
+  window.history.replaceState(null, '', window.location.pathname);
+  publish(PAGE);
+}
+
+/** Flies to an island and opens its text. Null goes back to the view of all islands. */
+export const pick = (id) => publish({ picked: id });
+
+export const viewNow = () => state;
 
 const subscribe = (listener) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
 
-export const isSimple = () => view === 'simple';
-
-export const useView = () => useSyncExternalStore(subscribe, () => view, () => 'live');
+/** { explore, picked } */
+export const useView = () => useSyncExternalStore(subscribe, () => state, () => PAGE);

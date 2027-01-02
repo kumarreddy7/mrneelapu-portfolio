@@ -117,21 +117,6 @@ export function lookOf(hour, sun, weather) {
     fog: weather.fog,
     thunder: weather.thunder,
     wind: weather.wind,
-    calm: 0,
-  };
-}
-
-const CALM = {
-  light: { top: '#5f93c4', horizon: '#dfe9ee', bottom: '#a9c3d6', cloud: '#ffffff' },
-  dark: { top: '#050b16', horizon: '#1b3147', bottom: '#08111d', cloud: '#5b7793' },
-};
-
-/** The sky of the simple view: the same all day and all night, without sun, moon, stars or weather. */
-export function calmLook(theme) {
-  const day = theme === 'light';
-  const colours = Object.fromEntries(Object.entries(CALM[theme]).map(([name, hex]) => [name, channels(hex)]));
-  return {
-    ...colours, day, along: 0.5, height: 1, light: day ? 1 : -1, glow: [0, 0, 0], tint: [1, 1, 1], stars: 0, cover: 0, rain: 0, snow: 0, fog: 0, thunder: 0, wind: 0, calm: 1,
   };
 }
 

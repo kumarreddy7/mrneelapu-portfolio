@@ -712,3 +712,180 @@ h1 {
 .more li + li {
   margin-top: 8px;
 }
+
+/* The 3D world on the whole screen. See components/Explore.jsx. */
+:root[data-view='explore'] {
+  --band: 0px;
+  overflow: hidden;
+}
+
+[data-view='explore'] .skip-link,
+[data-view='explore'] .site-header nav,
+[data-view='explore'] .world::after {
+  display: none;
+}
+
+[data-view='explore'] .site-header {
+  justify-content: space-between;
+  background: none;
+  pointer-events: none;
+}
+
+[data-view='explore'] .site-header > * {
+  display: inline-flex;
+  border-radius: 22px;
+  background: var(--panel);
+  pointer-events: auto;
+}
+
+[data-view='explore'] .site-name {
+  padding: 0 18px;
+}
+
+[data-view='explore'] .world {
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  height: auto;
+}
+
+[data-view='explore'] .world canvas {
+  touch-action: none;
+}
+
+[data-view='explore'] .sky {
+  top: calc(var(--header) + 4px);
+  right: var(--gutter);
+  bottom: auto;
+}
+
+[data-view='explore'] .sky-buttons {
+  order: 0;
+}
+
+/* The text of the island that was picked, as a card */
+[data-view='explore'] main {
+  position: fixed;
+  top: calc(var(--header) + 8px);
+  bottom: 84px;
+  left: var(--gutter);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  width: min(430px, 40vw);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+[data-view='explore'] main > section:not(.stop) {
+  display: contents;
+}
+
+[data-view='explore'] .stop {
+  display: none;
+}
+
+[data-view='explore'] .stop[data-open] {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  padding: 22px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: var(--panel);
+  pointer-events: auto;
+}
+
+[data-view='explore'] article.stop > h2 {
+  display: none;
+}
+
+.island-labels {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.island-labels[hidden] {
+  display: none;
+}
+
+.island-label {
+  position: absolute;
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.island-label:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.explore-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  background: var(--panel);
+  transform: translateX(-50%);
+}
+
+.explore-bar p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.explore-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Upright screens: the card lies below the island. Keep in step with placeCamera() in world.js. */
+@media (orientation: portrait) {
+  [data-view='explore'] main {
+    top: auto;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    height: 44vh;
+    align-items: flex-end;
+  }
+
+  [data-view='explore'] .stop[data-open] {
+    padding: 18px;
+  }
+}

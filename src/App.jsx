@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Explore from './components/Explore';
 import SkyPanel from './components/SkyPanel';
 import ThemeToggle from './components/ThemeToggle';
 import WorldView from './components/WorldView';
@@ -38,6 +39,7 @@ function useCurrentSection() {
 
 function App() {
   const current = useCurrentSection();
+  const labels = useRef(null); // Names of the islands, which the 3D world moves along with them
 
   // The browser looks for the #section before React has drawn it, so go there once it exists.
   useEffect(() => {
@@ -57,8 +59,9 @@ function App() {
         </nav>
         <ThemeToggle />
       </header>
-      <WorldView />
+      <WorldView labels={labels} />
       <SkyPanel />
+      <Explore labels={labels} />
       <main id="main">
         <Hero />
         <Work />

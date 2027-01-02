@@ -1,21 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createScrollView } from '../scene/scrollView';
 import { useLiveSky } from '../utils/liveSky';
 import { useTheme } from '../utils/theme';
-import { useView } from '../utils/view';
-import { calmLook } from '../scene/skyState';
+import { leaveWorld, pick, useView, viewNow } from '../utils/view';
 
 /** The 3D world behind the page. The text works without it, so screen readers skip it. */
-const WorldView = () => {
+const WorldView = ({ labels }) => {
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [hint, setHint] = useState(null);
   const theme = useTheme();
   const themeRef = useRef(theme);
-  const live = useLiveSky()?.look;
-  const simple = useView() === 'simple';
-  const look = useMemo(() => (simple ? calmLook(theme) : live), [simple, theme, live]);
+  const look = useLiveSky()?.look;
   const lookRef = useRef(look);
 
   useEffect(() => {
@@ -27,6 +24,9 @@ const WorldView = () => {
     lookRef.current = look;
     if (look) worldRef.current?.setLook(look);
   }, [look]);
+
+  const { explore, picked } = useView();
+  useEffect(() => worldRef.current?.visit(), [explore, picked]);
 
   useEffect(() => {
     if (document.documentElement.dataset.world === 'off') return undefined; // Set in public/boot.js
@@ -42,9 +42,10 @@ const WorldView = () => {
         view.measure();
         observer.observe(main);
         worldRef.current = createWorld(canvasRef.current, {
-          getView: view.getView,
+          getView: () => (viewNow().explore ? { explore: true, picked: viewNow().picked } : view.getView()),
+          getLabels: () => labels.current?.children,
           onHover: setHint,
-          onPick: (id) => document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView(),
+          onPick: (id) => (viewNow().explore ? pick(id) : document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView()),
           still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         });
         worldRef.current.setTheme(themeRef.current);
@@ -55,6 +56,7 @@ const WorldView = () => {
         // Without 3D the page falls back to a plain column of text.
         console.warn('3D view is not available.', error);
         document.documentElement.dataset.world = 'off';
+        if (viewNow().explore) leaveWorld();
       });
 
     return () => {
@@ -63,7 +65,7 @@ const WorldView = () => {
       worldRef.current?.dispose();
       worldRef.current = null;
     };
-  }, []);
+  }, [labels]);
 
   return (
     <div className={`world ${ready ? 'ready' : ''}`} aria-hidden="true">

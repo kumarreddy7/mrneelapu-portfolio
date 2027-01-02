@@ -113,6 +113,11 @@ How the realistic look works: the islands were built in Blender and lit there wi
 
 - Project build plan: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md). Only list a project as live when its demo works.
 
-## Two views of the 3D world
+## Two views
 
-The button in the corner switches between the interactive view (live time and weather, drag, birds) and the simple one (one calm sky by day and one at night). The choice is in `src/utils/view.js`, the calm sky is `calmLook()` in `src/scene/skyState.js`, and `src/scene/world.js` turns the interactions off when `look.calm` is 1. Islands and texts are the same in both.
+The button in the corner switches between the page and the 3D world on the whole screen, which has its own address, `/#explore`.
+
+- `src/utils/view.js` holds which view is on and which island is picked.
+- `src/components/Explore.jsx` has the names of the islands, the bar at the bottom and the keys. It marks the text of the picked island with `data-open`.
+- `src/App.css`, last part: in the world, that text is the card and the rest of the page is hidden. So every text exists once.
+- `src/scene/world.js`: `getView()` says where the camera goes. Dragging, zooming and flying on the whole screen are in `placeCamera()` and the pointer handlers.
