@@ -22,11 +22,10 @@ const MORE_CLOUDS = [
 
 // The islands float high up and the camera looks down at them, so the horizon lies far below its
 // usual place. Without this, sun, moon and stars would always be above the picture.
-const LOW_HORIZON = 0.4;
-const ARC_HEIGHT = 0.245;
-const ARC_WIDTH = 0.19;
+const FROM_ABOVE = { lowHorizon: 0.4, arcHeight: 0.245, arcWidth: 0.19 };
 
 const SKY_FRAGMENT = `
+  uniform float lowHorizon;
   uniform vec3 top, horizon, bottom, cloud, glow, sun;
   uniform float cover, stars, flash, time, day, phase, mist;
   varying vec3 way;
@@ -44,7 +43,7 @@ const SKY_FRAGMENT = `
 
   void main() {
     vec3 d = normalize(way);
-    float height = d.y + ${LOW_HORIZON.toFixed(2)};
+    float height = d.y + lowHorizon;
     float up = max(height, 0.0);
     vec3 color = mix(horizon, height > 0.0 ? top : bottom, pow(smoothstep(0.0, height > 0.0 ? 0.5 : 0.4, abs(height)), 0.75));
 
@@ -83,14 +82,17 @@ const SKY_FRAGMENT = `
     gl_FragColor = vec4(color, 1.0);
   }`;
 
-/** Sky, sun, moon, stars and clouds around everything. Colours come from skyState.js. */
-export function createSky(renderer) {
+/**
+ * Sky, sun, moon, stars and clouds around everything. Colours come from skyState.js. The options set
+ * where the horizon is and how far the sun travels, for a place seen from another height.
+ */
+export function createSky(renderer, { lowHorizon, arcHeight, arcWidth } = FROM_ABOVE) {
   const group = new Group();
   const colour = () => ({ value: new Vector3() });
   const number = () => ({ value: 0 });
   const uniforms = {
     top: colour(), horizon: colour(), bottom: colour(), cloud: colour(), glow: colour(), sun: colour(),
-    cover: number(), stars: number(), flash: number(), time: number(), day: number(), mist: number(), phase: { value: moonPhase() },
+    cover: number(), stars: number(), flash: number(), time: number(), day: number(), mist: number(), phase: { value: moonPhase() }, lowHorizon: { value: lowHorizon },
   };
   const dome = new Mesh(new SphereGeometry(80, 48, 32), new ShaderMaterial({
     side: BackSide,
@@ -143,8 +145,8 @@ export function createSky(renderer) {
         drift += seconds * (0.0035 + look.wind * 0.016);
       }
 
-      const angle = facing + (0.5 - look.along) * 2 * ARC_WIDTH;
-      const y = look.height * ARC_HEIGHT - LOW_HORIZON + 0.02;
+      const angle = facing + (0.5 - look.along) * 2 * arcWidth;
+      const y = look.height * arcHeight - lowHorizon + 0.02;
       const flat = Math.sqrt(1 - y * y);
       uniforms.sun.value.set(Math.sin(angle) * flat, y, Math.cos(angle) * flat);
 

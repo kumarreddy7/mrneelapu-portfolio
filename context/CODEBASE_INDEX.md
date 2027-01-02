@@ -11,6 +11,7 @@ Three static pages, one Python function and one Go project. React 19, Vite 8 and
 | Portfolio | `index.html` | `src/main.jsx`, `src/App.jsx`, `src/sections/`, `src/scene/` |
 | Field Assist demo | `field-assist/index.html` | `src/field-assist/` |
 | Aura Protocol demo | `aura/index.html` | `src/aura/` |
+| Visionary XR | `visionary/index.html` | `src/visionary/`, tracking files in `public/visionary/hands/` |
 | Botuga, playable | `botuga/index.html` | `src/botuga/`, Unity build in `public/botuga/Build/` |
 
 ## Commands

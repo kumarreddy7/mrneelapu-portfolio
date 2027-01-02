@@ -83,7 +83,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
     },
 
     /** Returns a Group that fills in when its files arrive. */
-    add({ id, moving = {}, glows = [], copies = null }) {
+    add({ id, moving = {}, glows = [], copies = null, fit = null }) {
       const group = new Group();
       const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, lifts: id !== 'headset' };
       const load = async () => {
@@ -92,6 +92,8 @@ export function createIslandLoader({ anisotropy, onChange }) {
         model.scene.traverse((object) => {
           if (!object.isMesh) return;
           if (object.name.startsWith('baked')) {
+            // Thin leaves are seen from both sides
+            item.material.side = object.material.side;
             object.material = item.material;
           } else {
             object.material.envMap = environment;
@@ -123,6 +125,11 @@ export function createIslandLoader({ anisotropy, onChange }) {
         });
         if (copies) copies.forEach((matrix) => { const copy = model.scene.clone(); copy.applyMatrix4(matrix); group.add(copy); });
         else group.add(model.scene);
+        if (fit) {
+          model.scene.scale.setScalar(fit.scale);
+          model.scene.rotation.y = fit.turn;
+          model.scene.position.y = fit.raise;
+        }
         item.age = 0;
         onChange();
       };

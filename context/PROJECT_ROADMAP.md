@@ -55,21 +55,19 @@ Be able to explain: why the server decides, tick rate against bandwidth, what ha
 
 ## 3. Visionary XR
 
-Hand-tracked workspace in the headset browser.
+Workspace of floating windows, moved by hand, in the browser.
 
-Steps:
+Status: version 1 is at `/visionary/`. Mouse, touch, webcam hands, headset hands, controllers and passthrough work behind one input layer. The headset part was tested with a simulated Quest 3 only.
 
-1. Three.js scene with mouse controls.
-2. WebXR session, controllers, then hands, behind one input layer.
-3. Panels, buttons, grab and throw.
-4. Passthrough and placement in the room.
-5. Frame time profiling on the headset.
+Left to do:
+
+1. Try it on a real Meta Quest: frame rate, comfort, size of text, pinch feel.
+2. Save the windows for the next visit.
+3. Place windows on real walls in passthrough.
 
 Done when: holds the display refresh rate on a Meta Quest, and works on a laptop from the same link.
 
-Be able to explain: coordinate spaces, pinch detection, comfort rules, where frame time goes.
-
-Needs: a Meta Quest for real testing. An emulator covers early steps only.
+Be able to explain: coordinate spaces, pinch detection, the one euro filter, comfort rules, where frame time goes.
 
 ## 4. Repair Guide MR
 
