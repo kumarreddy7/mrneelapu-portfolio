@@ -8,6 +8,7 @@ import { softDot } from './sky';
 
 const FOLDER = '/world/';
 const MAX_SHARP = 3;
+const MAX_FINE = 2; // Each needs about 90 MB of graphics memory
 const LIFT = 0.12;
 const FADE_SECONDS = 2.5; // From the day to the night picture
 
@@ -16,7 +17,7 @@ const FADE_SECONDS = 2.5; // From the day to the night picture
  * one for day and one for night. They need no lights in the browser, so they
  * look real and still run on a phone. Parts that move keep normal materials.
  */
-export function createIslandLoader({ anisotropy, onChange }) {
+export function createIslandLoader({ anisotropy, onChange, fine = false }) {
   const models = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const pictures = new TextureLoader();
   const shadowPicture = softDot('0, 0, 0');
@@ -57,7 +58,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
     item.wanted = null;
   }
 
-  return {
+  const loader = {
     setTheme(next, reflection) {
       theme = next;
       environment = reflection;
@@ -83,11 +84,11 @@ export function createIslandLoader({ anisotropy, onChange }) {
     },
 
     /** Returns a Group that fills in when its files arrive. */
-    add({ id, moving = {}, glows = [], copies = null, fit = null }) {
+    add({ id, moving = {}, glows = [], copies = null, fit = null, hd = false }) {
       const group = new Group();
       const item = { id, lastUsed: 0, ...weather.material(), hour: theme, lit: [], glows: [], parts: [], age: null, sharp: false, group, glow: 0, base: 0, rush: 0, extra: 0, lifts: id !== 'headset' };
       const load = async () => {
-        const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, false)]);
+        const [model] = await Promise.all([models.loadAsync(`${FOLDER}${id}.glb`), loadPicture(item, item.sharp)]);
         model.scene.updateMatrixWorld(true);
         model.scene.traverse((object) => {
           if (!object.isMesh) return;
@@ -135,16 +136,59 @@ export function createIslandLoader({ anisotropy, onChange }) {
         onChange();
       };
       items.push(item);
+      item.coarsen = () => {
+        const { item: finer } = item.fine;
+        group.remove(finer.group);
+        finer.scene.traverse((object) => object.geometry?.dispose());
+        finer.material.map?.dispose();
+        finer.material.dispose();
+        items.splice(items.indexOf(finer), 1);
+        item.fine = null;
+        item.scene.visible = true;
+      };
       return {
+        item,
         group,
         load,
+        /**
+         * Brings in a finer model with its own pictures, for a visit from close by. Only on devices
+         * that can take it. It hangs inside the usual island, which is hidden meanwhile.
+         */
+        async refine() {
+          if (!fine || !hd || !item.scene) return;
+          item.fineUsed = performance.now();
+          if (item.fine) return;
+          const island = loader.add({ id: `${id}-hd`, moving });
+          item.fine = island;
+          island.item.isFine = true;
+          island.item.sharp = true;
+          island.item.lifts = false;
+          try {
+            await island.load();
+          } catch (error) {
+            console.warn('The finer island did not load.', error);
+            return; // And is not asked for again
+          }
+          island.item.extra = item.extra;
+          island.item.age = 1;
+          island.item.material.opacity = 1;
+          island.item.material.transparent = false;
+          island.item.material.needsUpdate = true;
+          group.add(island.group);
+          item.scene.visible = false;
+          const open = items.filter((other) => other.fine?.item.scene && other.scene && !other.scene.visible).sort((a, b) => a.fineUsed - b.fineUsed);
+          open.slice(0, -MAX_FINE).forEach((other) => other.coarsen());
+          onChange();
+        },
         /** Lifts and lights the island under the pointer. */
         setGlow(on) {
           item.glow = on ? 1 : 0;
+          if (item.fine) item.fine.item.glow = item.glow;
         },
         /** What moves here runs fast for a moment, and the island lights up. */
         react() {
           item.rush = 1;
+          if (item.fine) item.fine.item.rush = 1;
           onChange();
         },
         /** Corners of everything that stands still, in the space of the island, for walkMap.js. Null while it loads. */
@@ -175,7 +219,7 @@ export function createIslandLoader({ anisotropy, onChange }) {
           if (item.sharp) return;
           item.sharp = true;
           loadPicture(item, true).then(onChange).catch(() => {});
-          const sharp = items.filter((other) => other.sharp).sort((a, b) => a.lastUsed - b.lastUsed);
+          const sharp = items.filter((other) => other.sharp && !other.isFine).sort((a, b) => a.lastUsed - b.lastUsed);
           sharp.slice(0, -MAX_SHARP).forEach((other) => { other.sharp = false; loadPicture(other, false).catch(() => {}); });
         },
       };
@@ -226,4 +270,5 @@ export function createIslandLoader({ anisotropy, onChange }) {
       glowPicture.dispose();
     },
   };
+  return loader;
 }

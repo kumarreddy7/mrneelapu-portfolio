@@ -44,12 +44,14 @@ function followTube(object, part) {
  * The islands, in page order. Each id matches a data-stop in the page and the
  * files public/world/<id>.glb, <id>-day.webp and <id>-night.webp.
  *
+ * With `hd` there is a finer model too, <id>-hd.glb with its own pictures, for visits from close by.
+ * `from` is where visitors on foot arrive, if the usual place in front has something in the way.
  * `rim` is explained in walkMap.js.
  * `moving` animates objects by their name in the .glb. Positions in `glows` and
  * paths are in the island's own space: +Z faces the camera, 1 unit is 1 metre.
  */
 export const STATIONS = [
-  { id: 'wehire', label: 'HiringHat' },
+  { id: 'wehire', label: 'HiringHat', hd: true, from: [-0.75, 2.25] },
   {
     id: 'field-assist',
     label: 'Field Assist',

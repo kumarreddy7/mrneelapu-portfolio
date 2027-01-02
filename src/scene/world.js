@@ -38,6 +38,9 @@ function poses() {
 }
 
 const UP = new Vector3(0, 1, 0);
+/** A computer with a good graphics chip. Phones and tablets keep the light models. */
+const strong = (renderer) => window.matchMedia('(pointer: fine)').matches && renderer.capabilities.maxTextureSize >= 8192
+  && (navigator.deviceMemory ?? 8) >= 8 && !navigator.connection?.saveData;
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
 const islandMatrix = (i) => new Matrix4().makeRotationY(i * STEP).multiply(new Matrix4().makeTranslation(0, 0, RING));
@@ -57,7 +60,7 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
   const sky = createSky(renderer);
   const fall = createPrecipitation();
   const life = createLife(STATIONS.map((_, i) => new Vector3(Math.sin(i * STEP) * RING, 0, Math.cos(i * STEP) * RING)));
-  const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request() });
+  const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request(), fine: strong(renderer) });
   // Lights only the parts that move. It turns with the camera, because each
   // island was lit from the same side as seen from its front.
   const sun = new DirectionalLight();
@@ -112,6 +115,7 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
   // Turned by dragging. It swings on a little after letting go, and back when the page is scrolled.
   const turn = { angle: 0, speed: 0, from: null, moved: 0 };
   // On the whole screen visitors can also come closer, and look from higher or lower
+  const visited = { stop: -1, since: 0 };
   const free = { zoom: 1, lift: 0, at: 0, pinch: 0 };
   const fingers = new Map();
   const speeds = {};
@@ -219,12 +223,15 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
     // Full detail only for the island being visited, and only where it shows.
     const stop = foot.on ? foot.near : STATIONS.findIndex(({ id }) => id === ((view.explore ? view.picked : view.blend > 0.5 ? view.next : view.stop)));
     if (stop >= 0 && clearWidth * renderer.getPixelRatio() > 620) added[stop].sharpen();
+    // Not while passing by
+    if (stop !== visited.stop) Object.assign(visited, { stop, since: performance.now() });
+    if (stop >= 0 && view.explore && performance.now() - visited.since > 1500) added[stop].refine();
     return walking || turn.speed !== 0 || Object.keys(wanted).some((key) => Math.abs(wanted[key] - pose[key]) > 0.002);
   }
 
   /** Puts the camera into the visitor's eyes. Returns false when nobody is on foot. */
   function walk(view, seconds) {
-    if (view.walk && !foot.on && foot.walker) foot.on = foot.walker.arrive(foot.start); // Waits for the island to load
+    if (view.walk && !foot.on && foot.walker) foot.on = foot.walker.arrive(foot.start, STATIONS[foot.start].from); // Waits for the island to load
     const wanted = view.walk && foot.on ? 1 : 0;
     const before = foot.share;
     foot.share = still ? wanted : Math.min(1, Math.max(0, foot.share + (wanted ? seconds : -seconds) / 1.9));

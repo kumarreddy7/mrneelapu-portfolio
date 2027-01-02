@@ -59,10 +59,10 @@ export function createWalker({ count, ring, mapOf, bridge }) {
       return Math.hypot(px, pz) < 3.1 ? i : -1;
     },
 
-    /** Puts the visitor in front of an island, looking at it. */
-    arrive(i) {
+    /** Puts the visitor in front of an island, looking at it. `from` is where, seen from its middle. */
+    arrive(i, from = [0.1, 2.2]) {
       const map = mapOf(i);
-      const spot = map && nearestFree(map, 0.1, 2.2);
+      const spot = map && nearestFree(map, ...from);
       if (!spot) return false;
       [state.x, state.z] = outside(...spot, i * step, ring);
       state.y = map.height(...spot);
