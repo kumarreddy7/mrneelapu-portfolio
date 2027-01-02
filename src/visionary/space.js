@@ -72,7 +72,7 @@ export function createSpace(canvas, { getSky, onChange, onHint, still }) {
   const sky = createSky(renderer, { lowHorizon: 0.1, arcHeight: 0.62, arcWidth: 0.95 });
   const fall = createPrecipitation();
   const life = createLife([new Vector3(0, 0, -5), new Vector3(3.4, 0, -4), new Vector3(-3.4, 0, -4)]);
-  const islands = createIslandLoader({ anisotropy: Math.min(16, renderer.capabilities.getMaxAnisotropy()), onChange: () => {} });
+  const islands = createIslandLoader({ renderer, anisotropy: Math.min(16, renderer.capabilities.getMaxAnisotropy()), onChange: () => {} });
   const terrace = islands.add({ id: 'visionary', glows: LAMPS });
   const sun = new DirectionalLight();
   const soft = new HemisphereLight();

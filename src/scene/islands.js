@@ -1,9 +1,10 @@
 import {
-  AdditiveBlending, Color, Group, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector3,
+  AdditiveBlending, Color, Group, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createWeatherLight } from './bakedMaterial';
+import { createPictureLoader } from './pictures';
 import { softDot } from './sky';
 
 const FOLDER = '/world/';
@@ -17,9 +18,9 @@ const FADE_SECONDS = 2.5; // From the day to the night picture
  * one for day and one for night. They need no lights in the browser, so they
  * look real and still run on a phone. Parts that move keep normal materials.
  */
-export function createIslandLoader({ anisotropy, onChange, fine = false }) {
+export function createIslandLoader({ renderer, anisotropy, onChange, fine = false }) {
   const models = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const pictures = new TextureLoader();
+  const pictures = createPictureLoader(renderer, { anisotropy, strong: fine });
   const shadowPicture = softDot('0, 0, 0');
   const glowPicture = softDot('255, 255, 255');
   const items = [];
@@ -29,18 +30,29 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
   const weather = createWeatherLight();
   let lamps = 0;
 
-  async function loadPicture(item, sharp) {
+  /** Resolves once the island shows the picture that fits the theme, also when the theme changes meanwhile. */
+  function loadPicture(item, sharp) {
     const file = `${item.id}-${theme === 'light' ? 'day' : 'night'}${sharp ? '' : '-small'}.webp${item.bake}`;
-    if (item.picture === file || item.wanted === file) return;
-    item.wanted = file;
-    const texture = await pictures.loadAsync(FOLDER + file);
+    if (item.picture === file) {
+      item.wanted = null;
+      return null;
+    }
+    if (item.wanted !== file) {
+      item.wanted = file;
+      item.pending = bringPicture(item, file, sharp).catch((error) => {
+        if (item.wanted === file) item.wanted = null; // So that it is tried again
+        throw error;
+      });
+    }
+    return item.pending;
+  }
+
+  async function bringPicture(item, file, sharp) {
+    const texture = await pictures.load(FOLDER + file, sharp);
     if (item.wanted !== file) {
       texture.dispose();
-      return;
+      return item.wanted ? item.pending : null;
     }
-    texture.colorSpace = SRGBColorSpace;
-    texture.flipY = false;
-    texture.anisotropy = anisotropy;
     const old = item.material.map;
     item.from.fromMap.value?.dispose();
     item.from.fromMap.value = null;
@@ -57,6 +69,16 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
     item.picture = file;
     item.wanted = null;
   }
+
+  // The graphics card can forget everything, for example after sleep. Strips cannot be sent again from memory.
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    items.forEach((item) => {
+      if (!item.material.map?.isDataTexture) return;
+      item.picture = null;
+      item.from.fromShare.value = 0;
+      loadPicture(item, item.sharp)?.then(onChange).catch(() => {});
+    });
+  });
 
   const loader = {
     setTheme(next, reflection) {
@@ -218,9 +240,9 @@ export function createIslandLoader({ anisotropy, onChange, fine = false }) {
           item.lastUsed = performance.now();
           if (item.sharp) return;
           item.sharp = true;
-          loadPicture(item, true).then(onChange).catch(() => {});
+          loadPicture(item, true)?.then(onChange).catch(() => {});
           const sharp = items.filter((other) => other.sharp && !other.isFine).sort((a, b) => a.lastUsed - b.lastUsed);
-          sharp.slice(0, -MAX_SHARP).forEach((other) => { other.sharp = false; loadPicture(other, false).catch(() => {}); });
+          sharp.slice(0, -MAX_SHARP).forEach((other) => { other.sharp = false; loadPicture(other, false)?.catch(() => {}); });
         },
       };
     },

@@ -60,7 +60,7 @@ export function createWorld(canvas, { getView, getLabels, onHover, onPick, onNea
   const sky = createSky(renderer);
   const fall = createPrecipitation();
   const life = createLife(STATIONS.map((_, i) => new Vector3(Math.sin(i * STEP) * RING, 0, Math.cos(i * STEP) * RING)));
-  const islands = createIslandLoader({ anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request(), fine: strong(renderer) });
+  const islands = createIslandLoader({ renderer, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), onChange: () => request(), fine: strong(renderer) });
   // Lights only the parts that move. It turns with the camera, because each
   // island was lit from the same side as seen from its front.
   const sun = new DirectionalLight();
