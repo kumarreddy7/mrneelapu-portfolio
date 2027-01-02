@@ -93,6 +93,7 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
   let idleMotion = !still;
   let pose = null;
   let hovered = null;
+  let mouse = null; // Where it rests over the world, in page pixels
   const pointer = { x: 0, y: 0, easedX: 0, easedY: 0 };
   // Turned by dragging. It swings on a little after letting go, and back when the page is scrolled.
   const turn = { angle: 0, speed: 0, from: null, moved: 0 };
@@ -216,6 +217,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     }
     const settling = drawSky(seconds);
     renderer.render(scene, camera);
+    // Scrolling moves the islands under a mouse that stays still
+    if (mouse && turn.from === null) setHovered(islandAt(mouse));
     previous = now;
     if (document.hidden) {
       previous = 0;
@@ -272,6 +275,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
     hovered = station;
     added[STATIONS.indexOf(station)]?.setGlow(true);
     canvas.style.cursor = station ? 'pointer' : '';
+    onHover(station && mouse && { label: station.label, x: mouse.clientX, y: mouse.clientY });
+    request();
   }
   const handlers = {
     pointerdown(event) {
@@ -291,8 +296,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
           if (!canvas.hasPointerCapture(event.pointerId)) canvas.setPointerCapture(event.pointerId);
           turn.angle += step;
           turn.speed = mix(turn.speed, step / Math.max(0.008, (now - turn.at) / 1000), 0.4);
+          setHovered(null);
           canvas.style.cursor = 'grabbing';
-          onHover(null);
         }
         turn.at = now;
         request();
@@ -301,7 +306,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       if (event.pointerType === 'touch') return;
       pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
-      const station = islandAt(event);
+      mouse = { clientX: event.clientX, clientY: event.clientY };
+      const station = islandAt(mouse);
       setHovered(station);
       onHover(station && { label: station.label, x: event.clientX, y: event.clientY });
       if (!still) request();
@@ -317,8 +323,8 @@ export function createWorld(canvas, { getView, onHover, onPick, still }) {
       turn.from = null;
     },
     pointerleave() {
+      mouse = null;
       setHovered(null);
-      onHover(null);
       request();
     },
     click(event) {
