@@ -28,4 +28,10 @@ export const PAGES = [
     description: 'A third-person shooter in an abandoned shipyard, made in Unity. Play it in the browser.',
     category: 'GameApplication',
   },
+  {
+    path: '/visionary/',
+    file: 'visionary/index.html',
+    title: `Visionary XR | ${PERSON}`,
+    description: 'A workspace of floating windows that you move with your bare hands, in the browser. Works with a webcam, a mouse, touch or a headset.',
+  },
 ];

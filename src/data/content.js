@@ -67,6 +67,21 @@ export const projects = [
     links: [{ label: 'Play in your browser', url: '/botuga/', main: true }],
   },
   {
+    id: 'visionary',
+    name: 'Visionary XR',
+    summary: 'A workspace of floating windows that you move with your bare hands. A webcam is enough, and a headset works from the same link.',
+    detail: 'Pinch to grab, throw and stretch windows, draw in the air, and take a working gearbox apart.',
+    more: [
+      'Mouse, touch, webcam hands, headset hands and controllers all become the same kind of pointer, so a window does not know what moves it.',
+      'Hand tracking runs on the visitor\'s device. The camera picture is not sent anywhere, and the page\'s security rules block every other address.',
+      'Hands are smoothed with a one euro filter, and a lost camera picture does not drop what you hold. These rules are plain functions with their own tests.',
+      'The gearbox is calculated from its 18, 15 and 48 teeth. A test checks that they mesh.',
+      'The headset mode was tested with a simulated Meta Quest, not yet on a real one.',
+    ],
+    stack: 'WebXR, Three.js, MediaPipe, React',
+    links: [{ label: 'Open the workspace', url: '/visionary/', main: true }],
+  },
+  {
     id: 'quick-drop',
     name: 'Quick Drop',
     summary: 'Send files, text or links to another device with a 4-digit code. No account and no app.',
@@ -84,13 +99,6 @@ export const projects = [
 ];
 
 export const plannedProjects = [
-  {
-    name: 'Visionary XR',
-    field: 'WebXR and mixed reality',
-    summary: 'A hand-tracked workspace that runs in the headset browser, with mouse controls for everyone else.',
-    plan: 'One input layer, so hands, controllers and mouse drive the same panels, placed in the real room through passthrough.',
-    doneWhen: 'It runs on a Meta Quest at its display refresh rate, and opens from a link on any laptop.',
-  },
   {
     name: 'Repair Guide MR',
     field: 'Unity and OpenXR',

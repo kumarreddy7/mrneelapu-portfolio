@@ -4,10 +4,11 @@ import { renderToString } from 'react-dom/server';
 import App from './App';
 import Aura from './aura/Aura';
 import Botuga from './botuga/Botuga';
+import Visionary from './visionary/Visionary';
 import { experience, projects } from './data/content';
 import FieldAssist from './field-assist/FieldAssist';
 
-const PAGES = { '/': App, '/field-assist/': FieldAssist, '/aura/': Aura, '/botuga/': Botuga };
+const PAGES = { '/': App, '/field-assist/': FieldAssist, '/aura/': Aura, '/botuga/': Botuga, '/visionary/': Visionary };
 
 export function render(path) {
   const Page = PAGES[path];
